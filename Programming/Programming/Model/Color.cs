@@ -1,5 +1,8 @@
 ﻿namespace Programming.Model;
 
+/// <summary>
+/// Варианты цветов
+/// </summary>
 public enum Color
 {
     Red,
