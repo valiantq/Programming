@@ -3,7 +3,7 @@
 /// <summary>
 /// Варианты цветов
 /// </summary>
-public enum Color
+public enum MyColor
 {
     Red,
     Green,
