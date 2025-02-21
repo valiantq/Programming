@@ -43,7 +43,7 @@ public partial class MainForm : Form
             ValuesListBox.Items.Add(value);
         }
     }
-    
+
     /// <summary>
     /// ¬ыводит число соответствующее выбранному значению из перечислени€
     /// </summary>
@@ -64,5 +64,21 @@ public partial class MainForm : Form
             (string?)listBox.SelectedItem;
 
         return Type.GetType(selectedTypeName);
+    }
+
+    /// <summary>
+    /// ѕарсит к дню недели значение, введенное в текстовое поле 
+    /// </summary>
+    private void ParseWeekday(object sender, EventArgs e)
+    {
+        string text = WeekdayParsingTextBox.Text;
+        if (Enum.TryParse(typeof(Weekday), text, out object? result))
+        {
+            WeekdayParsingResultLabel.Text = $"Ёто день недели ({result} = {(int)result})";
+        }
+        else
+        {
+            WeekdayParsingResultLabel.Text = "Ќет такого дн€ недели";
+        }
     }
 }
