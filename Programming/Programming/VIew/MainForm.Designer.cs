@@ -31,6 +31,9 @@
             TabControl = new TabControl();
             EnumsPage = new TabPage();
             SeasonHandleGroupBox = new GroupBox();
+            SeasonHandleButton = new Button();
+            SeasonHandleLabel = new Label();
+            SeasonHandleComboBox = new ComboBox();
             WeeklyParsingGroupBox = new GroupBox();
             WeekdayParsingResultLabel = new Label();
             WeekdayParsingLabel = new Label();
@@ -43,8 +46,10 @@
             EnumsListBoxLabel = new Label();
             IntValueTextBox = new TextBox();
             ValuesListBox = new ListBox();
+            groupBox1 = new GroupBox();
             TabControl.SuspendLayout();
             EnumsPage.SuspendLayout();
+            SeasonHandleGroupBox.SuspendLayout();
             WeeklyParsingGroupBox.SuspendLayout();
             EnumElementsGroupBox.SuspendLayout();
             SuspendLayout();
@@ -62,19 +67,24 @@
             // 
             // EnumsPage
             // 
+            EnumsPage.BackColor = Color.Transparent;
             EnumsPage.Controls.Add(SeasonHandleGroupBox);
             EnumsPage.Controls.Add(WeeklyParsingGroupBox);
             EnumsPage.Controls.Add(EnumElementsGroupBox);
+            EnumsPage.Controls.Add(groupBox1);
             EnumsPage.Location = new Point(4, 24);
             EnumsPage.Name = "EnumsPage";
             EnumsPage.Padding = new Padding(7, 3, 7, 7);
             EnumsPage.Size = new Size(976, 558);
             EnumsPage.TabIndex = 0;
             EnumsPage.Text = "Enums";
-            EnumsPage.UseVisualStyleBackColor = true;
             // 
             // SeasonHandleGroupBox
             // 
+            SeasonHandleGroupBox.BackColor = SystemColors.Control;
+            SeasonHandleGroupBox.Controls.Add(SeasonHandleButton);
+            SeasonHandleGroupBox.Controls.Add(SeasonHandleLabel);
+            SeasonHandleGroupBox.Controls.Add(SeasonHandleComboBox);
             SeasonHandleGroupBox.Dock = DockStyle.Right;
             SeasonHandleGroupBox.Location = new Point(465, 380);
             SeasonHandleGroupBox.Margin = new Padding(5);
@@ -84,8 +94,37 @@
             SeasonHandleGroupBox.TabStop = false;
             SeasonHandleGroupBox.Text = "Season Handle";
             // 
+            // SeasonHandleButton
+            // 
+            SeasonHandleButton.Location = new Point(239, 58);
+            SeasonHandleButton.Name = "SeasonHandleButton";
+            SeasonHandleButton.Size = new Size(75, 23);
+            SeasonHandleButton.TabIndex = 2;
+            SeasonHandleButton.Text = "Go!";
+            SeasonHandleButton.UseVisualStyleBackColor = true;
+            SeasonHandleButton.Click += ChangeSeason;
+            // 
+            // SeasonHandleLabel
+            // 
+            SeasonHandleLabel.AutoSize = true;
+            SeasonHandleLabel.Location = new Point(30, 40);
+            SeasonHandleLabel.Name = "SeasonHandleLabel";
+            SeasonHandleLabel.Size = new Size(89, 15);
+            SeasonHandleLabel.TabIndex = 1;
+            SeasonHandleLabel.Text = "Choose season:";
+            // 
+            // SeasonHandleComboBox
+            // 
+            SeasonHandleComboBox.FormattingEnabled = true;
+            SeasonHandleComboBox.Location = new Point(30, 58);
+            SeasonHandleComboBox.Name = "SeasonHandleComboBox";
+            SeasonHandleComboBox.Size = new Size(203, 23);
+            SeasonHandleComboBox.TabIndex = 0;
+            SeasonHandleComboBox.Text = "Spring";
+            // 
             // WeeklyParsingGroupBox
             // 
+            WeeklyParsingGroupBox.BackColor = SystemColors.Control;
             WeeklyParsingGroupBox.Controls.Add(WeekdayParsingResultLabel);
             WeeklyParsingGroupBox.Controls.Add(WeekdayParsingLabel);
             WeeklyParsingGroupBox.Controls.Add(WeekdayParsingButton);
@@ -108,7 +147,7 @@
             WeekdayParsingResultLabel.Name = "WeekdayParsingResultLabel";
             WeekdayParsingResultLabel.Size = new Size(179, 15);
             WeekdayParsingResultLabel.TabIndex = 3;
-            WeekdayParsingResultLabel.Text = "Это день недели (Tuesday = 2)";
+            WeekdayParsingResultLabel.Text = "Это день недели (Tuesday = 1)";
             // 
             // WeekdayParsingLabel
             // 
@@ -139,6 +178,7 @@
             // 
             // EnumElementsGroupBox
             // 
+            EnumElementsGroupBox.BackColor = SystemColors.Control;
             EnumElementsGroupBox.Controls.Add(IntValueLabel);
             EnumElementsGroupBox.Controls.Add(EnumsListBox);
             EnumElementsGroupBox.Controls.Add(ValuesListBoxLabel);
@@ -157,7 +197,7 @@
             // IntValueLabel
             // 
             IntValueLabel.AutoSize = true;
-            IntValueLabel.Location = new Point(458, 55);
+            IntValueLabel.Location = new Point(464, 55);
             IntValueLabel.Name = "IntValueLabel";
             IntValueLabel.Size = new Size(55, 15);
             IntValueLabel.TabIndex = 6;
@@ -194,7 +234,7 @@
             // 
             // IntValueTextBox
             // 
-            IntValueTextBox.Location = new Point(458, 73);
+            IntValueTextBox.Location = new Point(464, 73);
             IntValueTextBox.Name = "IntValueTextBox";
             IntValueTextBox.ReadOnly = true;
             IntValueTextBox.Size = new Size(100, 23);
@@ -207,14 +247,24 @@
             ValuesListBox.Location = new Point(246, 73);
             ValuesListBox.Name = "ValuesListBox";
             ValuesListBox.ScrollAlwaysVisible = true;
-            ValuesListBox.Size = new Size(202, 274);
+            ValuesListBox.Size = new Size(191, 274);
             ValuesListBox.TabIndex = 2;
             ValuesListBox.SelectedIndexChanged += ShowIntValue;
+            // 
+            // groupBox1
+            // 
+            groupBox1.BackColor = SystemColors.Control;
+            groupBox1.Location = new Point(400, 380);
+            groupBox1.Name = "groupBox1";
+            groupBox1.Size = new Size(164, 171);
+            groupBox1.TabIndex = 7;
+            groupBox1.TabStop = false;
             // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = SystemColors.Control;
             ClientSize = new Size(984, 586);
             Controls.Add(TabControl);
             Font = new Font("Segoe UI", 9F);
@@ -222,6 +272,8 @@
             Text = "Programming";
             TabControl.ResumeLayout(false);
             EnumsPage.ResumeLayout(false);
+            SeasonHandleGroupBox.ResumeLayout(false);
+            SeasonHandleGroupBox.PerformLayout();
             WeeklyParsingGroupBox.ResumeLayout(false);
             WeeklyParsingGroupBox.PerformLayout();
             EnumElementsGroupBox.ResumeLayout(false);
@@ -246,5 +298,9 @@
         private Label WeekdayParsingResultLabel;
         private Label WeekdayParsingLabel;
         private Button WeekdayParsingButton;
+        private Button SeasonHandleButton;
+        private Label SeasonHandleLabel;
+        private ComboBox SeasonHandleComboBox;
+        private GroupBox groupBox1;
     }
 }

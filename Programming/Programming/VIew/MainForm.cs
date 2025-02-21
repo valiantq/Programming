@@ -23,10 +23,13 @@ public partial class MainForm : Form
     {
         InitializeComponent();
 
-        foreach (string enumType in myEnums)
+        EnumsListBox.Items.AddRange(myEnums);
+
+        foreach (var value in Enum.GetValues(typeof(Season)))
         {
-            EnumsListBox.Items.Add(enumType);
+            SeasonHandleComboBox.Items.Add(value);
         }
+        SeasonHandleComboBox.SelectedIndex = 0;
     }
 
     /// <summary>
@@ -80,5 +83,47 @@ public partial class MainForm : Form
         {
             WeekdayParsingResultLabel.Text = "Нет такого дня недели";
         }
+    }
+
+    /// <summary>
+    /// Выполняет некоторые видимые пользователем действия,<br/>
+    /// в зависимости от выбранного времени года
+    /// </summary>
+    private void ChangeSeason(object sender, EventArgs e)
+    {
+        switch (SeasonHandleComboBox.SelectedItem)
+        {
+            case Season.Spring:
+                ChangeColor(Color.LightGreen);
+                MessageBox.Show("Скоро лето!", "Настало новое время года");
+                break;
+
+            case Season.Summer:
+                ChangeColor(Color.Yellow);
+                MessageBox.Show("Ура! Солнце!", "Настало новое время года");
+                break;
+
+            case Season.Autumn:
+                ChangeColor(Color.Orange);
+                MessageBox.Show("Опять эта учеба((", "Настало новое время года");
+                break;
+
+            case Season.Winter:
+                ChangeColor(Color.LightBlue);
+                MessageBox.Show("Коньки, лыжи и новый год!", "Настало новое время года");
+                break;
+
+            default:
+                break;
+        }
+    }
+
+    /// <summary>
+    /// Меняет звет некоторых элементов на указанный
+    /// </summary>
+    private void ChangeColor(Color color)
+    {
+        this.BackColor = color;
+        EnumsPage.BackColor = color;
     }
 }
