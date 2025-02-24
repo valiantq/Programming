@@ -75,6 +75,13 @@ public partial class MainForm : Form
     private void ParseWeekday(object sender, EventArgs e)
     {
         string text = WeekdayParsingTextBox.Text;
+
+        if (char.IsDigit(text[0]))
+        {
+            WeekdayParsingResultLabel.Text = "Нет такого дня недели";
+            return;
+        }
+
         if (Enum.TryParse(typeof(Weekday), text, out object? result))
         {
             WeekdayParsingResultLabel.Text = $"Это день недели ({result} = {(int)result})";
