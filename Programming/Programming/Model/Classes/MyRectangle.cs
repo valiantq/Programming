@@ -3,7 +3,7 @@
 /// <summary>
 /// Прямоугольник
 /// </summary>
-class MyRectangle   
+public class MyRectangle   
 {
     /// <summary>
     /// Высота

@@ -3,7 +3,7 @@
 /// <summary>
 /// Авиарейс
 /// </summary>
-class Route
+public class Route
 {
     /// <summary>
     /// Пункт отправления

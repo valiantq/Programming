@@ -3,7 +3,7 @@
 /// <summary>
 /// Время с точностью до секунд
 /// </summary>
-class Time
+public class Time
 {
     /// <summary>
     /// Часы

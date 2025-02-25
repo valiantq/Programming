@@ -3,7 +3,7 @@
 /// <summary>
 /// Песня
 /// </summary>
-class Song
+public class Song
 {
     /// <summary>
     /// Название

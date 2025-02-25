@@ -3,7 +3,7 @@
 /// <summary>
 /// Фильм
 /// </summary>
-class Film
+public class Film
 {
     /// <summary>
     /// Название
