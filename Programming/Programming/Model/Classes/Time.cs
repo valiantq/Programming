@@ -77,4 +77,9 @@ public class Time
         Minutes = minutes;
         Seconds = seconds;
     }
+
+    /// <summary>
+    /// Создает экземпляр без инициализации полей
+    /// </summary>
+    public Time() { }
 }

@@ -8,7 +8,7 @@ public class Subject
     /// <summary>
     /// Название
     /// </summary>
-    public string Name { get; set; }
+    public string? Name { get; set; }
 
     /// <summary>
     /// Описание
@@ -18,7 +18,7 @@ public class Subject
     /// <summary>
     /// Преподователь
     /// </summary>
-    public string Teacher { get; set; }
+    public string? Teacher { get; set; }
 
     /// <summary>
     /// Кол-во часов для изучения
@@ -51,4 +51,9 @@ public class Subject
         Teacher = teacher;
         Hours = hours;
     }
+
+    /// <summary>
+    /// Создает экземпляр без инициализации полей
+    /// </summary>
+    public Subject() { }
 }

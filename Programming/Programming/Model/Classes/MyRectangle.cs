@@ -50,7 +50,7 @@ public class MyRectangle
     /// <summary>
     /// Цвет
     /// </summary>
-    public string RectСolor { get; set; }
+    public string? RectСolor { get; set; }
 
     /// <summary>
     /// Создает прямоугольник с указанными параметрами
@@ -61,4 +61,9 @@ public class MyRectangle
         Width = width;
         RectСolor = color;
     }
+
+    /// <summary>
+    /// Создает экземпляр без инициализации полей
+    /// </summary>
+    public MyRectangle() { }
 }

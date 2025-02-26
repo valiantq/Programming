@@ -10,7 +10,7 @@ public class Contact
     /// <summary>
     /// Имя
     /// </summary>
-    public string Name { get; set; }
+    public string? Name { get; set; }
 
     /// <summary>
     /// Отчество/второе имя
@@ -35,18 +35,24 @@ public class Contact
     /// <summary>
     /// Номер телефона
     /// </summary>
-    private string phoneNumber = "undefined";
+    private string? phoneNumber;
 
     /// <summary>
     /// Номер телефона
     /// </summary>
-    public string PhoneNumber
+    public string? PhoneNumber
     {
         get => phoneNumber;
         set
         {
             if (value != phoneNumber)
             {
+                if (value is null)
+                {
+                    phoneNumber = value;
+                    return;
+                }
+                
                 if (!phoneNumberRegex.IsMatch(value)) throw new ArgumentException("Номер телефона был некоректным");
                 phoneNumber = value;
             }
@@ -58,9 +64,9 @@ public class Contact
     /// </summary>
     public Contact(string phoneNumber,
                    string name,
-                   string? middleName = null,
-                   string? surname = null,
-                   string? description = null)
+                   string? middleName,
+                   string? surname,
+                   string? description)
     {
         PhoneNumber = phoneNumber;
         Name = name;
@@ -68,4 +74,9 @@ public class Contact
         Surname = surname;
         Description = description;
     }
+
+    /// <summary>
+    /// Создает экземпляр без инициализации полей
+    /// </summary>
+    public Contact() { }
 }
