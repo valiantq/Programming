@@ -3,25 +3,25 @@
 /// <summary>
 /// Прямоугольник
 /// </summary>
-public class MyRectangle   
+public class RectangleColored   
 {
     /// <summary>
     /// Высота
     /// </summary>
-    private float height;
+    private float length;
 
     /// <summary>
     /// Высота
     /// </summary>
-    public float Height
+    public float Length
     {
-        get => height;
+        get => length;
         set
         {
-            if (value != height)
+            if (value != length)
             {
                 if (value < 0) throw new ArgumentException("Высота прямоугольника не может быть отрицательной");
-                height = value;
+                length = value;
             }
         }
     }
@@ -50,20 +50,20 @@ public class MyRectangle
     /// <summary>
     /// Цвет
     /// </summary>
-    public string? RectСolor { get; set; }
+    public string? Color { get; set; }
 
     /// <summary>
     /// Создает прямоугольник с указанными параметрами
     /// </summary>
-    public MyRectangle(float height, float width, string color)
+    public RectangleColored(float height, float width, string color)
     {
-        Height = height;
+        Length = height;
         Width = width;
-        RectСolor = color;
+        Color = color;
     }
 
     /// <summary>
     /// Создает экземпляр без инициализации полей
     /// </summary>
-    public MyRectangle() { }
+    public RectangleColored() { }
 }

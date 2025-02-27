@@ -1,4 +1,6 @@
 using Programming.Model;
+using Rectangle = Programming.Model.RectangleColored;
+
 namespace Programming;
 
 public partial class MainForm : Form
@@ -17,12 +19,42 @@ public partial class MainForm : Form
     ];
 
     /// <summary>
+    /// Массив прямоугольников для отображения
+    /// </summary>
+    private Rectangle[] _rectangles;
+
+    /// <summary>
+    /// Выбранный прямоугольник
+    /// </summary>
+    private Rectangle _currentRectangle;
+
+    /// <summary>
+    /// Выбранный прямоугольник<br/>
+    /// При присваивании автоматически выводит его данные в соответствующие TextBox'ы
+    /// </summary>
+    private Rectangle CurrentRectangle
+    {
+        get => _currentRectangle;
+        set
+        {
+            if (value != _currentRectangle)
+            {
+                _currentRectangle = value;
+                RectLengthTextBox.Text = value.Length.ToString();
+                RectWidthTextBox.Text = value.Width.ToString();
+                RectColorTextBox.Text = value.Color;
+            }
+        }
+    }
+
+    /// <summary>
     /// Создает главную форму и запускает приложение
     /// </summary>
     public MainForm()
     {
         InitializeComponent();
 
+        // Заполняет ListBox'ы перечислениями
         EnumsListBox.Items.AddRange(myEnums);
 
         foreach (var value in Enum.GetValues(typeof(Season)))
@@ -30,7 +62,32 @@ public partial class MainForm : Form
             SeasonHandleComboBox.Items.Add(value);
         }
         SeasonHandleComboBox.SelectedIndex = 0;
+
+        // Инициализирует массив прямоугольников
+        _rectangles = new Rectangle[5];
+
+        Random rand = new();
+        for (int i = 0; i < 5; i++)
+        {
+            Rectangle rect = new()
+            {
+                Width = rand.Next(5, 50),
+                Length = rand.Next(5, 50),
+                Color = "AnyColor"
+            };
+            _rectangles[i] = rect;
+        }
+
+        for (int i = 1; i <= 5; i++)
+        {
+            RectListBox.Items.Add("Rectangle " + i.ToString());
+        }
+
+        CurrentRectangle = _rectangles[0];
+        _currentRectangle = _rectangles[0];
     }
+
+    #region Enums logic
 
     /// <summary>
     /// Выводит элементы выбранного перечисления в ValuesListBox
@@ -133,4 +190,85 @@ public partial class MainForm : Form
         this.BackColor = color;
         EnumsPage.BackColor = color;
     }
+
+    #endregion
+
+    #region Rectangles logic
+
+    /// <summary>
+    /// Обрабатывает смену выбранного прямоугольника
+    /// </summary>
+    private void SelectRectangle(object sender, EventArgs e)
+    {
+        if (RectListBox.SelectedIndex == -1) return;
+        CurrentRectangle = _rectangles[((ListBox)sender).SelectedIndex];
+    }
+
+    /// <summary>
+    /// Изменяет длинну выбранного прямоугольника
+    /// </summary>
+    private void ChangeCurrentRectLength(object sender, EventArgs e)
+    {
+        try
+        {
+            CurrentRectangle.Length = int.Parse(RectLengthTextBox.Text);
+            RectLengthTextBox.BackColor = Color.White;
+
+        }
+        catch (Exception)
+        {
+            RectLengthTextBox.BackColor = Color.LightPink;
+        }
+    }
+
+    /// <summary>
+    /// Изменяет ширину выбранного прямоугольника
+    /// </summary>
+    private void ChangeCurrentRectWidth(object sender, EventArgs e)
+    {
+        try
+        {
+            CurrentRectangle.Width = int.Parse(RectWidthTextBox.Text);
+        }
+        catch (Exception)
+        {
+            RectWidthTextBox.BackColor = Color.LightPink;
+        }
+    }
+
+    /// <summary>
+    /// Изменяет цвет выбранного прямоугольника
+    /// </summary>
+    private void ChangeCurrentRectColor(object sender, EventArgs e)
+    {
+        CurrentRectangle.Color = RectColorTextBox.Text;
+    }
+
+    /// <summary>
+    /// Выполняет поиск прямоугольника с наибольшей шириной
+    /// </summary>
+    /// <returns>Его индекс</returns>
+    private static int IndexOfMaxWidthRectangle(Rectangle[] rects)
+    {
+        int maxWidthRectIndex = 0;
+        for (int i = 0; i < rects.Length; i++)
+        {
+            if (rects[i].Width > rects[maxWidthRectIndex].Width)
+            {
+                maxWidthRectIndex = i;
+            }
+        }
+
+        return maxWidthRectIndex;
+    }
+
+    /// <summary>
+    /// Выбирает прямоугольник с максимальной шириной в RectListBox
+    /// </summary>
+    private void SelectRectWithMaxWidth(object sender, EventArgs e)
+    {
+        RectListBox.SelectedIndex = IndexOfMaxWidthRectangle(_rectangles);
+    }
+
+    #endregion
 }

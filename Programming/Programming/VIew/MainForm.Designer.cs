@@ -46,17 +46,30 @@
             EnumsListBoxLabel = new Label();
             IntValueTextBox = new TextBox();
             ValuesListBox = new ListBox();
-            groupBox1 = new GroupBox();
+            ThemeFixGroupBox = new GroupBox();
+            ClassesPage = new TabPage();
+            RectanglesGroupBox = new GroupBox();
+            FindRectButton = new Button();
+            RectColorLabel = new Label();
+            RectWidthLabel = new Label();
+            RectLengthLabel = new Label();
+            RectColorTextBox = new TextBox();
+            RectWidthTextBox = new TextBox();
+            RectLengthTextBox = new TextBox();
+            RectListBox = new ListBox();
             TabControl.SuspendLayout();
             EnumsPage.SuspendLayout();
             SeasonHandleGroupBox.SuspendLayout();
             WeeklyParsingGroupBox.SuspendLayout();
             EnumElementsGroupBox.SuspendLayout();
+            ClassesPage.SuspendLayout();
+            RectanglesGroupBox.SuspendLayout();
             SuspendLayout();
             // 
             // TabControl
             // 
             TabControl.Controls.Add(EnumsPage);
+            TabControl.Controls.Add(ClassesPage);
             TabControl.Dock = DockStyle.Fill;
             TabControl.Location = new Point(0, 0);
             TabControl.Name = "TabControl";
@@ -67,11 +80,11 @@
             // 
             // EnumsPage
             // 
-            EnumsPage.BackColor = Color.Transparent;
+            EnumsPage.BackColor = SystemColors.Control;
             EnumsPage.Controls.Add(SeasonHandleGroupBox);
             EnumsPage.Controls.Add(WeeklyParsingGroupBox);
             EnumsPage.Controls.Add(EnumElementsGroupBox);
-            EnumsPage.Controls.Add(groupBox1);
+            EnumsPage.Controls.Add(ThemeFixGroupBox);
             EnumsPage.Location = new Point(4, 24);
             EnumsPage.Name = "EnumsPage";
             EnumsPage.Padding = new Padding(7, 3, 7, 7);
@@ -251,14 +264,123 @@
             ValuesListBox.TabIndex = 2;
             ValuesListBox.SelectedIndexChanged += ShowIntValue;
             // 
-            // groupBox1
+            // ThemeFixGroupBox
             // 
-            groupBox1.BackColor = SystemColors.Control;
-            groupBox1.Location = new Point(400, 380);
-            groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(164, 171);
-            groupBox1.TabIndex = 7;
-            groupBox1.TabStop = false;
+            ThemeFixGroupBox.BackColor = SystemColors.Control;
+            ThemeFixGroupBox.Location = new Point(400, 380);
+            ThemeFixGroupBox.Name = "ThemeFixGroupBox";
+            ThemeFixGroupBox.Size = new Size(164, 171);
+            ThemeFixGroupBox.TabIndex = 7;
+            ThemeFixGroupBox.TabStop = false;
+            // 
+            // ClassesPage
+            // 
+            ClassesPage.BackColor = SystemColors.Control;
+            ClassesPage.Controls.Add(RectanglesGroupBox);
+            ClassesPage.Location = new Point(4, 24);
+            ClassesPage.Name = "ClassesPage";
+            ClassesPage.Padding = new Padding(7, 3, 7, 7);
+            ClassesPage.Size = new Size(976, 558);
+            ClassesPage.TabIndex = 1;
+            ClassesPage.Text = "Classes";
+            // 
+            // RectanglesGroupBox
+            // 
+            RectanglesGroupBox.Controls.Add(FindRectButton);
+            RectanglesGroupBox.Controls.Add(RectColorLabel);
+            RectanglesGroupBox.Controls.Add(RectWidthLabel);
+            RectanglesGroupBox.Controls.Add(RectLengthLabel);
+            RectanglesGroupBox.Controls.Add(RectColorTextBox);
+            RectanglesGroupBox.Controls.Add(RectWidthTextBox);
+            RectanglesGroupBox.Controls.Add(RectLengthTextBox);
+            RectanglesGroupBox.Controls.Add(RectListBox);
+            RectanglesGroupBox.Location = new Point(23, 23);
+            RectanglesGroupBox.Margin = new Padding(3, 2, 3, 2);
+            RectanglesGroupBox.Name = "RectanglesGroupBox";
+            RectanglesGroupBox.Padding = new Padding(3, 2, 3, 2);
+            RectanglesGroupBox.Size = new Size(416, 225);
+            RectanglesGroupBox.TabIndex = 0;
+            RectanglesGroupBox.TabStop = false;
+            RectanglesGroupBox.Text = "Rectangles";
+            // 
+            // FindRectButton
+            // 
+            FindRectButton.Location = new Point(199, 181);
+            FindRectButton.Margin = new Padding(3, 2, 3, 2);
+            FindRectButton.Name = "FindRectButton";
+            FindRectButton.Size = new Size(122, 22);
+            FindRectButton.TabIndex = 7;
+            FindRectButton.Text = "Find";
+            FindRectButton.UseVisualStyleBackColor = true;
+            FindRectButton.Click += SelectRectWithMaxWidth;
+            // 
+            // RectColorLabel
+            // 
+            RectColorLabel.AutoSize = true;
+            RectColorLabel.Location = new Point(199, 119);
+            RectColorLabel.Name = "RectColorLabel";
+            RectColorLabel.Size = new Size(39, 15);
+            RectColorLabel.TabIndex = 6;
+            RectColorLabel.Text = "Color:";
+            // 
+            // RectWidthLabel
+            // 
+            RectWidthLabel.AutoSize = true;
+            RectWidthLabel.Location = new Point(199, 68);
+            RectWidthLabel.Name = "RectWidthLabel";
+            RectWidthLabel.Size = new Size(42, 15);
+            RectWidthLabel.TabIndex = 5;
+            RectWidthLabel.Text = "Width:";
+            // 
+            // RectLengthLabel
+            // 
+            RectLengthLabel.AutoSize = true;
+            RectLengthLabel.Location = new Point(199, 18);
+            RectLengthLabel.Name = "RectLengthLabel";
+            RectLengthLabel.Size = new Size(47, 15);
+            RectLengthLabel.TabIndex = 4;
+            RectLengthLabel.Text = "Length:";
+            // 
+            // RectColorTextBox
+            // 
+            RectColorTextBox.Location = new Point(199, 136);
+            RectColorTextBox.Margin = new Padding(3, 2, 3, 2);
+            RectColorTextBox.Name = "RectColorTextBox";
+            RectColorTextBox.Size = new Size(123, 23);
+            RectColorTextBox.TabIndex = 3;
+            RectColorTextBox.Text = "Orange";
+            RectColorTextBox.TextChanged += ChangeCurrentRectColor;
+            // 
+            // RectWidthTextBox
+            // 
+            RectWidthTextBox.Location = new Point(199, 86);
+            RectWidthTextBox.Margin = new Padding(3, 2, 3, 2);
+            RectWidthTextBox.Name = "RectWidthTextBox";
+            RectWidthTextBox.Size = new Size(123, 23);
+            RectWidthTextBox.TabIndex = 2;
+            RectWidthTextBox.Text = "25";
+            RectWidthTextBox.TextChanged += ChangeCurrentRectWidth;
+            // 
+            // RectLengthTextBox
+            // 
+            RectLengthTextBox.Location = new Point(199, 35);
+            RectLengthTextBox.Margin = new Padding(3, 2, 3, 2);
+            RectLengthTextBox.Name = "RectLengthTextBox";
+            RectLengthTextBox.Size = new Size(123, 23);
+            RectLengthTextBox.TabIndex = 1;
+            RectLengthTextBox.Text = "10";
+            RectLengthTextBox.TextChanged += ChangeCurrentRectLength;
+            // 
+            // RectListBox
+            // 
+            RectListBox.FormattingEnabled = true;
+            RectListBox.ItemHeight = 15;
+            RectListBox.Location = new Point(5, 20);
+            RectListBox.Margin = new Padding(3, 2, 3, 2);
+            RectListBox.Name = "RectListBox";
+            RectListBox.Size = new Size(169, 184);
+            RectListBox.TabIndex = 0;
+            RectListBox.SelectedIndexChanged += SelectRectangle;
             // 
             // MainForm
             // 
@@ -278,6 +400,9 @@
             WeeklyParsingGroupBox.PerformLayout();
             EnumElementsGroupBox.ResumeLayout(false);
             EnumElementsGroupBox.PerformLayout();
+            ClassesPage.ResumeLayout(false);
+            RectanglesGroupBox.ResumeLayout(false);
+            RectanglesGroupBox.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -301,6 +426,16 @@
         private Button SeasonHandleButton;
         private Label SeasonHandleLabel;
         private ComboBox SeasonHandleComboBox;
-        private GroupBox groupBox1;
+        private GroupBox ThemeFixGroupBox;
+        private TabPage ClassesPage;
+        private GroupBox RectanglesGroupBox;
+        private ListBox RectListBox;
+        private Label RectColorLabel;
+        private Label RectWidthLabel;
+        private Label RectLengthLabel;
+        private TextBox RectColorTextBox;
+        private TextBox RectWidthTextBox;
+        private TextBox RectLengthTextBox;
+        private Button FindRectButton;
     }
 }
