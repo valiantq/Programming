@@ -42,7 +42,7 @@ public partial class MainForm : Form
                 _currentRectangle = value;
                 RectHeightTextBox.Text = value.Height.ToString();
                 RectWidthTextBox.Text = value.Width.ToString();
-                RectCenterTextBox.Text = value.Center.ToString();
+                RectCenterTextBox.Text = value.CenterLocation.ToString();
                 RectColorTextBox.Text = value.Color;
             }
         }

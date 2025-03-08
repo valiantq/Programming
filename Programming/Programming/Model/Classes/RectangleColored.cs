@@ -6,6 +6,11 @@
 public class RectangleColored   
 {
     /// <summary>
+    /// Координаты центра прямоугольника на плоскости
+    /// </summary>
+    public Point2D CenterLocation { get; set; } = new(0, 0);
+
+    /// <summary>
     /// Высота
     /// </summary>
     private double height;
@@ -48,11 +53,6 @@ public class RectangleColored
     }
 
     /// <summary>
-    /// Координаты центра прямоугольника на плоскости
-    /// </summary>
-    public Point2D Center { get; set; } = new(0, 0);
-
-    /// <summary>
     /// Цвет
     /// </summary>
     public string? Color { get; set; }
@@ -64,7 +64,7 @@ public class RectangleColored
     {
         Height = height;
         Width = width;
-        Center = center;
+        CenterLocation = center;
         Color = color;
     }
 
