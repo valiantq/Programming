@@ -40,8 +40,9 @@ public partial class MainForm : Form
             if (value != _currentRectangle)
             {
                 _currentRectangle = value;
-                RectLengthTextBox.Text = value.Length.ToString();
+                RectHeightTextBox.Text = value.Height.ToString();
                 RectWidthTextBox.Text = value.Width.ToString();
+                RectCenterTextBox.Text = value.Center.ToString();
                 RectColorTextBox.Text = value.Color;
             }
         }
@@ -102,7 +103,7 @@ public partial class MainForm : Form
             Rectangle rect = new()
             {
                 Width = rand.Next(5, 50),
-                Length = rand.Next(5, 50),
+                Height = rand.Next(5, 50),
                 Color = "AnyColor"
             };
             _rectangles[i] = rect;
@@ -255,12 +256,12 @@ public partial class MainForm : Form
     {
         try
         {
-            CurrentRectangle.Length = int.Parse(RectLengthTextBox.Text);
-            RectLengthTextBox.BackColor = Color.White;
+            CurrentRectangle.Height = int.Parse(RectHeightTextBox.Text);
+            RectHeightTextBox.BackColor = Color.White;
         }
         catch (Exception)
         {
-            RectLengthTextBox.BackColor = Color.LightPink;
+            RectHeightTextBox.BackColor = Color.LightPink;
         }
     }
 

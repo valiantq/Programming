@@ -10,6 +10,7 @@ public static class Validator
     /// <summary>
     /// Проверяет численный параметр на положительность
     /// </summary>
+    /// <param name="strictCheck">Будет ли выполнена проверка на равенство нулю</param>
     /// <exception cref="ArgumentException"></exception>
     public static void AssertPositive(string paramName, double value, bool strictCheck = true)
     {

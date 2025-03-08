@@ -8,25 +8,25 @@ public class RectangleColored
     /// <summary>
     /// Высота
     /// </summary>
-    private float length;
+    private double height;
 
     /// <summary>
     /// Ширина
     /// </summary>
-    private float width;
+    private double width;
 
     /// <summary>
     /// Высота
     /// </summary>
-    public float Length
+    public double Height
     {
-        get => length;
+        get => height;
         set
         {
-            if (value != length)
+            if (value != height)
             {
-                Validator.AssertPositive(nameof(Length), value);
-                length = value;
+                Validator.AssertPositive(nameof(Height), value);
+                height = value;
             }
         }
     }
@@ -34,7 +34,7 @@ public class RectangleColored
     /// <summary>
     /// Ширина
     /// </summary>
-    public float Width
+    public double Width
     {
         get => width;
         set
@@ -48,6 +48,11 @@ public class RectangleColored
     }
 
     /// <summary>
+    /// Координаты центра прямоугольника на плоскости
+    /// </summary>
+    public Point2D Center { get; set; } = new(0, 0);
+
+    /// <summary>
     /// Цвет
     /// </summary>
     public string? Color { get; set; }
@@ -55,10 +60,11 @@ public class RectangleColored
     /// <summary>
     /// Создает прямоугольник с указанными параметрами
     /// </summary>
-    public RectangleColored(float height, float width, string color)
+    public RectangleColored(double height, double width, Point2D center, string color)
     {
-        Length = height;
+        Height = height;
         Width = width;
+        Center = center;
         Color = color;
     }
 
