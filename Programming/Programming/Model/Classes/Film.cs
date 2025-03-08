@@ -8,7 +8,7 @@ public class Film
     /// <summary>
     /// Название
     /// </summary>
-    public string? Title { get; set; }
+    public string Title { get; set; } = "";
 
     /// <summary>
     /// Продолжительность (минут)
@@ -55,7 +55,7 @@ public class Film
     /// <summary>
     /// Жанр
     /// </summary>
-    public string? Genre { get; set; }
+    public string Genre { get; set; } = "";
 
     /// <summary>
     /// Рейтинг (0-10)

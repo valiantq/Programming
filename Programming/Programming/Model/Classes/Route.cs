@@ -8,12 +8,12 @@ public class Route
     /// <summary>
     /// Пункт отправления
     /// </summary>
-    public string? From { get; set; }
+    public string From { get; set; } = "";
 
     /// <summary>
     /// Пункт прибытия
     /// </summary>
-    public string? To { get; set; }
+    public string To { get; set; } = "";
 
     /// <summary>
     /// Время полета в минутах

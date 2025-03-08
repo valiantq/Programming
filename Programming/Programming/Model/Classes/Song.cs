@@ -8,7 +8,7 @@ public class Song
     /// <summary>
     /// Название
     /// </summary>
-    public string? Title { get; set; }
+    public string Title { get; set; } = "";
 
     /// <summary>
     /// Длина песни (в секундах)
@@ -34,7 +34,7 @@ public class Song
     /// <summary>
     /// Жанр
     /// </summary>
-    public string? Genre { get; set; }
+    public string Genre { get; set; } = "";
 
     /// <summary>
     /// Создает объект, представляющий песню

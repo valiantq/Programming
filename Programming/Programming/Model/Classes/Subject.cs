@@ -8,17 +8,17 @@ public class Subject
     /// <summary>
     /// Название
     /// </summary>
-    public string? Name { get; set; }
+    public string Name { get; set; } = "";
 
     /// <summary>
     /// Описание
     /// </summary>
-    public string? Description { get; set; }
+    public string Description { get; set; } = "";
 
     /// <summary>
     /// Преподователь
     /// </summary>
-    public string? Teacher { get; set; }
+    public string Teacher { get; set; } = "";
 
     /// <summary>
     /// Кол-во часов для изучения
@@ -44,7 +44,7 @@ public class Subject
     /// <summary>
     /// Создает объект, представляющий собой учебную дисциплину
     /// </summary>
-    public Subject(string name, string teacher, int hours, string? description = null)
+    public Subject(string name, string teacher, int hours, string description = null)
     {
         Name = name;
         Description = description;
