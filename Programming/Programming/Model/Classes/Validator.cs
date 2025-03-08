@@ -16,11 +16,11 @@ public static class Validator
     {
         if (value < 0)
         {
-            throw new ArgumentException($"Число не должно быть отрицательным. Параметр {paramName}");
+            throw new ArgumentException($"Число не должно быть отрицательным", paramName);
         }
         if (strictCheck && value == 0)
         {
-            throw new ArgumentException($"Число не должно быть равным нулю. Параметр {paramName}");
+            throw new ArgumentException($"Число не должно быть равным нулю", paramName);
         }
     }
 
@@ -49,8 +49,7 @@ public static class Validator
     {
         if (!Regex.IsMatch(value, @"^[a-zA-Z]*$"))
         {
-            throw new ArgumentException("Строка должна содержать только буквы английского алфавита. " +
-                $"Параметр - {paramName}");
+            throw new ArgumentException("Строка должна содержать только буквы английского алфавита", paramName);
         }
     }
 
@@ -63,7 +62,7 @@ public static class Validator
         Regex phoneNumberRegex = new(@"^\+?\d{1,3}-?(\d{3}|\(\d{3}\))-?\d{3}-?\d{2}-?\d{2}$");
         if (!phoneNumberRegex.IsMatch(value))
         {
-            throw new ArgumentException($"Номер телефона был некоректным. Параметр {paramName}");
+            throw new ArgumentException($"Номер телефона был некоректным", paramName);
         }
     }
 }
