@@ -30,7 +30,7 @@ public class Time
         {
             if (value != hours)
             {
-                if (value < 0 || value > 23) throw new ArgumentException("Часы определяются промежутком [0-23]");
+                Validator.AssertInRange(nameof(Hours), value, 0, 23);
                 hours = value;
             }
         }
@@ -46,7 +46,7 @@ public class Time
         {
             if (value != minutes)
             {
-                if (value < 0 || value > 60) throw new ArgumentException("Минуты определяются промежутком [0-60]");
+                Validator.AssertInRange(nameof(Minutes), value, 0, 59);
                 minutes = value;
             }
         }
@@ -62,7 +62,7 @@ public class Time
         {
             if (value != seconds)
             {
-                if (value < 0 || value > 60) throw new ArgumentException("Секунды определяются промежутком [0-60]");
+                Validator.AssertInRange(nameof(Seconds), value, 0, 59);
                 seconds = value;
             }
         }

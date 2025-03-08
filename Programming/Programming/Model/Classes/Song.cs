@@ -25,7 +25,7 @@ public class Song
         {
             if (value != duration)
             {
-                if (value <= 0) throw new ArgumentException("Продолжительность песни не может быть отрицаетельной или нулевой");
+                Validator.AssertPositive(nameof(Duration), value);
                 duration = value;
             }
         }

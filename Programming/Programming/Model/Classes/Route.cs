@@ -30,7 +30,7 @@ public class Route
         {
             if (value != flightTime)
             {
-                if (value < 0) throw new ArgumentException("Время не может быть отрицательным");
+                Validator.AssertPositive(nameof(FlightTime), value);
                 flightTime = value;
             }
         }

@@ -11,6 +11,11 @@ public class RectangleColored
     private float length;
 
     /// <summary>
+    /// Ширина
+    /// </summary>
+    private float width;
+
+    /// <summary>
     /// Высота
     /// </summary>
     public float Length
@@ -20,16 +25,11 @@ public class RectangleColored
         {
             if (value != length)
             {
-                if (value < 0) throw new ArgumentException("Высота прямоугольника не может быть отрицательной");
+                Validator.AssertPositive(nameof(Length), value);
                 length = value;
             }
         }
     }
-
-    /// <summary>
-    /// Ширина
-    /// </summary>
-    private float width;
 
     /// <summary>
     /// Ширина
@@ -41,7 +41,7 @@ public class RectangleColored
         {
             if (value != width)
             {
-                if (value < 0) throw new ArgumentException("Ширина прямоугольника не может быть отрицательной");
+                Validator.AssertPositive(nameof(Width), value);
                 width = value;
             }
         }

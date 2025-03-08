@@ -1,6 +1,4 @@
-﻿using System.Text.RegularExpressions;
-
-namespace Programming.Model;
+﻿namespace Programming.Model;
 
 /// <summary>
 /// Контакт в телефонной книжке
@@ -10,27 +8,70 @@ public class Contact
     /// <summary>
     /// Имя
     /// </summary>
-    public string? Name { get; set; }
+    private string? name;
 
     /// <summary>
     /// Отчество/второе имя
     /// </summary>
-    public string? MiddleName { get; set; }
+    private string? middleName;
 
     /// <summary>
     /// Фамилия
     /// </summary>
-    public string? Surname { get; set; }
+    private string? surname;
+
+    /// <summary>
+    /// Имя
+    /// </summary>
+    public string? Name
+    {
+        get => name;
+        set
+        {
+            if (value != name)
+            {
+                if (value is not null) Validator.AssertContainsOnlyLetters(nameof(Name), value);
+                name = value;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Отчество/второе имя
+    /// </summary>
+    public string? MiddleName
+    {
+        get => middleName;
+        set
+        {
+            if (value != middleName)
+            {
+                if (value is not null) Validator.AssertContainsOnlyLetters(nameof(MiddleName), value);
+                middleName = value;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Фамилия
+    /// </summary>
+    public string? Surname
+    {
+        get => surname;
+        set
+        {
+            if (value != surname)
+            {
+                if (value is not null) Validator.AssertContainsOnlyLetters(nameof(Surname), value);
+                surname = value;
+            }
+        }
+    }
 
     /// <summary>
     /// Описание
     /// </summary>
     public string? Description { get; set; }
-
-    /// <summary>
-    /// Регулярное выражение, для валидации номера телефона
-    /// </summary>
-    private static readonly Regex phoneNumberRegex = new(@"^\+?\d{1,3}-?(\d{3}|\(\d{3}\))-?\d{3}-?\d{2}-?\d{2}$");
 
     /// <summary>
     /// Номер телефона
@@ -47,18 +88,13 @@ public class Contact
         {
             if (value != phoneNumber)
             {
-                if (value is null)
-                {
-                    phoneNumber = value;
-                    return;
-                }
                 
-                if (!phoneNumberRegex.IsMatch(value)) throw new ArgumentException("Номер телефона был некоректным");
+                if (value is not null) Validator.AssertPhoneNumber(nameof(PhoneNumber), value);
                 phoneNumber = value;
             }
         }
     }
-
+        
     /// <summary>
     /// Создает объект, представляющий собой телефонный контакт
     /// </summary>

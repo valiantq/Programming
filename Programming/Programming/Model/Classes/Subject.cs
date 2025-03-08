@@ -34,8 +34,8 @@ public class Subject
         set
         {
             if (value != hours)
-            {
-                if (value < 0) throw new ArgumentException("Количество часов не может быть отрицательным");
+            { 
+                Validator.AssertPositive(nameof(Hours), value);
                 hours = value;
             }
         }

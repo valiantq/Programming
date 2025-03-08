@@ -25,7 +25,7 @@ public class Film
         {
             if (value != duration)
             {
-                if (value < 0) throw new ArgumentException("Время не может быть отрицательным");
+                Validator.AssertPositive(nameof(Duration), value);
                 duration = value;
             }
         }
@@ -46,7 +46,7 @@ public class Film
         {
             if (value != releaseYear)
             {
-                if (value > 2025) throw new ArgumentException("Год выпуска еще не наступил");
+                Validator.AssertInRange(nameof(ReleaseYear), value, 0, DateTime.Now.Year);
                 releaseYear = value;
             }
         }
@@ -72,7 +72,7 @@ public class Film
         {
             if (value != rate)
             {
-                if (value < 0 || value > 10) throw new ArgumentException("Рейтинг определяется в интервале [0-10]");
+                Validator.AssertInRange(nameof(Rate), value, 0, 10);
                 rate = value;
             }
         }
