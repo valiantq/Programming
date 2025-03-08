@@ -25,7 +25,6 @@ public class Film
         {
             if (value != duration)
             {
-                // TODO: Указать ArgumentException в xml-комментариях
                 if (value < 0) throw new ArgumentException("Время не может быть отрицательным");
                 duration = value;
             }
@@ -35,20 +34,20 @@ public class Film
     /// <summary>
     /// Год выпуска
     /// </summary>
-    private int year;
+    private int releaseYear;
 
     /// <summary>
     /// Год выпуска
     /// </summary>
-    public int Year
+    public int ReleaseYear
     {
-        get => year;
+        get => releaseYear;
         set
         {
-            if (value != year)
+            if (value != releaseYear)
             {
-                if (year > 2025) throw new ArgumentException("Год выпуска еще не наступил");
-                year = value;
+                if (value > 2025) throw new ArgumentException("Год выпуска еще не наступил");
+                releaseYear = value;
             }
         }
     }
@@ -86,7 +85,7 @@ public class Film
     {
         Title = title;
         Duration = duration;
-        Year = year;
+        ReleaseYear = year;
         Genre = genre;
         Rate = rate;
     }

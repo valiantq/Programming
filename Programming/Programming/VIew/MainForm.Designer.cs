@@ -48,21 +48,33 @@
             ValuesListBox = new ListBox();
             ThemeFixGroupBox = new GroupBox();
             ClassesPage = new TabPage();
+            FilmsGroupBox = new GroupBox();
+            filmRateLabel = new Label();
+            filmRateTextBox = new TextBox();
+            findFilmButton = new Button();
+            filmReleaseYearLabel = new Label();
+            filmDurationLabel = new Label();
+            filmTitleLabel = new Label();
+            filmReleaseYearTextBox = new TextBox();
+            filmDurationTextBox = new TextBox();
+            filmTitleTextBox = new TextBox();
+            FilmsListBox = new ListBox();
             RectanglesGroupBox = new GroupBox();
             FindRectButton = new Button();
             RectColorLabel = new Label();
+            RectLengthTextBox = new TextBox();
+            RectWidthTextBox = new TextBox();
+            RectListBox = new ListBox();
+            RectColorTextBox = new TextBox();
             RectWidthLabel = new Label();
             RectLengthLabel = new Label();
-            RectColorTextBox = new TextBox();
-            RectWidthTextBox = new TextBox();
-            RectLengthTextBox = new TextBox();
-            RectListBox = new ListBox();
             TabControl.SuspendLayout();
             EnumsPage.SuspendLayout();
             SeasonHandleGroupBox.SuspendLayout();
             WeeklyParsingGroupBox.SuspendLayout();
             EnumElementsGroupBox.SuspendLayout();
             ClassesPage.SuspendLayout();
+            FilmsGroupBox.SuspendLayout();
             RectanglesGroupBox.SuspendLayout();
             SuspendLayout();
             // 
@@ -276,6 +288,7 @@
             // ClassesPage
             // 
             ClassesPage.BackColor = SystemColors.Control;
+            ClassesPage.Controls.Add(FilmsGroupBox);
             ClassesPage.Controls.Add(RectanglesGroupBox);
             ClassesPage.Location = new Point(4, 24);
             ClassesPage.Name = "ClassesPage";
@@ -284,31 +297,150 @@
             ClassesPage.TabIndex = 1;
             ClassesPage.Text = "Classes";
             // 
+            // FilmsGroupBox
+            // 
+            FilmsGroupBox.Controls.Add(filmRateLabel);
+            FilmsGroupBox.Controls.Add(filmRateTextBox);
+            FilmsGroupBox.Controls.Add(findFilmButton);
+            FilmsGroupBox.Controls.Add(filmReleaseYearLabel);
+            FilmsGroupBox.Controls.Add(filmDurationLabel);
+            FilmsGroupBox.Controls.Add(filmTitleLabel);
+            FilmsGroupBox.Controls.Add(filmReleaseYearTextBox);
+            FilmsGroupBox.Controls.Add(filmDurationTextBox);
+            FilmsGroupBox.Controls.Add(filmTitleTextBox);
+            FilmsGroupBox.Controls.Add(FilmsListBox);
+            FilmsGroupBox.Location = new Point(496, 13);
+            FilmsGroupBox.Margin = new Padding(3, 2, 3, 2);
+            FilmsGroupBox.Name = "FilmsGroupBox";
+            FilmsGroupBox.Padding = new Padding(3, 2, 3, 2);
+            FilmsGroupBox.Size = new Size(470, 266);
+            FilmsGroupBox.TabIndex = 1;
+            FilmsGroupBox.TabStop = false;
+            FilmsGroupBox.Text = "Films";
+            // 
+            // filmRateLabel
+            // 
+            filmRateLabel.AutoSize = true;
+            filmRateLabel.Location = new Point(200, 169);
+            filmRateLabel.Name = "filmRateLabel";
+            filmRateLabel.Size = new Size(50, 15);
+            filmRateLabel.TabIndex = 9;
+            filmRateLabel.Text = "Rate/10:";
+            // 
+            // filmRateTextBox
+            // 
+            filmRateTextBox.Location = new Point(200, 186);
+            filmRateTextBox.Margin = new Padding(3, 2, 3, 2);
+            filmRateTextBox.Name = "filmRateTextBox";
+            filmRateTextBox.Size = new Size(176, 23);
+            filmRateTextBox.TabIndex = 8;
+            filmRateTextBox.Text = "8.0";
+            filmRateTextBox.TextChanged += ChangeCurrentFilmRate;
+            // 
+            // findFilmButton
+            // 
+            findFilmButton.Location = new Point(211, 226);
+            findFilmButton.Margin = new Padding(3, 2, 3, 2);
+            findFilmButton.Name = "findFilmButton";
+            findFilmButton.Size = new Size(142, 22);
+            findFilmButton.TabIndex = 7;
+            findFilmButton.Text = "Find";
+            findFilmButton.UseVisualStyleBackColor = true;
+            findFilmButton.Click += FindFilmMaxRate;
+            // 
+            // filmReleaseYearLabel
+            // 
+            filmReleaseYearLabel.AutoSize = true;
+            filmReleaseYearLabel.Location = new Point(200, 119);
+            filmReleaseYearLabel.Name = "filmReleaseYearLabel";
+            filmReleaseYearLabel.Size = new Size(74, 15);
+            filmReleaseYearLabel.TabIndex = 6;
+            filmReleaseYearLabel.Text = "Release year:";
+            // 
+            // filmDurationLabel
+            // 
+            filmDurationLabel.AutoSize = true;
+            filmDurationLabel.Location = new Point(200, 68);
+            filmDurationLabel.Name = "filmDurationLabel";
+            filmDurationLabel.Size = new Size(56, 15);
+            filmDurationLabel.TabIndex = 5;
+            filmDurationLabel.Text = "Duration:";
+            // 
+            // filmTitleLabel
+            // 
+            filmTitleLabel.AutoSize = true;
+            filmTitleLabel.Location = new Point(200, 18);
+            filmTitleLabel.Name = "filmTitleLabel";
+            filmTitleLabel.Size = new Size(32, 15);
+            filmTitleLabel.TabIndex = 4;
+            filmTitleLabel.Text = "Title:";
+            // 
+            // filmReleaseYearTextBox
+            // 
+            filmReleaseYearTextBox.Location = new Point(200, 136);
+            filmReleaseYearTextBox.Margin = new Padding(3, 2, 3, 2);
+            filmReleaseYearTextBox.Name = "filmReleaseYearTextBox";
+            filmReleaseYearTextBox.Size = new Size(176, 23);
+            filmReleaseYearTextBox.TabIndex = 3;
+            filmReleaseYearTextBox.Text = "2013";
+            filmReleaseYearTextBox.TextChanged += ChangeCurrentFilmReleaseYear;
+            // 
+            // filmDurationTextBox
+            // 
+            filmDurationTextBox.Location = new Point(200, 86);
+            filmDurationTextBox.Margin = new Padding(3, 2, 3, 2);
+            filmDurationTextBox.Name = "filmDurationTextBox";
+            filmDurationTextBox.Size = new Size(176, 23);
+            filmDurationTextBox.TabIndex = 2;
+            filmDurationTextBox.Text = "7249";
+            filmDurationTextBox.TextChanged += ChangeCurrentFilmDuration;
+            // 
+            // filmTitleTextBox
+            // 
+            filmTitleTextBox.Location = new Point(200, 35);
+            filmTitleTextBox.Margin = new Padding(3, 2, 3, 2);
+            filmTitleTextBox.Name = "filmTitleTextBox";
+            filmTitleTextBox.Size = new Size(176, 23);
+            filmTitleTextBox.TabIndex = 1;
+            filmTitleTextBox.Text = "The Wolf of Wall Street";
+            filmTitleTextBox.TextChanged += ChangeCurrentFilmTitle;
+            // 
+            // FilmsListBox
+            // 
+            FilmsListBox.FormattingEnabled = true;
+            FilmsListBox.ItemHeight = 15;
+            FilmsListBox.Location = new Point(6, 20);
+            FilmsListBox.Margin = new Padding(3, 2, 3, 2);
+            FilmsListBox.Name = "FilmsListBox";
+            FilmsListBox.Size = new Size(172, 229);
+            FilmsListBox.TabIndex = 0;
+            FilmsListBox.SelectedIndexChanged += SelectFilm;
+            // 
             // RectanglesGroupBox
             // 
             RectanglesGroupBox.Controls.Add(FindRectButton);
             RectanglesGroupBox.Controls.Add(RectColorLabel);
+            RectanglesGroupBox.Controls.Add(RectLengthTextBox);
+            RectanglesGroupBox.Controls.Add(RectWidthTextBox);
+            RectanglesGroupBox.Controls.Add(RectListBox);
+            RectanglesGroupBox.Controls.Add(RectColorTextBox);
             RectanglesGroupBox.Controls.Add(RectWidthLabel);
             RectanglesGroupBox.Controls.Add(RectLengthLabel);
-            RectanglesGroupBox.Controls.Add(RectColorTextBox);
-            RectanglesGroupBox.Controls.Add(RectWidthTextBox);
-            RectanglesGroupBox.Controls.Add(RectLengthTextBox);
-            RectanglesGroupBox.Controls.Add(RectListBox);
-            RectanglesGroupBox.Location = new Point(23, 23);
+            RectanglesGroupBox.Location = new Point(10, 13);
             RectanglesGroupBox.Margin = new Padding(3, 2, 3, 2);
             RectanglesGroupBox.Name = "RectanglesGroupBox";
             RectanglesGroupBox.Padding = new Padding(3, 2, 3, 2);
-            RectanglesGroupBox.Size = new Size(416, 225);
+            RectanglesGroupBox.Size = new Size(480, 266);
             RectanglesGroupBox.TabIndex = 0;
             RectanglesGroupBox.TabStop = false;
             RectanglesGroupBox.Text = "Rectangles";
             // 
             // FindRectButton
             // 
-            FindRectButton.Location = new Point(199, 181);
+            FindRectButton.Location = new Point(211, 226);
             FindRectButton.Margin = new Padding(3, 2, 3, 2);
             FindRectButton.Name = "FindRectButton";
-            FindRectButton.Size = new Size(122, 22);
+            FindRectButton.Size = new Size(145, 22);
             FindRectButton.TabIndex = 7;
             FindRectButton.Text = "Find";
             FindRectButton.UseVisualStyleBackColor = true;
@@ -317,16 +449,57 @@
             // RectColorLabel
             // 
             RectColorLabel.AutoSize = true;
-            RectColorLabel.Location = new Point(199, 119);
+            RectColorLabel.Location = new Point(201, 119);
             RectColorLabel.Name = "RectColorLabel";
             RectColorLabel.Size = new Size(39, 15);
             RectColorLabel.TabIndex = 6;
             RectColorLabel.Text = "Color:";
             // 
+            // RectLengthTextBox
+            // 
+            RectLengthTextBox.Location = new Point(200, 35);
+            RectLengthTextBox.Margin = new Padding(3, 2, 3, 2);
+            RectLengthTextBox.Name = "RectLengthTextBox";
+            RectLengthTextBox.Size = new Size(176, 23);
+            RectLengthTextBox.TabIndex = 1;
+            RectLengthTextBox.Text = "10";
+            RectLengthTextBox.TextChanged += ChangeCurrentRectLength;
+            // 
+            // RectWidthTextBox
+            // 
+            RectWidthTextBox.Location = new Point(201, 86);
+            RectWidthTextBox.Margin = new Padding(3, 2, 3, 2);
+            RectWidthTextBox.Name = "RectWidthTextBox";
+            RectWidthTextBox.Size = new Size(176, 23);
+            RectWidthTextBox.TabIndex = 2;
+            RectWidthTextBox.Text = "25";
+            RectWidthTextBox.TextChanged += ChangeCurrentRectWidth;
+            // 
+            // RectListBox
+            // 
+            RectListBox.FormattingEnabled = true;
+            RectListBox.ItemHeight = 15;
+            RectListBox.Location = new Point(6, 20);
+            RectListBox.Margin = new Padding(3, 2, 3, 2);
+            RectListBox.Name = "RectListBox";
+            RectListBox.Size = new Size(172, 229);
+            RectListBox.TabIndex = 0;
+            RectListBox.SelectedIndexChanged += SelectRectangle;
+            // 
+            // RectColorTextBox
+            // 
+            RectColorTextBox.Location = new Point(201, 136);
+            RectColorTextBox.Margin = new Padding(3, 2, 3, 2);
+            RectColorTextBox.Name = "RectColorTextBox";
+            RectColorTextBox.Size = new Size(176, 23);
+            RectColorTextBox.TabIndex = 3;
+            RectColorTextBox.Text = "Orange";
+            RectColorTextBox.TextChanged += ChangeCurrentRectColor;
+            // 
             // RectWidthLabel
             // 
             RectWidthLabel.AutoSize = true;
-            RectWidthLabel.Location = new Point(199, 68);
+            RectWidthLabel.Location = new Point(201, 68);
             RectWidthLabel.Name = "RectWidthLabel";
             RectWidthLabel.Size = new Size(42, 15);
             RectWidthLabel.TabIndex = 5;
@@ -335,52 +508,11 @@
             // RectLengthLabel
             // 
             RectLengthLabel.AutoSize = true;
-            RectLengthLabel.Location = new Point(199, 18);
+            RectLengthLabel.Location = new Point(200, 18);
             RectLengthLabel.Name = "RectLengthLabel";
             RectLengthLabel.Size = new Size(47, 15);
             RectLengthLabel.TabIndex = 4;
             RectLengthLabel.Text = "Length:";
-            // 
-            // RectColorTextBox
-            // 
-            RectColorTextBox.Location = new Point(199, 136);
-            RectColorTextBox.Margin = new Padding(3, 2, 3, 2);
-            RectColorTextBox.Name = "RectColorTextBox";
-            RectColorTextBox.Size = new Size(123, 23);
-            RectColorTextBox.TabIndex = 3;
-            RectColorTextBox.Text = "Orange";
-            RectColorTextBox.TextChanged += ChangeCurrentRectColor;
-            // 
-            // RectWidthTextBox
-            // 
-            RectWidthTextBox.Location = new Point(199, 86);
-            RectWidthTextBox.Margin = new Padding(3, 2, 3, 2);
-            RectWidthTextBox.Name = "RectWidthTextBox";
-            RectWidthTextBox.Size = new Size(123, 23);
-            RectWidthTextBox.TabIndex = 2;
-            RectWidthTextBox.Text = "25";
-            RectWidthTextBox.TextChanged += ChangeCurrentRectWidth;
-            // 
-            // RectLengthTextBox
-            // 
-            RectLengthTextBox.Location = new Point(199, 35);
-            RectLengthTextBox.Margin = new Padding(3, 2, 3, 2);
-            RectLengthTextBox.Name = "RectLengthTextBox";
-            RectLengthTextBox.Size = new Size(123, 23);
-            RectLengthTextBox.TabIndex = 1;
-            RectLengthTextBox.Text = "10";
-            RectLengthTextBox.TextChanged += ChangeCurrentRectLength;
-            // 
-            // RectListBox
-            // 
-            RectListBox.FormattingEnabled = true;
-            RectListBox.ItemHeight = 15;
-            RectListBox.Location = new Point(5, 20);
-            RectListBox.Margin = new Padding(3, 2, 3, 2);
-            RectListBox.Name = "RectListBox";
-            RectListBox.Size = new Size(169, 184);
-            RectListBox.TabIndex = 0;
-            RectListBox.SelectedIndexChanged += SelectRectangle;
             // 
             // MainForm
             // 
@@ -401,6 +533,8 @@
             EnumElementsGroupBox.ResumeLayout(false);
             EnumElementsGroupBox.PerformLayout();
             ClassesPage.ResumeLayout(false);
+            FilmsGroupBox.ResumeLayout(false);
+            FilmsGroupBox.PerformLayout();
             RectanglesGroupBox.ResumeLayout(false);
             RectanglesGroupBox.PerformLayout();
             ResumeLayout(false);
@@ -437,5 +571,16 @@
         private TextBox RectWidthTextBox;
         private TextBox RectLengthTextBox;
         private Button FindRectButton;
+        private GroupBox FilmsGroupBox;
+        private Button findFilmButton;
+        private Label filmReleaseYearLabel;
+        private Label filmDurationLabel;
+        private Label filmTitleLabel;
+        private TextBox filmReleaseYearTextBox;
+        private TextBox filmDurationTextBox;
+        private TextBox filmTitleTextBox;
+        private ListBox FilmsListBox;
+        private Label filmRateLabel;
+        private TextBox filmRateTextBox;
     }
 }

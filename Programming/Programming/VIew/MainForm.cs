@@ -48,6 +48,36 @@ public partial class MainForm : Form
     }
 
     /// <summary>
+    /// Массив фильмов для отображения
+    /// </summary>
+    private Film[] _films;
+
+    /// <summary>
+    /// Выбранный фильм
+    /// </summary>
+    private Film _currentFilm;
+
+    /// <summary>
+    /// Выбранный фильм<br/>
+    /// При присваивании автоматически выводит его данные в соответствующие TextBox'ы 
+    /// </summary>
+    private Film CurrentFilm
+    {
+        get => _currentFilm;
+        set
+        {
+            if (value != _currentFilm)
+            {
+                _currentFilm = value;
+                filmTitleTextBox.Text = value.Title;
+                filmDurationTextBox.Text = value.Duration.ToString();
+                filmReleaseYearTextBox.Text = value.ReleaseYear.ToString();
+                filmRateTextBox.Text = value.Rate.ToString();
+            }
+        }
+    }
+
+    /// <summary>
     /// Создает главную форму и запускает приложение
     /// </summary>
     public MainForm()
@@ -76,15 +106,32 @@ public partial class MainForm : Form
                 Color = "AnyColor"
             };
             _rectangles[i] = rect;
-        }
 
-        for (int i = 1; i <= 5; i++)
-        {
-            RectListBox.Items.Add("Rectangle " + i.ToString());
+            RectListBox.Items.Add("Rectangle " + (i + 1).ToString());
         }
 
         CurrentRectangle = _rectangles[0];
         _currentRectangle = _rectangles[0];
+
+        // Инициализирует массив фильмов
+        _films = new Film[5];
+
+        for (int i = 0; i < 5; i++)
+        {
+            Film film = new()
+            {
+                Title = "AnyTitle",
+                Duration = rand.Next(3600, 14400),
+                ReleaseYear = rand.Next(1800, DateTime.Now.Year),
+                Rate = rand.Next(0, 10) + rand.Next(0, 10) / 10.0,
+            };
+            _films[i] = film;
+
+            FilmsListBox.Items.Add("Film " + (i + 1).ToString());
+        }
+
+        CurrentFilm = _films[0];
+        _currentFilm = _films[0];
     }
 
     #region Enums logic
@@ -176,9 +223,6 @@ public partial class MainForm : Form
                 ChangeColor(Color.LightBlue);
                 MessageBox.Show("Коньки, лыжи и новый год!", "Настало новое время года");
                 break;
-
-            default:
-                break;
         }
     }
 
@@ -213,7 +257,6 @@ public partial class MainForm : Form
         {
             CurrentRectangle.Length = int.Parse(RectLengthTextBox.Text);
             RectLengthTextBox.BackColor = Color.White;
-
         }
         catch (Exception)
         {
@@ -229,6 +272,7 @@ public partial class MainForm : Form
         try
         {
             CurrentRectangle.Width = int.Parse(RectWidthTextBox.Text);
+            RectWidthTextBox.BackColor = Color.White;
         }
         catch (Exception)
         {
@@ -268,6 +312,100 @@ public partial class MainForm : Form
     private void SelectRectWithMaxWidth(object sender, EventArgs e)
     {
         RectListBox.SelectedIndex = IndexOfMaxWidthRectangle(_rectangles);
+    }
+
+    #endregion
+
+    #region Films logic
+
+    /// <summary>
+    /// Обрабатывает выбор фильма в ListBox'е
+    /// </summary>
+    private void SelectFilm(object sender, EventArgs e)
+    {
+        if (FilmsListBox.SelectedIndex == -1) return;
+        CurrentFilm = _films[((ListBox)sender).SelectedIndex];
+    }
+
+    /// <summary>
+    /// Изменяет название выбранного фильма
+    /// </summary>
+    private void ChangeCurrentFilmTitle(object sender, EventArgs e)
+    {
+        _currentFilm.Title = filmTitleTextBox.Text;
+    }
+
+    /// <summary>
+    /// Изменяет длительность выбранного фильма
+    /// </summary>
+    private void ChangeCurrentFilmDuration(object sender, EventArgs e)
+    {
+        try
+        {
+            _currentFilm.Duration = int.Parse(filmDurationTextBox.Text);
+            filmDurationTextBox.BackColor = Color.White;
+        }
+        catch (Exception)
+        {
+            filmDurationTextBox.BackColor = Color.LightPink;
+        }
+    }
+
+    /// <summary>
+    /// Изменяет год выпуска выбранного фильма
+    /// </summary>
+    private void ChangeCurrentFilmReleaseYear(object sender, EventArgs e)
+    {
+        try
+        {
+            _currentFilm.ReleaseYear = int.Parse(filmReleaseYearTextBox.Text);
+            filmReleaseYearTextBox.BackColor = Color.White;
+        }
+        catch (Exception)
+        {
+            filmReleaseYearTextBox.BackColor = Color.LightPink;
+        }
+    }
+
+    /// <summary>
+    /// Изменяет рейтинг выбранного фильма
+    /// </summary>
+    private void ChangeCurrentFilmRate(object sender, EventArgs e)
+    {
+        try
+        {
+            _currentFilm.Rate = double.Parse(filmRateTextBox.Text);
+            filmRateTextBox.BackColor = Color.White;
+        }
+        catch (Exception)
+        {
+            filmRateTextBox.BackColor = Color.LightPink;
+        }
+    }
+
+    /// <summary>
+    /// Выполняет поиск фильма с наивысшим рейтингом
+    /// </summary>
+    private static int IndexOfFilmWithMaxRate(Film[] films)
+    {
+        int index = 0;
+        for (int i = 1; i < films.Length; i++)
+        {
+            if (films[i].Rate > films[index].Rate)
+            {
+                index = i;
+            }
+        }
+
+        return index;
+    }
+
+    /// <summary>
+    /// Выбирает фильм с максимальным рейтингом
+    /// </summary>
+    private void FindFilmMaxRate(object sender, EventArgs e)
+    {
+        FilmsListBox.SelectedIndex = IndexOfFilmWithMaxRate(_films);
     }
 
     #endregion
