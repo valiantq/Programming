@@ -70,6 +70,8 @@
             RectColorTextBox = new TextBox();
             RectWidthLabel = new Label();
             RectHeightLabel = new Label();
+            RectIDTextBox = new TextBox();
+            RectIDLabel = new Label();
             TabControl.SuspendLayout();
             EnumsPage.SuspendLayout();
             SeasonHandleGroupBox.SuspendLayout();
@@ -315,7 +317,7 @@
             FilmsGroupBox.Margin = new Padding(3, 2, 3, 2);
             FilmsGroupBox.Name = "FilmsGroupBox";
             FilmsGroupBox.Padding = new Padding(3, 2, 3, 2);
-            FilmsGroupBox.Size = new Size(470, 266);
+            FilmsGroupBox.Size = new Size(470, 320);
             FilmsGroupBox.TabIndex = 1;
             FilmsGroupBox.TabStop = false;
             FilmsGroupBox.Text = "Films";
@@ -362,7 +364,7 @@
             // filmDurationLabel
             // 
             filmDurationLabel.AutoSize = true;
-            filmDurationLabel.Location = new Point(200, 68);
+            filmDurationLabel.Location = new Point(200, 69);
             filmDurationLabel.Name = "filmDurationLabel";
             filmDurationLabel.Size = new Size(56, 15);
             filmDurationLabel.TabIndex = 5;
@@ -420,6 +422,8 @@
             // 
             // RectanglesGroupBox
             // 
+            RectanglesGroupBox.Controls.Add(RectIDLabel);
+            RectanglesGroupBox.Controls.Add(RectIDTextBox);
             RectanglesGroupBox.Controls.Add(RectCenterLabel);
             RectanglesGroupBox.Controls.Add(RectCenterTextBox);
             RectanglesGroupBox.Controls.Add(FindRectButton);
@@ -434,7 +438,7 @@
             RectanglesGroupBox.Margin = new Padding(3, 2, 3, 2);
             RectanglesGroupBox.Name = "RectanglesGroupBox";
             RectanglesGroupBox.Padding = new Padding(3, 2, 3, 2);
-            RectanglesGroupBox.Size = new Size(480, 266);
+            RectanglesGroupBox.Size = new Size(480, 320);
             RectanglesGroupBox.TabIndex = 0;
             RectanglesGroupBox.TabStop = false;
             RectanglesGroupBox.Text = "Rectangles";
@@ -442,7 +446,7 @@
             // RectCenterLabel
             // 
             RectCenterLabel.AutoSize = true;
-            RectCenterLabel.Location = new Point(200, 119);
+            RectCenterLabel.Location = new Point(204, 167);
             RectCenterLabel.Name = "RectCenterLabel";
             RectCenterLabel.Size = new Size(45, 15);
             RectCenterLabel.TabIndex = 9;
@@ -450,7 +454,7 @@
             // 
             // RectCenterTextBox
             // 
-            RectCenterTextBox.Location = new Point(200, 136);
+            RectCenterTextBox.Location = new Point(204, 184);
             RectCenterTextBox.Name = "RectCenterTextBox";
             RectCenterTextBox.ReadOnly = true;
             RectCenterTextBox.Size = new Size(180, 23);
@@ -459,7 +463,7 @@
             // 
             // FindRectButton
             // 
-            FindRectButton.Location = new Point(220, 226);
+            FindRectButton.Location = new Point(224, 274);
             FindRectButton.Margin = new Padding(3, 2, 3, 2);
             FindRectButton.Name = "FindRectButton";
             FindRectButton.Size = new Size(140, 22);
@@ -471,7 +475,7 @@
             // RectColorLabel
             // 
             RectColorLabel.AutoSize = true;
-            RectColorLabel.Location = new Point(200, 169);
+            RectColorLabel.Location = new Point(204, 217);
             RectColorLabel.Name = "RectColorLabel";
             RectColorLabel.Size = new Size(39, 15);
             RectColorLabel.TabIndex = 6;
@@ -479,7 +483,7 @@
             // 
             // RectHeightTextBox
             // 
-            RectHeightTextBox.Location = new Point(200, 85);
+            RectHeightTextBox.Location = new Point(204, 133);
             RectHeightTextBox.Margin = new Padding(3, 2, 3, 2);
             RectHeightTextBox.Name = "RectHeightTextBox";
             RectHeightTextBox.Size = new Size(180, 23);
@@ -489,7 +493,7 @@
             // 
             // RectWidthTextBox
             // 
-            RectWidthTextBox.Location = new Point(200, 37);
+            RectWidthTextBox.Location = new Point(204, 85);
             RectWidthTextBox.Margin = new Padding(3, 2, 3, 2);
             RectWidthTextBox.Name = "RectWidthTextBox";
             RectWidthTextBox.Size = new Size(180, 23);
@@ -510,7 +514,7 @@
             // 
             // RectColorTextBox
             // 
-            RectColorTextBox.Location = new Point(200, 186);
+            RectColorTextBox.Location = new Point(204, 234);
             RectColorTextBox.Margin = new Padding(3, 2, 3, 2);
             RectColorTextBox.Name = "RectColorTextBox";
             RectColorTextBox.Size = new Size(180, 23);
@@ -521,7 +525,7 @@
             // RectWidthLabel
             // 
             RectWidthLabel.AutoSize = true;
-            RectWidthLabel.Location = new Point(200, 20);
+            RectWidthLabel.Location = new Point(204, 68);
             RectWidthLabel.Name = "RectWidthLabel";
             RectWidthLabel.Size = new Size(42, 15);
             RectWidthLabel.TabIndex = 5;
@@ -530,11 +534,29 @@
             // RectHeightLabel
             // 
             RectHeightLabel.AutoSize = true;
-            RectHeightLabel.Location = new Point(200, 68);
+            RectHeightLabel.Location = new Point(204, 116);
             RectHeightLabel.Name = "RectHeightLabel";
             RectHeightLabel.Size = new Size(46, 15);
             RectHeightLabel.TabIndex = 4;
             RectHeightLabel.Text = "Height:";
+            // 
+            // RectIDTextBox
+            // 
+            RectIDTextBox.Location = new Point(204, 35);
+            RectIDTextBox.Name = "RectIDTextBox";
+            RectIDTextBox.ReadOnly = true;
+            RectIDTextBox.Size = new Size(180, 23);
+            RectIDTextBox.TabIndex = 10;
+            RectIDTextBox.Text = "0";
+            // 
+            // RectIDLabel
+            // 
+            RectIDLabel.AutoSize = true;
+            RectIDLabel.Location = new Point(204, 17);
+            RectIDLabel.Name = "RectIDLabel";
+            RectIDLabel.Size = new Size(21, 15);
+            RectIDLabel.TabIndex = 11;
+            RectIDLabel.Text = "ID:";
             // 
             // MainForm
             // 
@@ -606,5 +628,7 @@
         private TextBox filmRateTextBox;
         private Label RectCenterLabel;
         private TextBox RectCenterTextBox;
+        private Label RectIDLabel;
+        private TextBox RectIDTextBox;
     }
 }

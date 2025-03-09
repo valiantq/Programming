@@ -3,7 +3,7 @@
 /// <summary>
 /// Геометрическое кольцо
 /// </summary>
-class Ring
+public class Ring
 {
     /// <summary>
     /// Координаты центра кольца на плоскости

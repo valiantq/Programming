@@ -6,6 +6,21 @@
 public class RectangleColored   
 {
     /// <summary>
+    /// Количество всех созданных прямоугольников
+    /// </summary>
+    private static int _allRectanglesCount;
+
+    /// <summary>
+    /// Количество всех созданных прямоугольников
+    /// </summary>
+    public static int AllRectanglesCount { get => _allRectanglesCount; }
+
+    /// <summary>
+    /// ID, равный количетству созданных прямоугольников
+    /// </summary>
+    public int ID { get; init; }
+
+    /// <summary>
     /// Координаты центра прямоугольника на плоскости
     /// </summary>
     public Point2D CenterLocation { get; set; } = new(0, 0);
@@ -66,10 +81,17 @@ public class RectangleColored
         Width = width;
         CenterLocation = center;
         Color = color;
+
+        ID = AllRectanglesCount; 
+        _allRectanglesCount += 1;
     }
 
     /// <summary>
     /// Создает экземпляр без инициализации полей
     /// </summary>
-    public RectangleColored() { }
+    public RectangleColored()
+    {
+        ID = AllRectanglesCount;
+        _allRectanglesCount += 1;
+    }
 }

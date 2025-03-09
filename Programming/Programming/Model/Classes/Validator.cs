@@ -3,7 +3,7 @@
 namespace Programming.Model;
 
 /// <summary>
-/// Используется для валидации значений
+/// Предоставляет статические методы для валидации параметров
 /// </summary>
 public static class Validator
 {

@@ -40,6 +40,7 @@ public partial class MainForm : Form
             if (value != _currentRectangle)
             {
                 _currentRectangle = value;
+                RectIDTextBox.Text = value.ID.ToString();
                 RectHeightTextBox.Text = value.Height.ToString();
                 RectWidthTextBox.Text = value.Width.ToString();
                 RectCenterTextBox.Text = value.CenterLocation.ToString();
