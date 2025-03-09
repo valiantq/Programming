@@ -13,20 +13,20 @@ public class Film
     /// <summary>
     /// Продолжительность (минут)
     /// </summary>
-    private int duration;
+    private int _duration;
 
     /// <summary>
     /// Продолжительность (минут)
     /// </summary>
     public int Duration
     {
-        get => duration;
+        get => _duration;
         set
         {
-            if (value != duration)
+            if (value != _duration)
             {
                 Validator.AssertPositive(nameof(Duration), value);
-                duration = value;
+                _duration = value;
             }
         }
     }
@@ -34,20 +34,20 @@ public class Film
     /// <summary>
     /// Год выпуска
     /// </summary>
-    private int releaseYear;
+    private int _releaseYear;
 
     /// <summary>
     /// Год выпуска
     /// </summary>
     public int ReleaseYear
     {
-        get => releaseYear;
+        get => _releaseYear;
         set
         {
-            if (value != releaseYear)
+            if (value != _releaseYear)
             {
                 Validator.AssertInRange(nameof(ReleaseYear), value, 0, DateTime.Now.Year);
-                releaseYear = value;
+                _releaseYear = value;
             }
         }
     }
@@ -60,20 +60,20 @@ public class Film
     /// <summary>
     /// Рейтинг (0-10)
     /// </summary>
-    private double rate;
+    private double _rate;
 
     /// <summary>
     /// Рейтинг (0-10)
     /// </summary>
     public double Rate
     {
-        get => rate;
+        get => _rate;
         set
         {
-            if (value != rate)
+            if (value != _rate)
             {
                 Validator.AssertInRange(nameof(Rate), value, 0, 10);
-                rate = value;
+                _rate = value;
             }
         }
     }

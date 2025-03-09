@@ -8,7 +8,7 @@ public partial class MainForm : Form
     /// <summary>
     /// Список с названиями перечислений из Model
     /// </summary>
-    private readonly string[] myEnums =
+    private readonly string[] _myEnums =
     [
         nameof(MyColor),
         nameof(Season),
@@ -86,7 +86,7 @@ public partial class MainForm : Form
         InitializeComponent();
 
         // Заполняет ListBox'ы перечислениями
-        EnumsListBox.Items.AddRange(myEnums);
+        EnumsListBox.Items.AddRange(_myEnums);
 
         foreach (var value in Enum.GetValues(typeof(Season)))
         {

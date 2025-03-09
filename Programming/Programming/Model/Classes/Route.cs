@@ -18,20 +18,20 @@ public class Route
     /// <summary>
     /// Время полета в минутах
     /// </summary>
-    private int flightTime;
+    private int _flightTime;
 
     /// <summary>
     /// Время полета в минутах
     /// </summary>
     public int FlightTime
     {
-        get => flightTime;
+        get => _flightTime;
         set
         {
-            if (value != flightTime)
+            if (value != _flightTime)
             {
                 Validator.AssertPositive(nameof(FlightTime), value);
-                flightTime = value;
+                _flightTime = value;
             }
         }
     }

@@ -23,20 +23,20 @@ public class Subject
     /// <summary>
     /// Кол-во часов для изучения
     /// </summary>
-    private int hours;
+    private int _hours;
 
     /// <summary>
     /// Кол-во часов для изучения
     /// </summary>
     public int Hours
     {
-        get => hours;
+        get => _hours;
         set
         {
-            if (value != hours)
+            if (value != _hours)
             { 
                 Validator.AssertPositive(nameof(Hours), value);
-                hours = value;
+                _hours = value;
             }
         }
     }

@@ -13,20 +13,20 @@ public class Song
     /// <summary>
     /// Длина песни (в секундах)
     /// </summary>
-    private int duration;
+    private int _duration;
 
     /// <summary>
     /// Длина песни (в секундах)
     /// </summary>
     public int Duration
     {
-        get => duration;
+        get => _duration;
         set
         {
-            if (value != duration)
+            if (value != _duration)
             {
                 Validator.AssertPositive(nameof(Duration), value);
-                duration = value;
+                _duration = value;
             }
         }
     }

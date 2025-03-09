@@ -8,30 +8,30 @@ public class Contact
     /// <summary>
     /// Имя
     /// </summary>
-    private string name = "";
+    private string _name = "";
 
     /// <summary>
     /// Отчество/второе имя
     /// </summary>
-    private string middleName = "";
+    private string _middleName = "";
 
     /// <summary>
     /// Фамилия
     /// </summary>
-    private string surname = "";
+    private string _surname = "";
 
     /// <summary>
     /// Имя
     /// </summary>
     public string Name
     {
-        get => name;
+        get => _name;
         set
         {
-            if (value != name)
+            if (value != _name)
             {
                 Validator.AssertContainsOnlyLetters(nameof(Name), value);
-                name = value;
+                _name = value;
             }
         }
     }
@@ -41,13 +41,13 @@ public class Contact
     /// </summary>
     public string MiddleName
     {
-        get => middleName;
+        get => _middleName;
         set
         {
-            if (value != middleName)
+            if (value != _middleName)
             {
                 Validator.AssertContainsOnlyLetters(nameof(MiddleName), value);
-                middleName = value;
+                _middleName = value;
             }
         }
     }
@@ -57,13 +57,13 @@ public class Contact
     /// </summary>
     public string Surname
     {
-        get => surname;
+        get => _surname;
         set
         {
-            if (value != surname)
+            if (value != _surname)
             {
                 Validator.AssertContainsOnlyLetters(nameof(Surname), value);
-                surname = value;
+                _surname = value;
             }
         }
     }
@@ -76,20 +76,20 @@ public class Contact
     /// <summary>
     /// Номер телефона
     /// </summary>
-    private string phoneNumber = "";
+    private string _phoneNumber = "";
 
     /// <summary>
     /// Номер телефона
     /// </summary>
     public string PhoneNumber
     {
-        get => phoneNumber;
+        get => _phoneNumber;
         set
         {
-            if (value != phoneNumber)
+            if (value != _phoneNumber)
             {
                 Validator.AssertPhoneNumber(nameof(PhoneNumber), value);
-                phoneNumber = value;
+                _phoneNumber = value;
             }
         }
     }

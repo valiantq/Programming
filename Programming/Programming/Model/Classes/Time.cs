@@ -8,30 +8,30 @@ public class Time
     /// <summary>
     /// Часы
     /// </summary>
-    private int hours;
+    private int _hours;
 
     /// <summary>
     /// Минуты
     /// </summary>
-    private int minutes;
+    private int _minutes;
 
     /// <summary>
     /// Секунды
     /// </summary>
-    private int seconds;
+    private int _seconds;
 
     /// <summary>
     /// Часы
     /// </summary>
     public int Hours
     {
-        get => hours;
+        get => _hours;
         set
         {
-            if (value != hours)
+            if (value != _hours)
             {
                 Validator.AssertInRange(nameof(Hours), value, 0, 23);
-                hours = value;
+                _hours = value;
             }
         }
     }
@@ -41,13 +41,13 @@ public class Time
     /// </summary>
     public int Minutes
     {
-        get => minutes;
+        get => _minutes;
         set
         {
-            if (value != minutes)
+            if (value != _minutes)
             {
                 Validator.AssertInRange(nameof(Minutes), value, 0, 59);
-                minutes = value;
+                _minutes = value;
             }
         }
     }
@@ -57,13 +57,13 @@ public class Time
     /// </summary>
     public int Seconds
     {
-        get => seconds;
+        get => _seconds;
         set
         {
-            if (value != seconds)
+            if (value != _seconds)
             {
                 Validator.AssertInRange(nameof(Seconds), value, 0, 59);
-                seconds = value;
+                _seconds = value;
             }
         }
     }

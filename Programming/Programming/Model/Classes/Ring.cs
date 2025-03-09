@@ -13,22 +13,22 @@ class Ring
     /// <summary>
     /// Внутренний радиус
     /// </summary>
-    private double innerRadius;
+    private double _innerRadius;
 
     /// <summary>
     /// Внешний радиус
     /// </summary>
-    private double outerRadius;
+    private double _outerRadius;
 
     /// <summary>
     /// Внутренний радиус
     /// </summary>
     public double InnerRadius
     {
-        get => innerRadius;
+        get => _innerRadius;
         set
         {
-            if (value != innerRadius)
+            if (value != _innerRadius)
             {
                 Validator.AssertPositive(nameof(InnerRadius), value);
                 if (value > OuterRadius)
@@ -36,7 +36,7 @@ class Ring
                     throw new ArgumentException("Внутренний радиус не может быть больше внешнего.", nameof(InnerRadius));
                 }
 
-                innerRadius = value;
+                _innerRadius = value;
             }
         }
     }
@@ -46,10 +46,10 @@ class Ring
     /// </summary>
     public double OuterRadius
     {
-        get => outerRadius;
+        get => _outerRadius;
         set
         {
-            if (value != outerRadius)
+            if (value != _outerRadius)
             {
                 Validator.AssertPositive(nameof(OuterRadius), value);
                 if (value < InnerRadius)
@@ -57,7 +57,7 @@ class Ring
                     throw new ArgumentException("Внешний радиус не может быть меньше внутреннего", nameof(OuterRadius));
                 }
 
-                outerRadius = value;
+                _outerRadius = value;
             }
         }
     }

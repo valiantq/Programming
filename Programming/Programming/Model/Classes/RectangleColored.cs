@@ -13,25 +13,25 @@ public class RectangleColored
     /// <summary>
     /// Высота
     /// </summary>
-    private double height;
+    private double _height;
 
     /// <summary>
     /// Ширина
     /// </summary>
-    private double width;
+    private double _width;
 
     /// <summary>
     /// Высота
     /// </summary>
     public double Height
     {
-        get => height;
+        get => _height;
         set
         {
-            if (value != height)
+            if (value != _height)
             {
                 Validator.AssertPositive(nameof(Height), value);
-                height = value;
+                _height = value;
             }
         }
     }
@@ -41,13 +41,13 @@ public class RectangleColored
     /// </summary>
     public double Width
     {
-        get => width;
+        get => _width;
         set
         {
-            if (value != width)
+            if (value != _width)
             {
                 Validator.AssertPositive(nameof(Width), value);
-                width = value;
+                _width = value;
             }
         }
     }

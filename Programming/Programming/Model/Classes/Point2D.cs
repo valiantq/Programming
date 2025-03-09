@@ -8,23 +8,23 @@ public class Point2D
     /// <summary>
     /// Координата по оси X
     /// </summary>
-    private double x;
+    private double _x;
 
     /// <summary>
     /// Координата по оси Y
     /// </summary>
-    private double y;
+    private double _y;
 
     /// <summary>
     /// Координата по оси X
     /// </summary>
     public double X
     {
-        get => x;
+        get => _x;
         init
         {
             Validator.AssertPositive(nameof(X), value, strictCheck: false);
-            x = value;
+            _x = value;
         }
     }
 
@@ -33,11 +33,11 @@ public class Point2D
     /// </summary>
     public double Y
     {
-        get => y;
+        get => _y;
         init
         {
             Validator.AssertPositive(nameof(Y), value, strictCheck: false);
-            y = value;
+            _y = value;
         }
     }
 
