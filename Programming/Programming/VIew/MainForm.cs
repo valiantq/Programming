@@ -1,5 +1,5 @@
 using Programming.Model;
-using Rectangle = Programming.Model.RectangleColored;
+using Rectangle = Programming.Model.Geometry.RectangleColored;
 
 namespace Programming;
 
@@ -40,11 +40,11 @@ public partial class MainForm : Form
             if (value != _currentRectangle)
             {
                 _currentRectangle = value;
-                RectIDTextBox.Text = value.ID.ToString();
-                RectHeightTextBox.Text = value.Height.ToString();
-                RectWidthTextBox.Text = value.Width.ToString();
-                RectCenterTextBox.Text = value.CenterLocation.ToString();
-                RectColorTextBox.Text = value.Color;
+                ClassesRectIDTextBox.Text = value.ID.ToString();
+                ClassesRectHeightTextBox.Text = value.Height.ToString();
+                ClassesRectWidthTextBox.Text = value.Width.ToString();
+                ClassesRectCenterTextBox.Text = value.CenterLocation.ToString();
+                ClassesRectColorTextBox.Text = value.Color;
             }
         }
     }
@@ -71,10 +71,10 @@ public partial class MainForm : Form
             if (value != _currentFilm)
             {
                 _currentFilm = value;
-                filmTitleTextBox.Text = value.Title;
-                filmDurationTextBox.Text = value.Duration.ToString();
-                filmReleaseYearTextBox.Text = value.ReleaseYear.ToString();
-                filmRateTextBox.Text = value.Rate.ToString();
+                FilmTitleTextBox.Text = value.Title;
+                FilmDurationTextBox.Text = value.Duration.ToString();
+                FilmReleaseYearTextBox.Text = value.ReleaseYear.ToString();
+                FilmRateTextBox.Text = value.Rate.ToString();
             }
         }
     }
@@ -85,6 +85,9 @@ public partial class MainForm : Form
     public MainForm()
     {
         InitializeComponent();
+
+        // TODO: For debug
+        TabControl.SelectedIndex = 2;
 
         // Заполняет ListBox'ы перечислениями
         EnumsListBox.Items.AddRange(_myEnums);
@@ -109,7 +112,7 @@ public partial class MainForm : Form
             };
             _rectangles[i] = rect;
 
-            RectListBox.Items.Add("Rectangle " + (i + 1).ToString());
+            ClassesRectsListBox.Items.Add("Rectangle " + (i + 1).ToString());
         }
 
         CurrentRectangle = _rectangles[0];
@@ -246,7 +249,7 @@ public partial class MainForm : Form
     /// </summary>
     private void SelectRectangle(object sender, EventArgs e)
     {
-        if (RectListBox.SelectedIndex == -1) return;
+        if (ClassesRectsListBox.SelectedIndex == -1) return;
         CurrentRectangle = _rectangles[((ListBox)sender).SelectedIndex];
     }
 
@@ -257,12 +260,12 @@ public partial class MainForm : Form
     {
         try
         {
-            CurrentRectangle.Height = int.Parse(RectHeightTextBox.Text);
-            RectHeightTextBox.BackColor = Color.White;
+            CurrentRectangle.Height = int.Parse(ClassesRectHeightTextBox.Text);
+            ClassesRectHeightTextBox.BackColor = Color.White;
         }
         catch (Exception)
         {
-            RectHeightTextBox.BackColor = Color.LightPink;
+            ClassesRectHeightTextBox.BackColor = Color.LightPink;
         }
     }
 
@@ -273,12 +276,12 @@ public partial class MainForm : Form
     {
         try
         {
-            CurrentRectangle.Width = int.Parse(RectWidthTextBox.Text);
-            RectWidthTextBox.BackColor = Color.White;
+            CurrentRectangle.Width = int.Parse(ClassesRectWidthTextBox.Text);
+            ClassesRectWidthTextBox.BackColor = Color.White;
         }
         catch (Exception)
         {
-            RectWidthTextBox.BackColor = Color.LightPink;
+            ClassesRectWidthTextBox.BackColor = Color.LightPink;
         }
     }
 
@@ -287,7 +290,7 @@ public partial class MainForm : Form
     /// </summary>
     private void ChangeCurrentRectColor(object sender, EventArgs e)
     {
-        CurrentRectangle.Color = RectColorTextBox.Text;
+        CurrentRectangle.Color = ClassesRectColorTextBox.Text;
     }
 
     /// <summary>
@@ -313,7 +316,7 @@ public partial class MainForm : Form
     /// </summary>
     private void SelectRectWithMaxWidth(object sender, EventArgs e)
     {
-        RectListBox.SelectedIndex = IndexOfMaxWidthRectangle(_rectangles);
+        ClassesRectsListBox.SelectedIndex = IndexOfMaxWidthRectangle(_rectangles);
     }
 
     #endregion
@@ -334,7 +337,7 @@ public partial class MainForm : Form
     /// </summary>
     private void ChangeCurrentFilmTitle(object sender, EventArgs e)
     {
-        _currentFilm.Title = filmTitleTextBox.Text;
+        _currentFilm.Title = FilmTitleTextBox.Text;
     }
 
     /// <summary>
@@ -344,12 +347,12 @@ public partial class MainForm : Form
     {
         try
         {
-            _currentFilm.Duration = int.Parse(filmDurationTextBox.Text);
-            filmDurationTextBox.BackColor = Color.White;
+            _currentFilm.Duration = int.Parse(FilmDurationTextBox.Text);
+            FilmDurationTextBox.BackColor = Color.White;
         }
         catch (Exception)
         {
-            filmDurationTextBox.BackColor = Color.LightPink;
+            FilmDurationTextBox.BackColor = Color.LightPink;
         }
     }
 
@@ -360,12 +363,12 @@ public partial class MainForm : Form
     {
         try
         {
-            _currentFilm.ReleaseYear = int.Parse(filmReleaseYearTextBox.Text);
-            filmReleaseYearTextBox.BackColor = Color.White;
+            _currentFilm.ReleaseYear = int.Parse(FilmReleaseYearTextBox.Text);
+            FilmReleaseYearTextBox.BackColor = Color.White;
         }
         catch (Exception)
         {
-            filmReleaseYearTextBox.BackColor = Color.LightPink;
+            FilmReleaseYearTextBox.BackColor = Color.LightPink;
         }
     }
 
@@ -376,12 +379,12 @@ public partial class MainForm : Form
     {
         try
         {
-            _currentFilm.Rate = double.Parse(filmRateTextBox.Text);
-            filmRateTextBox.BackColor = Color.White;
+            _currentFilm.Rate = double.Parse(FilmRateTextBox.Text);
+            FilmRateTextBox.BackColor = Color.White;
         }
         catch (Exception)
         {
-            filmRateTextBox.BackColor = Color.LightPink;
+            FilmRateTextBox.BackColor = Color.LightPink;
         }
     }
 

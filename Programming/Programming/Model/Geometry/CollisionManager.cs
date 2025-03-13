@@ -1,4 +1,5 @@
-﻿namespace Programming.Model.Classes;
+﻿namespace Programming.Model.Geometry;
+
 using Rectangle = RectangleColored;
 
 /// <summary>
