@@ -1,22 +1,22 @@
 ﻿namespace Programming.Model;
 
 /// <summary>
-/// Точка в двумерном пространстве
+/// Хранит координаты точки в двумерном пространстве.
 /// </summary>
 public class Point2D
 {
     /// <summary>
-    /// Координата по оси X
+    /// Координата по оси X.
     /// </summary>
     private double _x;
 
     /// <summary>
-    /// Координата по оси Y
+    /// Координата по оси Y.
     /// </summary>
     private double _y;
 
     /// <summary>
-    /// Координата по оси X
+    /// Возвращает и задает координату точки по оси X.
     /// </summary>
     public double X
     {
@@ -29,7 +29,7 @@ public class Point2D
     }
 
     /// <summary>
-    /// Координата по оси Y
+    /// Возвращает и задает координату точки по оси Y.
     /// </summary>
     public double Y
     {
@@ -42,7 +42,7 @@ public class Point2D
     }
 
     /// <summary>
-    /// Создает экземпляр точки в двумерном пространстве
+    /// Создает экземпляр точки в двумерном пространстве.
     /// </summary>
     /// <param name="x"></param>
     /// <param name="y"></param>

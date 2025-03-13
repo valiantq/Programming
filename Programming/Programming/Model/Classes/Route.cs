@@ -1,27 +1,27 @@
 ﻿namespace Programming.Model;
 
 /// <summary>
-/// Авиарейс
+/// Хранит данные авиарейса.
 /// </summary>
 public class Route
 {
     /// <summary>
-    /// Пункт отправления
+    /// Пункт отправления.
     /// </summary>
     public string From { get; set; } = "";
 
     /// <summary>
-    /// Пункт прибытия
+    /// Пункт прибытия.
     /// </summary>
     public string To { get; set; } = "";
 
     /// <summary>
-    /// Время полета в минутах
+    /// Время полета в минутах.
     /// </summary>
     private int _flightTime;
 
     /// <summary>
-    /// Время полета в минутах
+    /// Время полета в минутах.
     /// </summary>
     public int FlightTime
     {
@@ -36,6 +36,9 @@ public class Route
         }
     }
 
+    /// <summary>
+    /// Создает объект маршрута.
+    /// </summary>
     public Route(string from, string to, int flightTime)
     {
         From = from;
@@ -44,7 +47,7 @@ public class Route
     }
 
     /// <summary>
-    /// Создает экземпляр без инициализации полей
+    /// Создает экземпляр без инициализации полей.
     /// </summary>
     public Route() { }
 }

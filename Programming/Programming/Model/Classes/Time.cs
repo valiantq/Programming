@@ -1,27 +1,27 @@
 ﻿namespace Programming.Model;
 
 /// <summary>
-/// Время с точностью до секунд
+/// Хранит данные о времени с точностью до секунд.
 /// </summary>
 public class Time
 {
     /// <summary>
-    /// Часы
+    /// Часы.
     /// </summary>
     private int _hours;
 
     /// <summary>
-    /// Минуты
+    /// Минуты.
     /// </summary>
     private int _minutes;
 
     /// <summary>
-    /// Секунды
+    /// Секунды.
     /// </summary>
     private int _seconds;
 
     /// <summary>
-    /// Часы
+    /// Часы.
     /// </summary>
     public int Hours
     {
@@ -37,7 +37,7 @@ public class Time
     }
 
     /// <summary>
-    /// Минуты
+    /// Минуты.
     /// </summary>
     public int Minutes
     {
@@ -53,7 +53,7 @@ public class Time
     }
 
     /// <summary>
-    /// Секунды
+    /// Секунды.
     /// </summary>
     public int Seconds
     {
@@ -69,7 +69,7 @@ public class Time
     }
 
     /// <summary>
-    /// Создает объект времени с указанными параметрами
+    /// Создает объект времени с указанными параметрами.
     /// </summary>
     public Time(int hours, int minutes, int seconds)
     {
@@ -79,7 +79,7 @@ public class Time
     }
 
     /// <summary>
-    /// Создает экземпляр без инициализации полей
+    /// Создает экземпляр без инициализации полей.
     /// </summary>
     public Time() { }
 }

@@ -2,12 +2,12 @@
 using Rectangle = RectangleColored;
 
 /// <summary>
-/// Предостовляет статические методы для проверки пересечения фигур
+/// Предостовляет статические методы для проверки пересечения фигур.
 /// </summary>
 public static class CollisionManager
 {
     /// <summary>
-    /// Проверяет наличие пересечения прямоугольников
+    /// Проверяет наличие пересечения прямоугольников.
     /// </summary>
     public static bool IsCollision(Rectangle rect1, Rectangle rect2)
     {
@@ -19,7 +19,7 @@ public static class CollisionManager
     }
 
     /// <summary>
-    /// Проверяет наличие пересечения колец
+    /// Проверяет наличие пересечения колец.
     /// </summary>
     public static bool IsCollision(Ring ring1, Ring ring2)
     {

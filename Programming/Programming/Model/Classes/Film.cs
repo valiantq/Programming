@@ -1,22 +1,23 @@
 ﻿namespace Programming.Model;
 
 /// <summary>
-/// Фильм
+/// Хранит данные о фильме.
 /// </summary>
 public class Film
 {
     /// <summary>
-    /// Название
+    /// Возвращает и задает название фильма.
     /// </summary>
     public string Title { get; set; } = "";
 
     /// <summary>
-    /// Продолжительность (минут)
+    /// Продолжительность в минутах.
     /// </summary>
     private int _duration;
 
     /// <summary>
-    /// Продолжительность (минут)
+    /// Возвращает и задает продолжительность фильма в минутах.<br/>
+    /// Проверяется на положительность.
     /// </summary>
     public int Duration
     {
@@ -32,12 +33,13 @@ public class Film
     }
     
     /// <summary>
-    /// Год выпуска
+    /// Год выпуска.
     /// </summary>
     private int _releaseYear;
 
     /// <summary>
-    /// Год выпуска
+    /// Возвращает и задает год выпуска фильма.
+    /// Меньше либо равен нулю и больше либо равен текущему году.
     /// </summary>
     public int ReleaseYear
     {
@@ -53,17 +55,18 @@ public class Film
     }
 
     /// <summary>
-    /// Жанр
+    /// Возвращает и задает жанр фильма.
     /// </summary>
     public string Genre { get; set; } = "";
 
     /// <summary>
-    /// Рейтинг (0-10)
+    /// Рейтинг (0-10).
     /// </summary>
     private double _rate;
 
     /// <summary>
-    /// Рейтинг (0-10)
+    /// Возвращает и задает рейтинг фильма (0-10).<br/>
+    /// Проверяется на корректность.
     /// </summary>
     public double Rate
     {
@@ -79,7 +82,7 @@ public class Film
     }
     
     /// <summary>
-    /// Создает фильм с указанными параметрами
+    /// Создает фильм с указанными параметрами.
     /// </summary>
     public Film(string title, int duration, int year, string genre, double rate)
     {
@@ -91,7 +94,7 @@ public class Film
     }
 
     /// <summary>
-    /// Создает экземпляр без инициализации полей
+    /// Создает экземпляр без инициализации полей.
     /// </summary>
     public Film() { }
 

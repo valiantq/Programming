@@ -1,27 +1,28 @@
 ﻿namespace Programming.Model;
 
 /// <summary>
-/// Контакт в телефонной книжке
+/// Хранит данные телефонного контакта.
 /// </summary>
 public class Contact
 {
     /// <summary>
-    /// Имя
+    /// Имя.
     /// </summary>
     private string _name = "";
 
     /// <summary>
-    /// Отчество/второе имя
+    /// Отчество/второе имя.
     /// </summary>
     private string _middleName = "";
 
     /// <summary>
-    /// Фамилия
+    /// Фамилия.
     /// </summary>
     private string _surname = "";
 
     /// <summary>
-    /// Имя
+    /// Возвращает и задает имя контакта.<br/>
+    /// Содержит только английские буквы.
     /// </summary>
     public string Name
     {
@@ -37,7 +38,8 @@ public class Contact
     }
 
     /// <summary>
-    /// Отчество/второе имя
+    /// Возвращает и задает отчество/второе контакта.<br/>
+    /// Содержит только английские буквы.
     /// </summary>
     public string MiddleName
     {
@@ -53,7 +55,8 @@ public class Contact
     }
 
     /// <summary>
-    /// Фамилия
+    /// Возвращает и задает фамилию контакта.<br/>
+    /// Содержит только английские буквы.
     /// </summary>
     public string Surname
     {
@@ -69,17 +72,18 @@ public class Contact
     }
 
     /// <summary>
-    /// Описание
+    /// Возвращает и задает описание контакта.
     /// </summary>
     public string Description { get; set; } = "";
 
     /// <summary>
-    /// Номер телефона
+    /// Номер телефона.
     /// </summary>
     private string _phoneNumber = "";
 
     /// <summary>
-    /// Номер телефона
+    /// Возвращает и задает номер телефона.<br/>
+    /// Проходит проверку корректность.
     /// </summary>
     public string PhoneNumber
     {
@@ -95,7 +99,7 @@ public class Contact
     }
         
     /// <summary>
-    /// Создает объект, представляющий собой телефонный контакт
+    /// Создает объект, представляющий собой телефонный контакт.
     /// </summary>
     public Contact(string phoneNumber,
                    string name,
@@ -111,7 +115,7 @@ public class Contact
     }
 
     /// <summary>
-    /// Создает экземпляр без инициализации полей
+    /// Создает экземпляр без инициализации полей.
     /// </summary>
     public Contact() { }
 }

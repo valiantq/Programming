@@ -1,22 +1,22 @@
 ﻿namespace Programming.Model;
 
 /// <summary>
-/// Песня
+/// Хранит данные песни.
 /// </summary>
 public class Song
 {
     /// <summary>
-    /// Название
+    /// Название.
     /// </summary>
     public string Title { get; set; } = "";
 
     /// <summary>
-    /// Длина песни (в секундах)
+    /// Длина песни (в секундах).
     /// </summary>
     private int _duration;
 
     /// <summary>
-    /// Длина песни (в секундах)
+    /// Длина песни (в секундах).
     /// </summary>
     public int Duration
     {
@@ -32,12 +32,12 @@ public class Song
     }
 
     /// <summary>
-    /// Жанр
+    /// Жанр.
     /// </summary>
     public string Genre { get; set; } = "";
 
     /// <summary>
-    /// Создает объект, представляющий песню
+    /// Создает объект, представляющий песню.
     /// </summary>
     public Song(string title, int duration, string genre)
     {
@@ -47,7 +47,7 @@ public class Song
     }
 
     /// <summary>
-    /// Создает экземпляр без инициализации полей
+    /// Создает экземпляр без инициализации полей.
     /// </summary>
     public Song() { }
 }

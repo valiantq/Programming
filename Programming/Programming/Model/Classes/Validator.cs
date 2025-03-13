@@ -3,14 +3,14 @@
 namespace Programming.Model;
 
 /// <summary>
-/// Предоставляет статические методы для валидации параметров
+/// Предоставляет статические методы для валидации параметров.
 /// </summary>
 public static class Validator
 {
     /// <summary>
-    /// Проверяет численный параметр на положительность
+    /// Проверяет численный параметр на положительность.
     /// </summary>
-    /// <param name="strictCheck">Будет ли выполнена проверка на равенство нулю</param>
+    /// <param name="strictCheck">Будет ли выполнена проверка на равенство нулю.</param>
     /// <exception cref="ArgumentException"></exception>
     public static void AssertPositive(string paramName, double value, bool strictCheck = true)
     {
@@ -25,7 +25,7 @@ public static class Validator
     }
 
     /// <summary>
-    /// Проверяет численный параметр на вхождение в указанный промежуток
+    /// Проверяет численный параметр на нестрогое вхождение в указанный промежуток.
     /// </summary>
     /// <exception cref="ArgumentOutOfRangeException"></exception>
     public static void AssertInRange(string paramName, double value, double min, double max)
@@ -42,7 +42,7 @@ public static class Validator
     }
 
     /// <summary>
-    /// Проверяет что значение указанного строкого свойства содержит только английские буквы
+    /// Проверяет что значение указанного строкого свойства содержит только английские буквы.
     /// </summary>
     /// <exception cref="ArgumentException">sdsd</exception>
     public static void AssertContainsOnlyLetters(string paramName, string value)
@@ -54,7 +54,7 @@ public static class Validator
     }
 
     /// <summary>
-    /// Проверяет строку, содержащую номер телефона на корректность
+    /// Проверяет строку, содержащую номер телефона на корректность.
     /// </summary>
     /// <exception cref="ArgumentException"></exception>
     public static void AssertPhoneNumber(string paramName, string value)

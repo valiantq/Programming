@@ -1,27 +1,27 @@
 ﻿namespace Programming.Model;
 
 /// <summary>
-/// Геометрическое кольцо
+/// Хранит данные геометрического кольца.
 /// </summary>
 public class Ring
 {
     /// <summary>
-    /// Координаты центра кольца на плоскости
+    /// Координаты центра кольца на плоскости.
     /// </summary>
     public Point2D CenterLocation { get; set; } = new(0, 0);
 
     /// <summary>
-    /// Внутренний радиус
+    /// Внутренний радиус.
     /// </summary>
     private double _innerRadius;
 
     /// <summary>
-    /// Внешний радиус
+    /// Внешний радиус.
     /// </summary>
     private double _outerRadius;
 
     /// <summary>
-    /// Внутренний радиус
+    /// Внутренний радиус.
     /// </summary>
     public double InnerRadius
     {
@@ -42,7 +42,7 @@ public class Ring
     }
 
     /// <summary>
-    /// Внешний радиус
+    /// Внешний радиус.
     /// </summary>
     public double OuterRadius
     {
@@ -63,7 +63,7 @@ public class Ring
     }
 
     /// <summary>
-    /// Площадь
+    /// Площадь.
     /// </summary>
     public double Area
     {
@@ -71,11 +71,8 @@ public class Ring
     }
 
     /// <summary>
-    /// Создает экземпляр кольца
+    /// Создает экземпляр кольца.
     /// </summary>
-    /// <param name="center"></param>
-    /// <param name="innerRadius"></param>
-    /// <param name="outerRadius"></param>
     public Ring(Point2D centerLocation, double innerRadius, double outerRadius)
     {
         CenterLocation = centerLocation;

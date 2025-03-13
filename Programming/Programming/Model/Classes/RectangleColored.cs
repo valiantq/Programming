@@ -1,42 +1,42 @@
 ﻿namespace Programming.Model;
 
 /// <summary>
-/// Прямоугольник
+/// Хранит данные прямоугольника.
 /// </summary>
 public class RectangleColored   
 {
     /// <summary>
-    /// Количество всех созданных прямоугольников
+    /// Количество всех созданных прямоугольников.
     /// </summary>
     private static int _allRectanglesCount;
 
     /// <summary>
-    /// Количество всех созданных прямоугольников
+    /// Возвращает количество всех созданных прямоугольников.
     /// </summary>
     public static int AllRectanglesCount { get => _allRectanglesCount; }
 
     /// <summary>
-    /// ID, равный количетству созданных прямоугольников
+    /// Возвращает ID, равный количетству созданных прямоугольников.
     /// </summary>
     public int ID { get; init; }
 
     /// <summary>
-    /// Координаты центра прямоугольника на плоскости
+    /// Возвращает и задает координаты центра прямоугольника на плоскости.
     /// </summary>
     public Point2D CenterLocation { get; set; } = new(0, 0);
 
     /// <summary>
-    /// Высота
+    /// Высота.
     /// </summary>
     private double _height;
 
     /// <summary>
-    /// Ширина
+    /// Ширина.
     /// </summary>
     private double _width;
 
     /// <summary>
-    /// Высота
+    /// Возвращает и задает высоту прямоугольника.
     /// </summary>
     public double Height
     {
@@ -52,7 +52,7 @@ public class RectangleColored
     }
 
     /// <summary>
-    /// Ширина
+    /// Возвращает и задает ширину прямоугольника.
     /// </summary>
     public double Width
     {
@@ -68,12 +68,12 @@ public class RectangleColored
     }
 
     /// <summary>
-    /// Цвет
+    /// Возвращает и задает цвет прямоугольника.
     /// </summary>
     public string? Color { get; set; }
 
     /// <summary>
-    /// Создает прямоугольник с указанными параметрами
+    /// Создает прямоугольник с указанными параметрами.
     /// </summary>
     public RectangleColored(double height, double width, Point2D center, string color)
     {
@@ -82,12 +82,10 @@ public class RectangleColored
         CenterLocation = center;
         Color = color;
 
-        ID = AllRectanglesCount; 
-        _allRectanglesCount += 1;
     }
 
     /// <summary>
-    /// Создает экземпляр без инициализации полей
+    /// Создает экземпляр без инициализации полей.
     /// </summary>
     public RectangleColored()
     {

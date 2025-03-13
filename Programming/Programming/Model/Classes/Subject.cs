@@ -1,32 +1,32 @@
 ﻿namespace Programming.Model;
 
 /// <summary>
-/// Учебная дисциплина
+/// Хранит данные об учебной дисциплине.
 /// </summary>
 public class Subject
 {
     /// <summary>
-    /// Название
+    /// Название.
     /// </summary>
     public string Name { get; set; } = "";
 
     /// <summary>
-    /// Описание
+    /// Описание.
     /// </summary>
     public string Description { get; set; } = "";
 
     /// <summary>
-    /// Преподователь
+    /// Преподователь.
     /// </summary>
     public string Teacher { get; set; } = "";
 
     /// <summary>
-    /// Кол-во часов для изучения
+    /// Кол-во часов для изучения.
     /// </summary>
     private int _hours;
 
     /// <summary>
-    /// Кол-во часов для изучения
+    /// Кол-во часов для изучения.
     /// </summary>
     public int Hours
     {
@@ -42,9 +42,9 @@ public class Subject
     }
 
     /// <summary>
-    /// Создает объект, представляющий собой учебную дисциплину
+    /// Создает объект, представляющий собой учебную дисциплину.
     /// </summary>
-    public Subject(string name, string teacher, int hours, string description = null)
+    public Subject(string name, string teacher, int hours, string description)
     {
         Name = name;
         Description = description;
@@ -53,7 +53,7 @@ public class Subject
     }
 
     /// <summary>
-    /// Создает экземпляр без инициализации полей
+    /// Создает экземпляр без инициализации полей.
     /// </summary>
     public Subject() { }
 }
