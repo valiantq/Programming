@@ -92,4 +92,10 @@ public class RectangleColored
         ID = AllRectanglesCount;
         _allRectanglesCount += 1;
     }
+
+    public override string ToString()
+    {
+        return $"{ID}: {{X={CenterLocation.X}; Y={CenterLocation.Y}; " +
+               $"W={Width}; H={Height}}}";
+    }
 }

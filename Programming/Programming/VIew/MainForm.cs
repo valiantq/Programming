@@ -6,9 +6,9 @@ namespace Programming;
 public partial class MainForm : Form
 {
     /// <summary>
-    /// Список с названиями перечислений из Model
+    /// Список с названиями перечислений для вывода.
     /// </summary>
-    private readonly string[] _myEnums =
+    private readonly string[] _enums =
     [
         nameof(MyColor),
         nameof(Season),
@@ -19,49 +19,45 @@ public partial class MainForm : Form
     ];
 
     /// <summary>
-    /// Массив прямоугольников для отображения
+    /// Массив прямоугольников для отображения на вкладке ClassesPage.
     /// </summary>
-    private Rectangle[] _rectangles;
+    private Rectangle[] _rectanglesClassesPage;
 
     /// <summary>
-    /// Выбранный прямоугольник
+    /// Массив фильмов для отображения.
     /// </summary>
-    private Rectangle _currentRectangle;
+    private Film[] _films;
 
     /// <summary>
-    /// Выбранный прямоугольник<br/>
-    /// При присваивании автоматически выводит его данные в соответствующие TextBox'ы
+    /// Выбранный на вкладке Classes прямоугольник.
     /// </summary>
-    private Rectangle CurrentRectangle
+    private Rectangle _currentRectClassesPage;
+
+    /// <summary>
+    /// Выбранный фильм.
+    /// </summary>
+    private Film _currentFilm;
+
+    /// <summary>
+    /// Возвращает и задает выбранный на вкладке Classes прямоугольник .<br/>
+    /// При присваивании автоматически выводит его данные в соответствующие TextBox'ы.
+    /// </summary>
+    private Rectangle CurrentRectangleClassesPage
     {
-        get => _currentRectangle;
+        get => _currentRectClassesPage;
         set
         {
-            if (value != _currentRectangle)
+            if (value != _currentRectClassesPage)
             {
-                _currentRectangle = value;
-                ClassesRectIDTextBox.Text = value.ID.ToString();
-                ClassesRectHeightTextBox.Text = value.Height.ToString();
-                ClassesRectWidthTextBox.Text = value.Width.ToString();
-                ClassesRectCenterTextBox.Text = value.CenterLocation.ToString();
-                ClassesRectColorTextBox.Text = value.Color;
+                _currentRectClassesPage = value;
+                ShowRectInfoClassesPage(value);
             }
         }
     }
 
     /// <summary>
-    /// Массив фильмов для отображения
-    /// </summary>
-    private Film[] _films;
-
-    /// <summary>
-    /// Выбранный фильм
-    /// </summary>
-    private Film _currentFilm;
-
-    /// <summary>
-    /// Выбранный фильм<br/>
-    /// При присваивании автоматически выводит его данные в соответствующие TextBox'ы 
+    /// Выбранный фильм.<br/>
+    /// При присваивании автоматически выводит его данные в соответствующие TextBox'ы.
     /// </summary>
     private Film CurrentFilm
     {
@@ -71,78 +67,44 @@ public partial class MainForm : Form
             if (value != _currentFilm)
             {
                 _currentFilm = value;
-                FilmTitleTextBox.Text = value.Title;
-                FilmDurationTextBox.Text = value.Duration.ToString();
-                FilmReleaseYearTextBox.Text = value.ReleaseYear.ToString();
-                FilmRateTextBox.Text = value.Rate.ToString();
+                ShowFilmInfo(value);
             }
         }
     }
 
     /// <summary>
-    /// Создает главную форму и запускает приложение
+    /// Создает главную форму и запускает приложение.
     /// </summary>
     public MainForm()
     {
         InitializeComponent();
 
+        InitializeEnums();
+        InitializeRectsForClassesPage();
+        InitializeFilms();
+
         // TODO: For debug
         TabControl.SelectedIndex = 2;
+    }
 
-        // Заполняет ListBox'ы перечислениями
-        EnumsListBox.Items.AddRange(_myEnums);
+    #region Enums logic
+
+    /// <summary>
+    /// Инициализирует EnumsListBox значениями.
+    /// </summary>
+    private void InitializeEnums()
+    {
+        EnumsListBox.Items.AddRange(_enums);
 
         foreach (var value in Enum.GetValues(typeof(Season)))
         {
             SeasonHandleComboBox.Items.Add(value);
         }
         SeasonHandleComboBox.SelectedIndex = 0;
-
-        // Инициализирует массив прямоугольников
-        _rectangles = new Rectangle[5];
-
-        Random rand = new();
-        for (int i = 0; i < 5; i++)
-        {
-            Rectangle rect = new()
-            {
-                Width = rand.Next(5, 50),
-                Height = rand.Next(5, 50),
-                Color = "AnyColor"
-            };
-            _rectangles[i] = rect;
-
-            ClassesRectsListBox.Items.Add("Rectangle " + (i + 1).ToString());
-        }
-
-        CurrentRectangle = _rectangles[0];
-        _currentRectangle = _rectangles[0];
-
-        // Инициализирует массив фильмов
-        _films = new Film[5];
-
-        for (int i = 0; i < 5; i++)
-        {
-            Film film = new()
-            {
-                Title = "AnyTitle",
-                Duration = rand.Next(3600, 14400),
-                ReleaseYear = rand.Next(1800, DateTime.Now.Year),
-                Rate = rand.Next(0, 10) + rand.Next(0, 10) / 10.0,
-            };
-            _films[i] = film;
-
-            FilmsListBox.Items.Add("Film " + (i + 1).ToString());
-        }
-
-        CurrentFilm = _films[0];
-        _currentFilm = _films[0];
     }
 
-    #region Enums logic
-
     /// <summary>
-    /// Выводит элементы выбранного перечисления в ValuesListBox
+    /// Выводит элементы выбранного перечисления в ValuesListBox.
     /// </summary>
     private void ShowEnumValues(object sender, EventArgs e)
     {
@@ -157,7 +119,7 @@ public partial class MainForm : Form
     }
 
     /// <summary>
-    /// Выводит число соответствующее выбранному значению из перечисления
+    /// Выводит число соответствующее выбранному значению из перечисления.
     /// </summary>
     private void ShowIntValue(object sender, EventArgs e)
     {
@@ -168,7 +130,7 @@ public partial class MainForm : Form
     }
 
     /// <summary>
-    /// Возвращает тип перечисления выбранного в указанном ListBox
+    /// Возвращает тип перечисления выбранного в указанном ListBox.
     /// </summary>
     private static Type? GetSelectedEnum(ListBox listBox)
     {
@@ -179,7 +141,7 @@ public partial class MainForm : Form
     }
 
     /// <summary>
-    /// Парсит к дню недели значение, введенное в текстовое поле 
+    /// Парсит к дню недели значение, введенное в текстовое поле.
     /// </summary>
     private void ParseWeekday(object sender, EventArgs e)
     {
@@ -203,7 +165,7 @@ public partial class MainForm : Form
 
     /// <summary>
     /// Выполняет некоторые видимые пользователем действия,<br/>
-    /// в зависимости от выбранного времени года
+    /// в зависимости от выбранного времени года.
     /// </summary>
     private void ChangeSeason(object sender, EventArgs e)
     {
@@ -232,7 +194,7 @@ public partial class MainForm : Form
     }
 
     /// <summary>
-    /// Меняет звет некоторых элементов на указанный
+    /// Меняет цвет некоторых элементов на указанный.
     /// </summary>
     private void ChangeColor(Color color)
     {
@@ -242,25 +204,50 @@ public partial class MainForm : Form
 
     #endregion
 
-    #region Rectangles logic
+    #region Rectangles logic (Classes Page)
 
     /// <summary>
-    /// Обрабатывает смену выбранного прямоугольника
+    /// Инициализирует прямоугольники для ClassesPage.
+    /// </summary>
+    private void InitializeRectsForClassesPage()
+    {
+        _rectanglesClassesPage = new Rectangle[5];
+
+        Random rand = new();
+        for (int i = 0; i < 5; i++)
+        {
+            Rectangle rect = new()
+            {
+                Width = rand.Next(5, 50),
+                Height = rand.Next(5, 50),
+                Color = "AnyColor"
+            };
+            _rectanglesClassesPage[i] = rect;
+
+            ClassesRectsListBox.Items.Add("Rectangle " + (i + 1).ToString());
+        }
+
+        CurrentRectangleClassesPage = _rectanglesClassesPage[0];
+        _currentRectClassesPage = _rectanglesClassesPage[0];
+    }
+
+    /// <summary>
+    /// Обрабатывает смену выбранного прямоугольника.
     /// </summary>
     private void SelectRectangle(object sender, EventArgs e)
     {
         if (ClassesRectsListBox.SelectedIndex == -1) return;
-        CurrentRectangle = _rectangles[((ListBox)sender).SelectedIndex];
+        CurrentRectangleClassesPage = _rectanglesClassesPage[((ListBox)sender).SelectedIndex];
     }
 
     /// <summary>
-    /// Изменяет длинну выбранного прямоугольника
+    /// Изменяет длинну выбранного прямоугольника.
     /// </summary>
     private void ChangeCurrentRectLength(object sender, EventArgs e)
     {
         try
         {
-            CurrentRectangle.Height = int.Parse(ClassesRectHeightTextBox.Text);
+            CurrentRectangleClassesPage.Height = int.Parse(ClassesRectHeightTextBox.Text);
             ClassesRectHeightTextBox.BackColor = Color.White;
         }
         catch (Exception)
@@ -270,13 +257,13 @@ public partial class MainForm : Form
     }
 
     /// <summary>
-    /// Изменяет ширину выбранного прямоугольника
+    /// Изменяет ширину выбранного прямоугольника.
     /// </summary>
     private void ChangeCurrentRectWidth(object sender, EventArgs e)
     {
         try
         {
-            CurrentRectangle.Width = int.Parse(ClassesRectWidthTextBox.Text);
+            CurrentRectangleClassesPage.Width = int.Parse(ClassesRectWidthTextBox.Text);
             ClassesRectWidthTextBox.BackColor = Color.White;
         }
         catch (Exception)
@@ -286,15 +273,27 @@ public partial class MainForm : Form
     }
 
     /// <summary>
-    /// Изменяет цвет выбранного прямоугольника
+    /// Выводит свойства прямоугольника на вкладку ClassesPage
     /// </summary>
-    private void ChangeCurrentRectColor(object sender, EventArgs e)
+    private void ShowRectInfoClassesPage(Rectangle rect)
     {
-        CurrentRectangle.Color = ClassesRectColorTextBox.Text;
+        ClassesRectIDTextBox.Text = rect.ID.ToString();
+        ClassesRectHeightTextBox.Text = rect.Height.ToString();
+        ClassesRectWidthTextBox.Text = rect.Width.ToString();
+        ClassesRectCenterTextBox.Text = rect.CenterLocation.ToString();
+        ClassesRectColorTextBox.Text = rect.Color;
     }
 
     /// <summary>
-    /// Выполняет поиск прямоугольника с наибольшей шириной
+    /// Изменяет цвет выбранного прямоугольника.
+    /// </summary>
+    private void ChangeCurrentRectColor(object sender, EventArgs e)
+    {
+        CurrentRectangleClassesPage.Color = ClassesRectColorTextBox.Text;
+    }
+
+    /// <summary>
+    /// Выполняет поиск прямоугольника с наибольшей шириной.
     /// </summary>
     /// <returns>Его индекс</returns>
     private static int IndexOfMaxWidthRectangle(Rectangle[] rects)
@@ -312,11 +311,11 @@ public partial class MainForm : Form
     }
 
     /// <summary>
-    /// Выбирает прямоугольник с максимальной шириной в RectListBox
+    /// Выбирает прямоугольник с максимальной шириной в RectListBox.
     /// </summary>
     private void SelectRectWithMaxWidth(object sender, EventArgs e)
     {
-        ClassesRectsListBox.SelectedIndex = IndexOfMaxWidthRectangle(_rectangles);
+        ClassesRectsListBox.SelectedIndex = IndexOfMaxWidthRectangle(_rectanglesClassesPage);
     }
 
     #endregion
@@ -324,7 +323,33 @@ public partial class MainForm : Form
     #region Films logic
 
     /// <summary>
-    /// Обрабатывает выбор фильма в ListBox'е
+    /// Инициализирует фильмы.
+    /// </summary>
+    private void InitializeFilms()
+    {
+        _films = new Film[5];
+
+        Random rand = new();
+        for (int i = 0; i < 5; i++)
+        {
+            Film film = new()
+            {
+                Title = "AnyTitle",
+                Duration = rand.Next(3600, 14400),
+                ReleaseYear = rand.Next(1800, DateTime.Now.Year),
+                Rate = rand.Next(0, 10) + rand.Next(0, 10) / 10.0,
+            };
+            _films[i] = film;
+
+            FilmsListBox.Items.Add("Film " + (i + 1).ToString());
+        }
+
+        CurrentFilm = _films[0];
+        _currentFilm = _films[0];
+    }
+
+    /// <summary>
+    /// Обрабатывает выбор фильма в ListBox'е.
     /// </summary>
     private void SelectFilm(object sender, EventArgs e)
     {
@@ -333,7 +358,7 @@ public partial class MainForm : Form
     }
 
     /// <summary>
-    /// Изменяет название выбранного фильма
+    /// Изменяет название выбранного фильма.
     /// </summary>
     private void ChangeCurrentFilmTitle(object sender, EventArgs e)
     {
@@ -341,7 +366,7 @@ public partial class MainForm : Form
     }
 
     /// <summary>
-    /// Изменяет длительность выбранного фильма
+    /// Изменяет длительность выбранного фильма.
     /// </summary>
     private void ChangeCurrentFilmDuration(object sender, EventArgs e)
     {
@@ -357,7 +382,7 @@ public partial class MainForm : Form
     }
 
     /// <summary>
-    /// Изменяет год выпуска выбранного фильма
+    /// Изменяет год выпуска выбранного фильма.
     /// </summary>
     private void ChangeCurrentFilmReleaseYear(object sender, EventArgs e)
     {
@@ -373,7 +398,7 @@ public partial class MainForm : Form
     }
 
     /// <summary>
-    /// Изменяет рейтинг выбранного фильма
+    /// Изменяет рейтинг выбранного фильма.
     /// </summary>
     private void ChangeCurrentFilmRate(object sender, EventArgs e)
     {
@@ -389,7 +414,18 @@ public partial class MainForm : Form
     }
 
     /// <summary>
-    /// Выполняет поиск фильма с наивысшим рейтингом
+    /// Выводит информацию о фильме на ClassesPage.
+    /// </summary>
+    private void ShowFilmInfo(Film film)
+    {
+        FilmTitleTextBox.Text = film.Title;
+        FilmDurationTextBox.Text = film.Duration.ToString();
+        FilmReleaseYearTextBox.Text = film.ReleaseYear.ToString();
+        FilmRateTextBox.Text = film.Rate.ToString();
+    }
+
+    /// <summary>
+    /// Выполняет поиск фильма с наивысшим рейтингом.
     /// </summary>
     private static int IndexOfFilmWithMaxRate(Film[] films)
     {
@@ -406,7 +442,7 @@ public partial class MainForm : Form
     }
 
     /// <summary>
-    /// Выбирает фильм с максимальным рейтингом
+    /// Выбирает фильм с максимальным рейтингом.
     /// </summary>
     private void FindFilmMaxRate(object sender, EventArgs e)
     {
