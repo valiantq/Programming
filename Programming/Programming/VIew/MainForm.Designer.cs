@@ -30,7 +30,7 @@
         {
             RectanglesPage = new TabPage();
             RectanglesPageLayoutPanel = new TableLayoutPanel();
-            RectsCanvasPanel = new Panel();
+            CanvasPanel = new Panel();
             RectsListBox = new ListBox();
             RectListLabel = new Label();
             SelectedRectLayoutPanel = new TableLayoutPanel();
@@ -112,7 +112,7 @@
             RectanglesPage.Controls.Add(RectanglesPageLayoutPanel);
             RectanglesPage.Location = new Point(4, 24);
             RectanglesPage.Name = "RectanglesPage";
-            RectanglesPage.Size = new Size(976, 537);
+            RectanglesPage.Size = new Size(976, 533);
             RectanglesPage.TabIndex = 2;
             RectanglesPage.Text = "Rectangles";
             // 
@@ -121,7 +121,7 @@
             RectanglesPageLayoutPanel.ColumnCount = 2;
             RectanglesPageLayoutPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40F));
             RectanglesPageLayoutPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 60F));
-            RectanglesPageLayoutPanel.Controls.Add(RectsCanvasPanel, 1, 0);
+            RectanglesPageLayoutPanel.Controls.Add(CanvasPanel, 1, 0);
             RectanglesPageLayoutPanel.Controls.Add(RectsListBox, 0, 1);
             RectanglesPageLayoutPanel.Controls.Add(RectListLabel, 0, 0);
             RectanglesPageLayoutPanel.Controls.Add(SelectedRectLayoutPanel, 0, 2);
@@ -132,19 +132,19 @@
             RectanglesPageLayoutPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 30F));
             RectanglesPageLayoutPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
             RectanglesPageLayoutPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            RectanglesPageLayoutPanel.Size = new Size(976, 537);
+            RectanglesPageLayoutPanel.Size = new Size(976, 533);
             RectanglesPageLayoutPanel.TabIndex = 0;
             // 
-            // RectsCanvasPanel
+            // CanvasPanel
             // 
-            RectsCanvasPanel.BorderStyle = BorderStyle.FixedSingle;
-            RectsCanvasPanel.Dock = DockStyle.Fill;
-            RectsCanvasPanel.Location = new Point(395, 5);
-            RectsCanvasPanel.Margin = new Padding(5);
-            RectsCanvasPanel.Name = "RectsCanvasPanel";
-            RectanglesPageLayoutPanel.SetRowSpan(RectsCanvasPanel, 3);
-            RectsCanvasPanel.Size = new Size(576, 527);
-            RectsCanvasPanel.TabIndex = 0;
+            CanvasPanel.BorderStyle = BorderStyle.FixedSingle;
+            CanvasPanel.Dock = DockStyle.Fill;
+            CanvasPanel.Location = new Point(395, 5);
+            CanvasPanel.Margin = new Padding(5);
+            CanvasPanel.Name = "CanvasPanel";
+            RectanglesPageLayoutPanel.SetRowSpan(CanvasPanel, 3);
+            CanvasPanel.Size = new Size(576, 523);
+            CanvasPanel.TabIndex = 0;
             // 
             // RectsListBox
             // 
@@ -153,8 +153,9 @@
             RectsListBox.ItemHeight = 15;
             RectsListBox.Location = new Point(3, 33);
             RectsListBox.Name = "RectsListBox";
-            RectsListBox.Size = new Size(384, 247);
+            RectsListBox.Size = new Size(384, 245);
             RectsListBox.TabIndex = 3;
+            RectsListBox.SelectedIndexChanged += SelectRectangle;
             // 
             // RectListLabel
             // 
@@ -173,14 +174,14 @@
             SelectedRectLayoutPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 250F));
             SelectedRectLayoutPanel.Controls.Add(SelectedRectPanel, 1, 0);
             SelectedRectLayoutPanel.Dock = DockStyle.Fill;
-            SelectedRectLayoutPanel.Location = new Point(0, 283);
+            SelectedRectLayoutPanel.Location = new Point(0, 281);
             SelectedRectLayoutPanel.Margin = new Padding(0);
             SelectedRectLayoutPanel.Name = "SelectedRectLayoutPanel";
             SelectedRectLayoutPanel.RowCount = 2;
             SelectedRectLayoutPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 250F));
             SelectedRectLayoutPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             SelectedRectLayoutPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 15F));
-            SelectedRectLayoutPanel.Size = new Size(390, 254);
+            SelectedRectLayoutPanel.Size = new Size(390, 252);
             SelectedRectLayoutPanel.TabIndex = 5;
             // 
             // SelectedRectPanel
@@ -214,6 +215,7 @@
             DeleteRectButton.TabIndex = 1;
             DeleteRectButton.Text = "Delete";
             DeleteRectButton.UseVisualStyleBackColor = true;
+            DeleteRectButton.Click += RemoveSelectedRectangle;
             // 
             // AddRectButton
             // 
@@ -224,6 +226,7 @@
             AddRectButton.TabIndex = 0;
             AddRectButton.Text = "Add";
             AddRectButton.UseVisualStyleBackColor = true;
+            AddRectButton.Click += AddRandomRectangle;
             // 
             // RectWidthLabel
             // 
@@ -240,6 +243,7 @@
             RectHeightTextBox.Name = "RectHeightTextBox";
             RectHeightTextBox.Size = new Size(170, 23);
             RectHeightTextBox.TabIndex = 1;
+            RectHeightTextBox.Leave += ChangeCurrentRectProperty;
             // 
             // RectXLabel
             // 
@@ -264,6 +268,7 @@
             RectYTextBox.Name = "RectYTextBox";
             RectYTextBox.Size = new Size(170, 23);
             RectYTextBox.TabIndex = 4;
+            RectYTextBox.Leave += ChangeCurrentRectProperty;
             // 
             // RectWidthTextBox
             // 
@@ -271,6 +276,7 @@
             RectWidthTextBox.Name = "RectWidthTextBox";
             RectWidthTextBox.Size = new Size(170, 23);
             RectWidthTextBox.TabIndex = 3;
+            RectWidthTextBox.Leave += ChangeCurrentRectProperty;
             // 
             // SelectedRectLabel
             // 
@@ -287,6 +293,7 @@
             RectXTextBox.Name = "RectXTextBox";
             RectXTextBox.Size = new Size(170, 23);
             RectXTextBox.TabIndex = 0;
+            RectXTextBox.Leave += ChangeCurrentRectProperty;
             // 
             // RectHeightLabel
             // 
@@ -323,7 +330,7 @@
             ClassesPage.Location = new Point(4, 24);
             ClassesPage.Name = "ClassesPage";
             ClassesPage.Padding = new Padding(7, 3, 7, 7);
-            ClassesPage.Size = new Size(976, 537);
+            ClassesPage.Size = new Size(976, 533);
             ClassesPage.TabIndex = 1;
             ClassesPage.Text = "Classes";
             // 
@@ -533,7 +540,7 @@
             ClassesRectHeightTextBox.Size = new Size(180, 23);
             ClassesRectHeightTextBox.TabIndex = 1;
             ClassesRectHeightTextBox.Text = "10";
-            ClassesRectHeightTextBox.TextChanged += ChangeCurrentRectLength;
+            ClassesRectHeightTextBox.TextChanged += ChangeCurrentRectLengthClassesPage;
             // 
             // ClassesRectWidthTextBox
             // 
@@ -543,7 +550,7 @@
             ClassesRectWidthTextBox.Size = new Size(180, 23);
             ClassesRectWidthTextBox.TabIndex = 2;
             ClassesRectWidthTextBox.Text = "25";
-            ClassesRectWidthTextBox.TextChanged += ChangeCurrentRectWidth;
+            ClassesRectWidthTextBox.TextChanged += ChangeCurrentRectWidthClassesPage;
             // 
             // ClassesRectsListBox
             // 
@@ -554,7 +561,7 @@
             ClassesRectsListBox.Name = "ClassesRectsListBox";
             ClassesRectsListBox.Size = new Size(172, 229);
             ClassesRectsListBox.TabIndex = 0;
-            ClassesRectsListBox.SelectedIndexChanged += SelectRectangle;
+            ClassesRectsListBox.SelectedIndexChanged += SelectRectangleClassesPage;
             // 
             // ClassesRectColorTextBox
             // 
@@ -564,7 +571,7 @@
             ClassesRectColorTextBox.Size = new Size(180, 23);
             ClassesRectColorTextBox.TabIndex = 3;
             ClassesRectColorTextBox.Text = "Orange";
-            ClassesRectColorTextBox.TextChanged += ChangeCurrentRectColor;
+            ClassesRectColorTextBox.TextChanged += ChangeCurrentRectColorClassesPage;
             // 
             // ClassesRectWidthLabel
             // 
@@ -594,7 +601,7 @@
             EnumsPage.Location = new Point(4, 24);
             EnumsPage.Name = "EnumsPage";
             EnumsPage.Padding = new Padding(7, 3, 7, 7);
-            EnumsPage.Size = new Size(976, 537);
+            EnumsPage.Size = new Size(976, 533);
             EnumsPage.TabIndex = 0;
             EnumsPage.Text = "Enums";
             // 
@@ -608,7 +615,7 @@
             SeasonHandleGroupBox.Location = new Point(465, 380);
             SeasonHandleGroupBox.Margin = new Padding(5);
             SeasonHandleGroupBox.Name = "SeasonHandleGroupBox";
-            SeasonHandleGroupBox.Size = new Size(504, 150);
+            SeasonHandleGroupBox.Size = new Size(504, 146);
             SeasonHandleGroupBox.TabIndex = 6;
             SeasonHandleGroupBox.TabStop = false;
             SeasonHandleGroupBox.Text = "Season Handle";
@@ -652,7 +659,7 @@
             WeeklyParsingGroupBox.Location = new Point(7, 380);
             WeeklyParsingGroupBox.Margin = new Padding(5);
             WeeklyParsingGroupBox.Name = "WeeklyParsingGroupBox";
-            WeeklyParsingGroupBox.Size = new Size(448, 150);
+            WeeklyParsingGroupBox.Size = new Size(448, 146);
             WeeklyParsingGroupBox.TabIndex = 5;
             WeeklyParsingGroupBox.TabStop = false;
             WeeklyParsingGroupBox.Text = "Weekly Parsing";
@@ -789,7 +796,7 @@
             TabControl.Name = "TabControl";
             TabControl.Padding = new Point(0, 0);
             TabControl.SelectedIndex = 0;
-            TabControl.Size = new Size(984, 565);
+            TabControl.Size = new Size(984, 561);
             TabControl.TabIndex = 0;
             // 
             // MainForm
@@ -797,10 +804,10 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Control;
-            ClientSize = new Size(984, 565);
+            ClientSize = new Size(984, 561);
             Controls.Add(TabControl);
             Font = new Font("Segoe UI", 9F);
-            MinimumSize = new Size(645, 600);
+            MinimumSize = new Size(645, 598);
             Name = "MainForm";
             Text = "Programming";
             RectanglesPage.ResumeLayout(false);
@@ -873,7 +880,7 @@
         private GroupBox ThemeFixGroupBox;
         private TabControl TabControl;
         private TableLayoutPanel RectanglesPageLayoutPanel;
-        private Panel RectsCanvasPanel;
+        private Panel CanvasPanel;
         private Label SelectedRectLabel;
         private Label RectHeightLabel;
         private TextBox RectYTextBox;

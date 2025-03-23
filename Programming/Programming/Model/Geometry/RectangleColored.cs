@@ -23,7 +23,7 @@ public class RectangleColored
     /// <summary>
     /// Возвращает и задает координаты центра прямоугольника на плоскости.
     /// </summary>
-    public Point2D CenterLocation { get; set; } = new(0, 0);
+    public Point2D Center { get; set; } = new(0, 0);
 
     /// <summary>
     /// Высота.
@@ -79,9 +79,8 @@ public class RectangleColored
     {
         Height = height;
         Width = width;
-        CenterLocation = center;
+        Center = center;
         Color = color;
-
     }
 
     /// <summary>
@@ -95,7 +94,7 @@ public class RectangleColored
 
     public override string ToString()
     {
-        return $"{ID}: {{X={CenterLocation.X}; Y={CenterLocation.Y}; " +
+        return $"{ID}: {{X={Center.X}; Y={Center.Y}; " +
                $"W={Width}; H={Height}}}";
     }
 }

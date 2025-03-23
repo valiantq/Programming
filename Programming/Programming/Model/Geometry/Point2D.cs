@@ -44,13 +44,16 @@ public class Point2D
     /// <summary>
     /// Создает экземпляр точки в двумерном пространстве.
     /// </summary>
-    /// <param name="x"></param>
-    /// <param name="y"></param>
     public Point2D(double x, double y)
     {
         X = x;
         Y = y;
     }
+
+    /// <summary>
+    /// Создает экземпляр точки в двумерном пространстве c нулевыми коорданатами.
+    /// </summary>
+    public Point2D() { }
 
     public override string ToString()
     {

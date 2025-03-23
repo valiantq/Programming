@@ -12,8 +12,8 @@ public static class CollisionManager
     /// </summary>
     public static bool IsCollision(Rectangle rect1, Rectangle rect2)
     {
-        double dx = Math.Abs(rect1.CenterLocation.X - rect2.CenterLocation.X);
-        double dy = Math.Abs(rect1.CenterLocation.Y - rect2.CenterLocation.Y);
+        double dx = Math.Abs(rect1.Center.X - rect2.Center.X);
+        double dy = Math.Abs(rect1.Center.Y - rect2.Center.Y);
 
         return dx < Math.Abs(rect1.Width  - rect2.Width ) / 2 &&
                dy < Math.Abs(rect1.Height - rect2.Height) / 2;

@@ -1,4 +1,5 @@
 using Programming.Model;
+using Programming.Model.Geometry;
 using Rectangle = Programming.Model.Geometry.RectangleColored;
 
 namespace Programming;
@@ -29,9 +30,19 @@ public partial class MainForm : Form
     private Film[] _films;
 
     /// <summary>
-    /// Выбранный на вкладке Classes прямоугольник.
+    /// Список прямугольников для отображения на вкладке RectanglesPage.
     /// </summary>
-    private Rectangle _currentRectClassesPage;
+    private List<Rectangle> _rectangles;
+
+    /// <summary>
+    /// Список панелей для отображения прямоугольников
+    /// </summary>
+    private List<Panel> _rectanglePanels;
+
+    /// <summary>
+    /// Выбранный на ClassesPage прямоугольник.
+    /// </summary>
+    private Rectangle _currentRectangleClassesPage;
 
     /// <summary>
     /// Выбранный фильм.
@@ -39,24 +50,29 @@ public partial class MainForm : Form
     private Film _currentFilm;
 
     /// <summary>
-    /// Возвращает и задает выбранный на вкладке Classes прямоугольник .<br/>
+    /// Выбранный на RectanglesPage прямоугольник.
+    /// </summary>
+    private Rectangle _currentRectangle;
+
+    /// <summary>
+    /// Возвращает и задает выбранный на ClassesPage прямоугольник .<br/>
     /// При присваивании автоматически выводит его данные в соответствующие TextBox'ы.
     /// </summary>
     private Rectangle CurrentRectangleClassesPage
     {
-        get => _currentRectClassesPage;
+        get => _currentRectangleClassesPage;
         set
         {
-            if (value != _currentRectClassesPage)
+            if (value != _currentRectangleClassesPage)
             {
-                _currentRectClassesPage = value;
+                _currentRectangleClassesPage = value;
                 ShowRectInfoClassesPage(value);
             }
         }
     }
-
+        
     /// <summary>
-    /// Выбранный фильм.<br/>
+    /// Возвращает и задает выбранный фильм.<br/>
     /// При присваивании автоматически выводит его данные в соответствующие TextBox'ы.
     /// </summary>
     private Film CurrentFilm
@@ -73,6 +89,23 @@ public partial class MainForm : Form
     }
 
     /// <summary>
+    /// Возвращает и задает выбранный на RectanglesPage прямоугольник.<br/>
+    /// При присваивании автоматически выводит его данные в соответствующие TextBox'ы.
+    /// </summary>
+    private Rectangle CurrentRectangle
+    {
+        get => _currentRectangle;
+        set
+        {
+            if (value != _currentRectangle)
+            {
+                _currentRectangle = value;
+                ShowRectangleInfo(value);
+            }
+        }
+    }
+
+    /// <summary>
     /// Создает главную форму и запускает приложение.
     /// </summary>
     public MainForm()
@@ -80,8 +113,9 @@ public partial class MainForm : Form
         InitializeComponent();
 
         InitializeEnums();
-        InitializeRectsForClassesPage();
+        InitializeRectanglesForClassesPage();
         InitializeFilms();
+        InitializeRectangles();
 
         // TODO: For debug
         TabControl.SelectedIndex = 2;
@@ -209,7 +243,7 @@ public partial class MainForm : Form
     /// <summary>
     /// Инициализирует прямоугольники для ClassesPage.
     /// </summary>
-    private void InitializeRectsForClassesPage()
+    private void InitializeRectanglesForClassesPage()
     {
         _rectanglesClassesPage = new Rectangle[5];
 
@@ -228,13 +262,13 @@ public partial class MainForm : Form
         }
 
         CurrentRectangleClassesPage = _rectanglesClassesPage[0];
-        _currentRectClassesPage = _rectanglesClassesPage[0];
+        _currentRectangleClassesPage = _rectanglesClassesPage[0];
     }
 
     /// <summary>
     /// Обрабатывает смену выбранного прямоугольника.
     /// </summary>
-    private void SelectRectangle(object sender, EventArgs e)
+    private void SelectRectangleClassesPage(object sender, EventArgs e)
     {
         if (ClassesRectsListBox.SelectedIndex == -1) return;
         CurrentRectangleClassesPage = _rectanglesClassesPage[((ListBox)sender).SelectedIndex];
@@ -243,7 +277,7 @@ public partial class MainForm : Form
     /// <summary>
     /// Изменяет длинну выбранного прямоугольника.
     /// </summary>
-    private void ChangeCurrentRectLength(object sender, EventArgs e)
+    private void ChangeCurrentRectLengthClassesPage(object sender, EventArgs e)
     {
         try
         {
@@ -259,7 +293,7 @@ public partial class MainForm : Form
     /// <summary>
     /// Изменяет ширину выбранного прямоугольника.
     /// </summary>
-    private void ChangeCurrentRectWidth(object sender, EventArgs e)
+    private void ChangeCurrentRectWidthClassesPage(object sender, EventArgs e)
     {
         try
         {
@@ -280,14 +314,14 @@ public partial class MainForm : Form
         ClassesRectIDTextBox.Text = rect.ID.ToString();
         ClassesRectHeightTextBox.Text = rect.Height.ToString();
         ClassesRectWidthTextBox.Text = rect.Width.ToString();
-        ClassesRectCenterTextBox.Text = rect.CenterLocation.ToString();
+        ClassesRectCenterTextBox.Text = rect.Center.ToString();
         ClassesRectColorTextBox.Text = rect.Color;
     }
 
     /// <summary>
     /// Изменяет цвет выбранного прямоугольника.
     /// </summary>
-    private void ChangeCurrentRectColor(object sender, EventArgs e)
+    private void ChangeCurrentRectColorClassesPage(object sender, EventArgs e)
     {
         CurrentRectangleClassesPage.Color = ClassesRectColorTextBox.Text;
     }
@@ -447,6 +481,180 @@ public partial class MainForm : Form
     private void FindFilmMaxRate(object sender, EventArgs e)
     {
         FilmsListBox.SelectedIndex = IndexOfFilmWithMaxRate(_films);
+    }
+
+    #endregion
+
+    #region Rectangles logic (Rectangles Page)
+
+    /// <summary>
+    /// Инциализирует список прямоугольников 5-ю случайными экземплярами.
+    /// </summary> 
+    private void InitializeRectangles()
+    {
+        _rectangles = [];
+        _rectanglePanels = [];
+
+        for (int i = 0; i < 5; i++)
+        {
+            AddRandomRectangle(new object(), new EventArgs());
+        }
+    }
+
+    /// <summary>
+    /// Добавляет случайный прямоугольник.
+    /// </summary>
+    private void AddRandomRectangle(object sender, EventArgs e)
+    {
+        Random rand = new();
+
+        Rectangle newRect = new()
+        {
+            Width = rand.Next(0, 75),
+            Height = rand.Next(0, 75)
+        };
+        newRect.Center = new Point2D()
+        {
+            X = rand.Next(0, (int)(CanvasPanel.Width - newRect.Width / 2)),
+            Y = rand.Next(0, (int)(CanvasPanel.Height - newRect.Height / 2))
+        };
+
+        _rectangles.Add(newRect);
+        _rectanglePanels.Add(PanelForRectangle(newRect));
+
+        UpdateRectangles();
+        RectsListBox.SelectedIndex = _rectangles.Count - 1;
+    }
+
+    /// <summary>
+    /// Удаляет выбранный прямугольник.
+    /// </summary>
+    private void RemoveSelectedRectangle(object sender, EventArgs e)
+    {
+        int selectedIndex = RectsListBox.SelectedIndex;
+        if (selectedIndex == -1) return;
+
+        _rectangles.RemoveAt(selectedIndex);
+        _rectanglePanels.RemoveAt(selectedIndex);
+
+        UpdateRectangles();
+        RectsListBox.SelectedIndex = _rectangles.Count - 1;
+
+        if (_rectangles.Count == 0)
+        {
+            ClearRectangleInfo();
+        }
+    }
+
+    /// <summary>
+    /// Обрабатывает изменение выбранного прямоугольника.
+    /// </summary>
+    private void SelectRectangle(object sender, EventArgs e)
+    {
+        int selectedIndex = RectsListBox.SelectedIndex;
+        if (selectedIndex == -1)
+        {
+            ClearRectangleInfo();
+        }
+        else
+        {
+            CurrentRectangle = _rectangles[selectedIndex];
+        }
+    }
+
+    /// <summary>
+    /// Обновляет список прямугольников и их отображение.
+    /// </summary>
+    private void UpdateRectangles()
+    {
+        RectsListBox.Items.Clear();
+        RectsListBox.Items.AddRange(_rectangles.ToArray());
+
+        CanvasPanel.Controls.Clear();
+        CanvasPanel.Controls.AddRange(_rectanglePanels.ToArray());
+    }
+
+    /// <summary>
+    /// Выводит свойства прямоугольника в соотвующие TextBox'ы.
+    /// </summary>
+    private void ShowRectangleInfo(Rectangle rect)
+    {
+        RectIDTextBox.Text     = rect.ID.ToString();
+        RectXTextBox.Text      = rect.Center.X.ToString();
+        RectYTextBox.Text      = rect.Center.Y.ToString();
+        RectWidthTextBox.Text  = rect.Width.ToString();
+        RectHeightTextBox.Text = rect.Height.ToString();
+    }
+
+    /// <summary>
+    /// Очищает TextBox'ы со свойствами прямоугольника.
+    /// </summary>
+    private void ClearRectangleInfo()
+    {
+        RectIDTextBox.Text     = "";
+        RectXTextBox.Text      = "";
+        RectYTextBox.Text      = "";
+        RectWidthTextBox.Text  = "";
+        RectHeightTextBox.Text = "";
+    }
+
+    /// <summary>
+    /// Создает спрайт для прямоугольника<br/>
+    /// *Цвет по умолчанию - зеленый.
+    /// </summary>
+    public static Panel PanelForRectangle(Rectangle rect)
+    {
+        return new Panel()
+        {
+            Location = new Point((int)rect.Center.X,
+            (int)rect.Center.Y),
+            Width = (int)rect.Width,
+            Height = (int)rect.Height,
+            BackColor = Color.FromArgb(127, 127, 255, 127)
+        };
+    }
+
+    /// <summary>
+    /// Обрабатывает изменение свойства выбранного прямоугольника пользователем.
+    /// </summary>
+    private void ChangeCurrentRectProperty(object sender, EventArgs e)
+    {
+        // TODO: Плохой метод
+        TextBox tb = (TextBox)sender;
+        try
+        {
+            double newValue = double.Parse(tb.Text);
+            if (tb == RectXTextBox)
+            {
+                CurrentRectangle.Center = new Point2D(
+                    newValue, CurrentRectangle.Center.Y);
+            }
+            else if (tb == RectYTextBox)
+            {
+                CurrentRectangle.Center = new Point2D(
+                    CurrentRectangle.Center.X, newValue);
+            }
+            else if (tb == RectWidthTextBox)
+            {
+                CurrentRectangle.Width = newValue;
+            }
+            else if (tb == RectHeightTextBox)
+            {
+                CurrentRectangle.Height = newValue;
+            }
+            else
+            {
+                throw new ArgumentException($"{sender} не является подходящим " +
+                    "контролом для данного метода");
+            }
+
+            tb.BackColor = Color.White;
+            UpdateRectangles();
+        }
+        catch (Exception)
+        {
+            tb.BackColor = Color.LightPink;
+        }
     }
 
     #endregion
