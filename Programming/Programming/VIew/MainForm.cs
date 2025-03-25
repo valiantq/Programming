@@ -7,6 +7,16 @@ namespace Programming;
 public partial class MainForm : Form
 {
     /// <summary>
+    /// Цвет непересекающихся прямоугольников
+    /// </summary>
+    private static readonly Color _normalRectsColor = Color.FromArgb(127, 127, 255, 127);
+
+    /// <summary>
+    /// Цвет непересекающихся прямоугольников
+    /// </summary>
+    private static readonly Color _collidingRectsColor   = Color.FromArgb(127, 255, 127, 127);
+
+    /// <summary>
     /// Список с названиями перечислений для вывода.
     /// </summary>
     private readonly string[] _enums =
@@ -506,23 +516,12 @@ public partial class MainForm : Form
     /// </summary>
     private void AddRandomRectangle(object sender, EventArgs e)
     {
-        Random rand = new();
-
-        Rectangle newRect = new()
-        {
-            Width = rand.Next(0, 75),
-            Height = rand.Next(0, 75)
-        };
-        newRect.Center = new Point2D()
-        {
-            X = rand.Next(0, (int)(CanvasPanel.Width - newRect.Width / 2)),
-            Y = rand.Next(0, (int)(CanvasPanel.Height - newRect.Height / 2))
-        };
-
+        Rectangle newRect = RectangleFactory.RandomRect(
+            CanvasPanel.Width, CanvasPanel.Height);
         _rectangles.Add(newRect);
         _rectanglePanels.Add(PanelForRectangle(newRect));
 
-        UpdateRectangles();
+        UpdateRectanglesPage();
         RectsListBox.SelectedIndex = _rectangles.Count - 1;
     }
 
@@ -537,8 +536,11 @@ public partial class MainForm : Form
         _rectangles.RemoveAt(selectedIndex);
         _rectanglePanels.RemoveAt(selectedIndex);
 
-        UpdateRectangles();
-        RectsListBox.SelectedIndex = _rectangles.Count - 1;
+        UpdateRectanglesPage();
+        if (selectedIndex != _rectangles.Count)
+        {
+            RectsListBox.SelectedIndex = selectedIndex;
+        }
 
         if (_rectangles.Count == 0)
         {
@@ -565,13 +567,15 @@ public partial class MainForm : Form
     /// <summary>
     /// Обновляет список прямугольников и их отображение.
     /// </summary>
-    private void UpdateRectangles()
+    private void UpdateRectanglesPage()
     {
         RectsListBox.Items.Clear();
         RectsListBox.Items.AddRange(_rectangles.ToArray());
 
         CanvasPanel.Controls.Clear();
         CanvasPanel.Controls.AddRange(_rectanglePanels.ToArray());
+
+        CheckCollisions();
     }
 
     /// <summary>
@@ -599,22 +603,48 @@ public partial class MainForm : Form
     }
 
     /// <summary>
-    /// Создает спрайт для прямоугольника<br/>
+    /// Создает спрайт для прямоугольника.<br/>
     /// *Цвет по умолчанию - зеленый.
     /// </summary>
     public static Panel PanelForRectangle(Rectangle rect)
     {
         return new Panel()
         {
-            Location = new Point((int)rect.Center.X,
-            (int)rect.Center.Y),
+            Location = new Point(
+            (int)(rect.Center.X - rect.Width / 2),
+            (int)(rect.Center.Y - rect.Height / 2)),
             Width = (int)rect.Width,
             Height = (int)rect.Height,
-            BackColor = Color.FromArgb(127, 127, 255, 127)
+            BackColor = _normalRectsColor
         };
     }
 
     /// <summary>
+    /// Подвсвечивает все прямоугольники, которые имеют
+    /// хотя бы одно пересечение, красным цветом.
+    /// </summary>
+    private void CheckCollisions()
+    {
+        // TODO: Неэффективный метод
+        for (int i = 0; i < _rectanglePanels.Count; i++)
+        {
+            _rectanglePanels[i].BackColor = _normalRectsColor;
+        }
+
+        for (int i = 0; i < _rectangles.Count; i++)
+        {
+            for (int j = i + 1; j < _rectangles.Count; j++)
+            {
+                if (CollisionManager.IsCollision(_rectangles[i], _rectangles[j]))
+                {
+                    _rectanglePanels[i].BackColor = _collidingRectsColor;
+                    _rectanglePanels[j].BackColor = _collidingRectsColor;
+                }
+            }
+        }
+    }
+    
+    // <summary>
     /// Обрабатывает изменение свойства выбранного прямоугольника пользователем.
     /// </summary>
     private void ChangeCurrentRectProperty(object sender, EventArgs e)
@@ -624,6 +654,7 @@ public partial class MainForm : Form
         try
         {
             double newValue = double.Parse(tb.Text);
+            Validator.AssertInRange(nameof(newValue), newValue, 0, int.MaxValue);
             if (tb == RectXTextBox)
             {
                 CurrentRectangle.Center = new Point2D(
@@ -648,8 +679,12 @@ public partial class MainForm : Form
                     "контролом для данного метода");
             }
 
+            // Обновление отображения для измененного прямоугольника
+            int currentIndex = _rectangles.IndexOf(CurrentRectangle);
+            _rectanglePanels[currentIndex] = PanelForRectangle(CurrentRectangle);
+
+            UpdateRectanglesPage();
             tb.BackColor = Color.White;
-            UpdateRectangles();
         }
         catch (Exception)
         {

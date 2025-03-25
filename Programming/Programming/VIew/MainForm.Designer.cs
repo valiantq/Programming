@@ -242,7 +242,7 @@
             RectHeightTextBox.Location = new Point(61, 203);
             RectHeightTextBox.Name = "RectHeightTextBox";
             RectHeightTextBox.Size = new Size(170, 23);
-            RectHeightTextBox.TabIndex = 1;
+            RectHeightTextBox.TabIndex = 6;
             RectHeightTextBox.Leave += ChangeCurrentRectProperty;
             // 
             // RectXLabel
@@ -275,7 +275,7 @@
             RectWidthTextBox.Location = new Point(61, 174);
             RectWidthTextBox.Name = "RectWidthTextBox";
             RectWidthTextBox.Size = new Size(170, 23);
-            RectWidthTextBox.TabIndex = 3;
+            RectWidthTextBox.TabIndex = 5;
             RectWidthTextBox.Leave += ChangeCurrentRectProperty;
             // 
             // SelectedRectLabel
@@ -292,7 +292,7 @@
             RectXTextBox.Location = new Point(61, 116);
             RectXTextBox.Name = "RectXTextBox";
             RectXTextBox.Size = new Size(170, 23);
-            RectXTextBox.TabIndex = 0;
+            RectXTextBox.TabIndex = 3;
             RectXTextBox.Leave += ChangeCurrentRectProperty;
             // 
             // RectHeightLabel

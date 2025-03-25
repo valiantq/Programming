@@ -12,11 +12,10 @@ public static class CollisionManager
     /// </summary>
     public static bool IsCollision(Rectangle rect1, Rectangle rect2)
     {
-        double dx = Math.Abs(rect1.Center.X - rect2.Center.X);
-        double dy = Math.Abs(rect1.Center.Y - rect2.Center.Y);
-
-        return dx < Math.Abs(rect1.Width  - rect2.Width ) / 2 &&
-               dy < Math.Abs(rect1.Height - rect2.Height) / 2;
+        return !(rect1.Center.X + rect1.Width / 2 <= rect2.Center.X - rect2.Width / 2 ||
+                 rect1.Center.X - rect1.Width / 2 >= rect2.Center.X + rect2.Width / 2 ||
+                 rect1.Center.Y + rect1.Height / 2 <= rect2.Center.Y - rect2.Height / 2 ||
+                 rect1.Center.Y - rect1.Height / 2 >= rect2.Center.Y + rect2.Height / 2);
     }
 
     /// <summary>
