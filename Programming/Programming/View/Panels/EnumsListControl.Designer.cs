@@ -39,7 +39,7 @@
             // IntValueLabel
             // 
             IntValueLabel.AutoSize = true;
-            IntValueLabel.Location = new Point(494, 28);
+            IntValueLabel.Location = new Point(517, 19);
             IntValueLabel.Name = "IntValueLabel";
             IntValueLabel.Size = new Size(55, 15);
             IntValueLabel.TabIndex = 12;
@@ -49,7 +49,7 @@
             // 
             EnumsListBox.FormattingEnabled = true;
             EnumsListBox.ItemHeight = 15;
-            EnumsListBox.Location = new Point(36, 46);
+            EnumsListBox.Location = new Point(59, 37);
             EnumsListBox.Name = "EnumsListBox";
             EnumsListBox.ScrollAlwaysVisible = true;
             EnumsListBox.Size = new Size(214, 274);
@@ -59,7 +59,7 @@
             // ValuesListBoxLabel
             // 
             ValuesListBoxLabel.AutoSize = true;
-            ValuesListBoxLabel.Location = new Point(276, 28);
+            ValuesListBoxLabel.Location = new Point(299, 19);
             ValuesListBoxLabel.Name = "ValuesListBoxLabel";
             ValuesListBoxLabel.Size = new Size(81, 15);
             ValuesListBoxLabel.TabIndex = 11;
@@ -68,7 +68,7 @@
             // EnumsListBoxLabel
             // 
             EnumsListBoxLabel.AutoSize = true;
-            EnumsListBoxLabel.Location = new Point(36, 28);
+            EnumsListBoxLabel.Location = new Point(59, 19);
             EnumsListBoxLabel.Name = "EnumsListBoxLabel";
             EnumsListBoxLabel.Size = new Size(121, 15);
             EnumsListBoxLabel.TabIndex = 10;
@@ -76,7 +76,7 @@
             // 
             // IntValueTextBox
             // 
-            IntValueTextBox.Location = new Point(494, 46);
+            IntValueTextBox.Location = new Point(517, 37);
             IntValueTextBox.Name = "IntValueTextBox";
             IntValueTextBox.ReadOnly = true;
             IntValueTextBox.Size = new Size(100, 23);
@@ -86,7 +86,7 @@
             // 
             ValuesListBox.FormattingEnabled = true;
             ValuesListBox.ItemHeight = 15;
-            ValuesListBox.Location = new Point(276, 46);
+            ValuesListBox.Location = new Point(299, 37);
             ValuesListBox.Name = "ValuesListBox";
             ValuesListBox.ScrollAlwaysVisible = true;
             ValuesListBox.Size = new Size(191, 274);
@@ -104,7 +104,7 @@
             Controls.Add(IntValueTextBox);
             Controls.Add(ValuesListBox);
             Name = "EnumsListControl";
-            Size = new Size(956, 355);
+            Size = new Size(950, 338);
             ResumeLayout(false);
             PerformLayout();
         }

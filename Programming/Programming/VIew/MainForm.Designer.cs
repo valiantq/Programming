@@ -36,21 +36,23 @@
             FilmsGroupBox = new GroupBox();
             filmsControl1 = new Programming.View.Panels.FilmsControl();
             EnumsPage = new TabPage();
+            EnumsPageLayoutPanel = new TableLayoutPanel();
             SeasonHandleGroupBox = new GroupBox();
-            seasonHandleControl1 = new Programming.View.Panels.SeasonHandleControl();
-            WeeklyParsingGroupBox = new GroupBox();
-            weeklyParsingControl1 = new Programming.View.Panels.WeeklyParsingControl();
-            EnumElementsGroupBox = new GroupBox();
-            enumsListControl1 = new Programming.View.Panels.EnumsListControl();
+            seasonHandleControl = new Programming.View.Panels.SeasonHandleControl();
+            WeekdayParsingGroupBox = new GroupBox();
+            weeklyParsingControl = new Programming.View.Panels.WeeklyParsingControl();
+            EnumsListGroupBox = new GroupBox();
+            enumsListControl = new Programming.View.Panels.EnumsListControl();
             TabControl = new TabControl();
             RectanglesPage.SuspendLayout();
             ClassesPage.SuspendLayout();
             RectanglesGroupBox.SuspendLayout();
             FilmsGroupBox.SuspendLayout();
             EnumsPage.SuspendLayout();
+            EnumsPageLayoutPanel.SuspendLayout();
             SeasonHandleGroupBox.SuspendLayout();
-            WeeklyParsingGroupBox.SuspendLayout();
-            EnumElementsGroupBox.SuspendLayout();
+            WeekdayParsingGroupBox.SuspendLayout();
+            EnumsListGroupBox.SuspendLayout();
             TabControl.SuspendLayout();
             SuspendLayout();
             // 
@@ -75,7 +77,7 @@
             // 
             // ClassesPage
             // 
-            ClassesPage.BackColor = SystemColors.Control;
+            ClassesPage.BackColor = Color.White;
             ClassesPage.Controls.Add(RectanglesGroupBox);
             ClassesPage.Controls.Add(FilmsGroupBox);
             ClassesPage.Location = new Point(4, 24);
@@ -127,10 +129,8 @@
             // 
             // EnumsPage
             // 
-            EnumsPage.BackColor = SystemColors.Control;
-            EnumsPage.Controls.Add(SeasonHandleGroupBox);
-            EnumsPage.Controls.Add(WeeklyParsingGroupBox);
-            EnumsPage.Controls.Add(EnumElementsGroupBox);
+            EnumsPage.BackColor = Color.White;
+            EnumsPage.Controls.Add(EnumsPageLayoutPanel);
             EnumsPage.Location = new Point(4, 24);
             EnumsPage.Name = "EnumsPage";
             EnumsPage.Padding = new Padding(7, 3, 7, 7);
@@ -138,68 +138,83 @@
             EnumsPage.TabIndex = 0;
             EnumsPage.Text = "Enums";
             // 
+            // EnumsPageLayoutPanel
+            // 
+            EnumsPageLayoutPanel.ColumnCount = 2;
+            EnumsPageLayoutPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            EnumsPageLayoutPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            EnumsPageLayoutPanel.Controls.Add(SeasonHandleGroupBox, 0, 0);
+            EnumsPageLayoutPanel.Controls.Add(WeekdayParsingGroupBox, 1, 0);
+            EnumsPageLayoutPanel.Controls.Add(EnumsListGroupBox, 0, 0);
+            EnumsPageLayoutPanel.Dock = DockStyle.Fill;
+            EnumsPageLayoutPanel.Location = new Point(7, 3);
+            EnumsPageLayoutPanel.Margin = new Padding(0);
+            EnumsPageLayoutPanel.Name = "EnumsPageLayoutPanel";
+            EnumsPageLayoutPanel.RowCount = 2;
+            EnumsPageLayoutPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 70F));
+            EnumsPageLayoutPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 30F));
+            EnumsPageLayoutPanel.Size = new Size(962, 523);
+            EnumsPageLayoutPanel.TabIndex = 0;
+            // 
             // SeasonHandleGroupBox
             // 
-            SeasonHandleGroupBox.BackColor = SystemColors.Control;
-            SeasonHandleGroupBox.Controls.Add(seasonHandleControl1);
-            SeasonHandleGroupBox.Dock = DockStyle.Right;
-            SeasonHandleGroupBox.Location = new Point(465, 380);
-            SeasonHandleGroupBox.Margin = new Padding(5);
+            SeasonHandleGroupBox.Controls.Add(seasonHandleControl);
+            SeasonHandleGroupBox.Dock = DockStyle.Fill;
+            SeasonHandleGroupBox.Location = new Point(3, 369);
+            SeasonHandleGroupBox.Margin = new Padding(3, 3, 4, 3);
             SeasonHandleGroupBox.Name = "SeasonHandleGroupBox";
-            SeasonHandleGroupBox.Size = new Size(504, 146);
-            SeasonHandleGroupBox.TabIndex = 6;
+            SeasonHandleGroupBox.Size = new Size(474, 151);
+            SeasonHandleGroupBox.TabIndex = 8;
             SeasonHandleGroupBox.TabStop = false;
             SeasonHandleGroupBox.Text = "Season Handle";
             // 
-            // seasonHandleControl1
+            // seasonHandleControl
             // 
-            seasonHandleControl1.Dock = DockStyle.Fill;
-            seasonHandleControl1.Location = new Point(3, 19);
-            seasonHandleControl1.Name = "seasonHandleControl1";
-            seasonHandleControl1.Size = new Size(498, 124);
-            seasonHandleControl1.TabIndex = 0;
+            seasonHandleControl.Dock = DockStyle.Fill;
+            seasonHandleControl.Location = new Point(3, 19);
+            seasonHandleControl.Name = "seasonHandleControl";
+            seasonHandleControl.Size = new Size(468, 129);
+            seasonHandleControl.TabIndex = 0;
             // 
-            // WeeklyParsingGroupBox
+            // WeekdayParsingGroupBox
             // 
-            WeeklyParsingGroupBox.BackColor = SystemColors.Control;
-            WeeklyParsingGroupBox.Controls.Add(weeklyParsingControl1);
-            WeeklyParsingGroupBox.Dock = DockStyle.Left;
-            WeeklyParsingGroupBox.Location = new Point(7, 380);
-            WeeklyParsingGroupBox.Margin = new Padding(5);
-            WeeklyParsingGroupBox.Name = "WeeklyParsingGroupBox";
-            WeeklyParsingGroupBox.Size = new Size(448, 146);
-            WeeklyParsingGroupBox.TabIndex = 5;
-            WeeklyParsingGroupBox.TabStop = false;
-            WeeklyParsingGroupBox.Text = "Weekly Parsing";
+            WeekdayParsingGroupBox.Controls.Add(weeklyParsingControl);
+            WeekdayParsingGroupBox.Dock = DockStyle.Fill;
+            WeekdayParsingGroupBox.Location = new Point(485, 369);
+            WeekdayParsingGroupBox.Margin = new Padding(4, 3, 3, 3);
+            WeekdayParsingGroupBox.Name = "WeekdayParsingGroupBox";
+            WeekdayParsingGroupBox.Size = new Size(474, 151);
+            WeekdayParsingGroupBox.TabIndex = 7;
+            WeekdayParsingGroupBox.TabStop = false;
+            WeekdayParsingGroupBox.Text = "Weekday Parsing";
             // 
-            // weeklyParsingControl1
+            // weeklyParsingControl
             // 
-            weeklyParsingControl1.Dock = DockStyle.Fill;
-            weeklyParsingControl1.Location = new Point(3, 19);
-            weeklyParsingControl1.Name = "weeklyParsingControl1";
-            weeklyParsingControl1.Size = new Size(442, 124);
-            weeklyParsingControl1.TabIndex = 0;
+            weeklyParsingControl.Dock = DockStyle.Fill;
+            weeklyParsingControl.Location = new Point(3, 19);
+            weeklyParsingControl.Name = "weeklyParsingControl";
+            weeklyParsingControl.Size = new Size(468, 129);
+            weeklyParsingControl.TabIndex = 0;
             // 
-            // EnumElementsGroupBox
+            // EnumsListGroupBox
             // 
-            EnumElementsGroupBox.BackColor = SystemColors.Control;
-            EnumElementsGroupBox.Controls.Add(enumsListControl1);
-            EnumElementsGroupBox.Dock = DockStyle.Top;
-            EnumElementsGroupBox.Location = new Point(7, 3);
-            EnumElementsGroupBox.Margin = new Padding(5);
-            EnumElementsGroupBox.Name = "EnumElementsGroupBox";
-            EnumElementsGroupBox.Size = new Size(962, 377);
-            EnumElementsGroupBox.TabIndex = 4;
-            EnumElementsGroupBox.TabStop = false;
-            EnumElementsGroupBox.Text = "Enumerations";
+            EnumsPageLayoutPanel.SetColumnSpan(EnumsListGroupBox, 2);
+            EnumsListGroupBox.Controls.Add(enumsListControl);
+            EnumsListGroupBox.Dock = DockStyle.Fill;
+            EnumsListGroupBox.Location = new Point(3, 3);
+            EnumsListGroupBox.Name = "EnumsListGroupBox";
+            EnumsListGroupBox.Size = new Size(956, 360);
+            EnumsListGroupBox.TabIndex = 6;
+            EnumsListGroupBox.TabStop = false;
+            EnumsListGroupBox.Text = "Enumerations";
             // 
-            // enumsListControl1
+            // enumsListControl
             // 
-            enumsListControl1.Dock = DockStyle.Fill;
-            enumsListControl1.Location = new Point(3, 19);
-            enumsListControl1.Name = "enumsListControl1";
-            enumsListControl1.Size = new Size(956, 355);
-            enumsListControl1.TabIndex = 0;
+            enumsListControl.Dock = DockStyle.Fill;
+            enumsListControl.Location = new Point(3, 19);
+            enumsListControl.Name = "enumsListControl";
+            enumsListControl.Size = new Size(950, 338);
+            enumsListControl.TabIndex = 0;
             // 
             // TabControl
             // 
@@ -230,9 +245,10 @@
             RectanglesGroupBox.ResumeLayout(false);
             FilmsGroupBox.ResumeLayout(false);
             EnumsPage.ResumeLayout(false);
+            EnumsPageLayoutPanel.ResumeLayout(false);
             SeasonHandleGroupBox.ResumeLayout(false);
-            WeeklyParsingGroupBox.ResumeLayout(false);
-            EnumElementsGroupBox.ResumeLayout(false);
+            WeekdayParsingGroupBox.ResumeLayout(false);
+            EnumsListGroupBox.ResumeLayout(false);
             TabControl.ResumeLayout(false);
             ResumeLayout(false);
         }
@@ -242,17 +258,19 @@
         private TabPage RectanglesPage;
         private TabPage ClassesPage;
         private GroupBox FilmsGroupBox;
-        private GroupBox SeasonHandleGroupBox;
-        private GroupBox WeeklyParsingGroupBox;
-        private GroupBox EnumElementsGroupBox;
         private TabControl TabControl;
         private View.RectanglesCollisionControl rectanglesCollisionPageControl;
         private View.Panels.RectanglesControl rectanglesControl1;
         private View.Panels.FilmsControl filmsControl1;
         public TabPage EnumsPage;
-        private View.Panels.WeeklyParsingControl weeklyParsingControl1;
         private View.Panels.EnumsListControl enumsListControl1;
-        private View.Panels.SeasonHandleControl seasonHandleControl1;
         private GroupBox RectanglesGroupBox;
+        private TableLayoutPanel EnumsPageLayoutPanel;
+        private GroupBox SeasonHandleGroupBox;
+        private GroupBox WeekdayParsingGroupBox;
+        private GroupBox EnumsListGroupBox;
+        private View.Panels.SeasonHandleControl seasonHandleControl;
+        private View.Panels.WeeklyParsingControl weeklyParsingControl;
+        private View.Panels.EnumsListControl enumsListControl;
     }
 }

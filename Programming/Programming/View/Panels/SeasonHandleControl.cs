@@ -4,6 +4,11 @@ namespace Programming.View.Panels;
 
 public partial class SeasonHandleControl : UserControl
 {
+    /// <summary>
+    /// Выполняется, когда нажата кнопка смены сезона
+    /// </summary>
+    public event Action<Season>? OnSeasonChaned;
+
     public SeasonHandleControl()
     {
         InitializeComponent();
@@ -21,35 +26,8 @@ public partial class SeasonHandleControl : UserControl
     /// </summary>
     private void ChangeSeason(object sender, EventArgs e)
     {
-        switch (SeasonHandleComboBox.SelectedItem)
-        {
-            case Season.Spring:
-                ChangeColor(Color.LightGreen);
-                MessageBox.Show("Скоро лето!", "Настало новое время года");
-                break;
+        if (SeasonHandleComboBox.SelectedItem is null) return;
 
-            case Season.Summer:
-                ChangeColor(Color.Yellow);
-                MessageBox.Show("Ура! Солнце!", "Настало новое время года");
-                break;
-
-            case Season.Autumn:
-                ChangeColor(Color.Orange);
-                MessageBox.Show("Опять эта учеба((", "Настало новое время года");
-                break;
-
-            case Season.Winter:
-                ChangeColor(Color.LightBlue);
-                MessageBox.Show("Коньки, лыжи и новый год!", "Настало новое время года");
-                break;
-        }
-    }
-
-    /// <summary>
-    /// Меняет цвет некоторых элементов на указанный.
-    /// </summary>
-    private void ChangeColor(Color color)
-    {
-        // TODO: Реализовать с помощью событий
+        OnSeasonChaned?.Invoke((Season)SeasonHandleComboBox.SelectedItem);
     }
 }

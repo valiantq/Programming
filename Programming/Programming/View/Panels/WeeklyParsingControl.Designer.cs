@@ -39,7 +39,7 @@
             WeekdayParsingResultLabel.AutoSize = true;
             WeekdayParsingResultLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
             WeekdayParsingResultLabel.ForeColor = SystemColors.GrayText;
-            WeekdayParsingResultLabel.Location = new Point(43, 90);
+            WeekdayParsingResultLabel.Location = new Point(57, 85);
             WeekdayParsingResultLabel.Name = "WeekdayParsingResultLabel";
             WeekdayParsingResultLabel.Size = new Size(179, 15);
             WeekdayParsingResultLabel.TabIndex = 7;
@@ -48,7 +48,7 @@
             // WeekdayParsingLabel
             // 
             WeekdayParsingLabel.AutoSize = true;
-            WeekdayParsingLabel.Location = new Point(43, 33);
+            WeekdayParsingLabel.Location = new Point(57, 28);
             WeekdayParsingLabel.Name = "WeekdayParsingLabel";
             WeekdayParsingLabel.Size = new Size(125, 15);
             WeekdayParsingLabel.TabIndex = 6;
@@ -56,7 +56,7 @@
             // 
             // WeekdayParsingButton
             // 
-            WeekdayParsingButton.Location = new Point(326, 50);
+            WeekdayParsingButton.Location = new Point(340, 45);
             WeekdayParsingButton.Name = "WeekdayParsingButton";
             WeekdayParsingButton.Size = new Size(75, 23);
             WeekdayParsingButton.TabIndex = 5;
@@ -66,7 +66,7 @@
             // 
             // WeekdayParsingTextBox
             // 
-            WeekdayParsingTextBox.Location = new Point(43, 51);
+            WeekdayParsingTextBox.Location = new Point(57, 46);
             WeekdayParsingTextBox.Name = "WeekdayParsingTextBox";
             WeekdayParsingTextBox.Size = new Size(277, 23);
             WeekdayParsingTextBox.TabIndex = 4;
@@ -81,7 +81,7 @@
             Controls.Add(WeekdayParsingButton);
             Controls.Add(WeekdayParsingTextBox);
             Name = "WeeklyParsingControl";
-            Size = new Size(442, 124);
+            Size = new Size(468, 129);
             ResumeLayout(false);
             PerformLayout();
         }

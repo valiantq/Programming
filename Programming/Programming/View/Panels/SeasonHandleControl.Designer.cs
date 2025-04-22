@@ -35,7 +35,7 @@
             // 
             // SeasonHandleButton
             // 
-            SeasonHandleButton.Location = new Point(267, 60);
+            SeasonHandleButton.Location = new Point(287, 54);
             SeasonHandleButton.Name = "SeasonHandleButton";
             SeasonHandleButton.Size = new Size(75, 23);
             SeasonHandleButton.TabIndex = 5;
@@ -46,7 +46,7 @@
             // SeasonHandleLabel
             // 
             SeasonHandleLabel.AutoSize = true;
-            SeasonHandleLabel.Location = new Point(58, 42);
+            SeasonHandleLabel.Location = new Point(78, 36);
             SeasonHandleLabel.Name = "SeasonHandleLabel";
             SeasonHandleLabel.Size = new Size(89, 15);
             SeasonHandleLabel.TabIndex = 4;
@@ -55,7 +55,7 @@
             // SeasonHandleComboBox
             // 
             SeasonHandleComboBox.FormattingEnabled = true;
-            SeasonHandleComboBox.Location = new Point(58, 60);
+            SeasonHandleComboBox.Location = new Point(78, 54);
             SeasonHandleComboBox.Name = "SeasonHandleComboBox";
             SeasonHandleComboBox.Size = new Size(203, 23);
             SeasonHandleComboBox.TabIndex = 3;
@@ -69,7 +69,7 @@
             Controls.Add(SeasonHandleLabel);
             Controls.Add(SeasonHandleComboBox);
             Name = "SeasonHandleControl";
-            Size = new Size(498, 124);
+            Size = new Size(468, 129);
             ResumeLayout(false);
             PerformLayout();
         }
