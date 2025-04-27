@@ -1,6 +1,6 @@
+namespace Programming;
 using Programming.Model;
 
-namespace Programming;
 
 public partial class MainForm : Form
 {
