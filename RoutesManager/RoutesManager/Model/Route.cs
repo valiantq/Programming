@@ -109,6 +109,6 @@ public class Route
 
     public override string ToString()
     {
-        return $"{TakeOffTime}: {From} -> {To}";
+        return $"{TakeOffTime.ToString()[..^3]} : {From} -> {To}";
     }
 }
