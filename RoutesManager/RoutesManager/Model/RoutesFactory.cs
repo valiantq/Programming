@@ -48,17 +48,17 @@ public static class RoutesFactory
 
         Route route = new()
         {
-            From = Countries[country1][Random.Next(Countries[country1].Count)],
-            To = Countries[country2][Random.Next(Countries[country2].Count)],
+            DepartureAirport = Countries[country1][Random.Next(Countries[country1].Count)],
+            ArrivalAirport = Countries[country2][Random.Next(Countries[country2].Count)],
             RouteType = type,
             TakeOffTime = DateTime.Now.
             AddDays(Random.Next(1, 365)).
             AddMinutes(Random.Next(24 * 60)),
             FlightTime = Random.Next(60, 1000)
         };
-        while (route.From == route.To)
+        while (route.DepartureAirport == route.ArrivalAirport)
         {
-            route.To = Countries[country2][Random.Next(Countries[country2].Count)];
+            route.ArrivalAirport = Countries[country2][Random.Next(Countries[country2].Count)];
         }
 
         return route;

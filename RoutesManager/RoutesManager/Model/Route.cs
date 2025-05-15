@@ -8,12 +8,12 @@ public class Route
     /// <summary>
     /// Название пункта отправления.
     /// </summary>
-    private string _from = "";
+    private string _departureAirport = "";
 
     /// <summary>
     /// Название пункта прибытия.
     /// </summary>
-    private string _to = "";
+    private string _arrivalAirport = "";
 
     /// <summary>
     /// Дата и время вылета.
@@ -33,28 +33,28 @@ public class Route
     /// <summary>
     /// Название пункта отправления.
     /// </summary>
-    public string From
+    public string DepartureAirport
     {
-        get => _from;
+        get => _departureAirport;
         set
         {
-            if (value == _from) return;
-            Validator.AssertInRange(nameof(From), value.Length, 1, 100);
-            _from = value;
+            if (value == _departureAirport) return;
+            Validator.AssertInRange(nameof(DepartureAirport), value.Length, 1, 100);
+            _departureAirport = value;
         }
     }
 
     /// <summary>
     /// Название пункта прибытия.
     /// </summary>
-    public string To
+    public string ArrivalAirport
     {
-        get => _to;
+        get => _arrivalAirport;
         set
         {
-            if (value == _to) return;
-            Validator.AssertInRange(nameof(To), value.Length, 1, 100);
-            _to = value;
+            if (value == _arrivalAirport) return;
+            Validator.AssertInRange(nameof(ArrivalAirport), value.Length, 1, 100);
+            _arrivalAirport = value;
         }
     }
 
@@ -95,8 +95,8 @@ public class Route
     /// </summary>
     public Route(string from, string to, DateTime takeOffTime, int flightTime, RouteType type)
     {
-        From = from;
-        To = to;
+        DepartureAirport = from;
+        ArrivalAirport = to;
         TakeOffTime = takeOffTime;
         FlightTime = flightTime;
         RouteType = type;
@@ -106,9 +106,12 @@ public class Route
     /// Создает экземпляр без инициализации полей.
     /// </summary>
     public Route() { }
-
+    
+    /// <summary>
+    /// Возвращает строковое представление маршрута.
+    /// </summary>
     public override string ToString()
     {
-        return $"{TakeOffTime.ToString()[..^3]} : {From} -> {To}";
+        return $"{TakeOffTime.ToString()[..^3]} : {DepartureAirport} -> {ArrivalAirport}";
     }
 }
