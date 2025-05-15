@@ -41,11 +41,6 @@ public partial class MainForm : Form
         routeInfoControl1.OnFromCityChaned += ChangeFromCity;
     }
 
-    private void MainForm_Load(object sender, EventArgs e)
-    {
-        //
-    }
-
     private void UpdateRoutesList()
     {
         RoutesListBox.Items.Clear();
@@ -63,19 +58,30 @@ public partial class MainForm : Form
 
     private void RemoveSelectedRoute(object sender, EventArgs e)
     {
-        _routes.Remove(SelectedRoute);
+        int selectedIndex = RoutesListBox.SelectedIndex;
+        if (selectedIndex == -1) return;
+
+        _routes.RemoveAt(selectedIndex);
         UpdateRoutesList();
+
+        if (_routes.Count == 0) return;
+        if (selectedIndex == _routes.Count)
+        {
+            selectedIndex -= 1;
+        }
+        RoutesListBox.SelectedIndex = selectedIndex;
     }
 
-    private void SelectedRouteChanged(object sender, EventArgs e)
+    private void RoutesListBox_SelectedIndexChanged(object sender, EventArgs e)
     {
         if (RoutesListBox.SelectedIndex == -1) return;
-        SelectedRoute = (Route)RoutesListBox.SelectedItem ?? ;
-
+        SelectedRoute = (Route?)RoutesListBox.SelectedItem;
     }
 
     private void ChangeFromCity(string city)
     {
+        if (SelectedRoute is null) return;
+
         SelectedRoute.DepartureAirport = city;
         AddRandomRoute(new object(), new EventArgs());
     }

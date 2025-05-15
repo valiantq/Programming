@@ -92,7 +92,7 @@
             RoutesListBox.Name = "RoutesListBox";
             RoutesListBox.Size = new Size(325, 321);
             RoutesListBox.TabIndex = 5;
-            RoutesListBox.SelectedIndexChanged += SelectedRouteChanged;
+            RoutesListBox.SelectedIndexChanged += RoutesListBox_SelectedIndexChanged;
             // 
             // panel1
             // 
@@ -146,7 +146,6 @@
             Margin = new Padding(3, 2, 3, 2);
             Name = "MainForm";
             Text = "Routes InfoSystem";
-            Load += MainForm_Load;
             tableLayoutPanel1.ResumeLayout(false);
             SelectedRouteGroupBox.ResumeLayout(false);
             panel1.ResumeLayout(false);
