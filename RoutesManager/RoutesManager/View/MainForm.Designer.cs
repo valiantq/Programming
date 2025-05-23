@@ -30,14 +30,16 @@
         {
             tableLayoutPanel1 = new TableLayoutPanel();
             SelectedRouteGroupBox = new GroupBox();
-            routeInfoControl1 = new RoutesManager.View.Panels.RouteInfoControl();
+            tableLayoutPanel2 = new TableLayoutPanel();
+            RouteInfoControl = new RoutesManager.View.Panels.RouteInfoControl();
             RoutesListBox = new ListBox();
             panel1 = new Panel();
+            ClearRoutesListButton = new Button();
             RemoveRouteButton = new Button();
-            ChangeRouteButton = new Button();
             AddRouteButton = new Button();
             tableLayoutPanel1.SuspendLayout();
             SelectedRouteGroupBox.SuspendLayout();
+            tableLayoutPanel2.SuspendLayout();
             panel1.SuspendLayout();
             SuspendLayout();
             // 
@@ -59,29 +61,47 @@
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 10F));
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 80F));
-            tableLayoutPanel1.Size = new Size(859, 415);
+            tableLayoutPanel1.Size = new Size(915, 413);
             tableLayoutPanel1.TabIndex = 0;
             // 
             // SelectedRouteGroupBox
             // 
-            SelectedRouteGroupBox.Controls.Add(routeInfoControl1);
+            SelectedRouteGroupBox.Controls.Add(tableLayoutPanel2);
             SelectedRouteGroupBox.Dock = DockStyle.Fill;
-            SelectedRouteGroupBox.Location = new Point(354, 12);
+            SelectedRouteGroupBox.Location = new Point(377, 12);
             SelectedRouteGroupBox.Margin = new Padding(3, 2, 3, 2);
             SelectedRouteGroupBox.Name = "SelectedRouteGroupBox";
             SelectedRouteGroupBox.Padding = new Padding(3, 2, 3, 2);
-            SelectedRouteGroupBox.Size = new Size(491, 321);
+            SelectedRouteGroupBox.Size = new Size(525, 319);
             SelectedRouteGroupBox.TabIndex = 9;
             SelectedRouteGroupBox.TabStop = false;
             SelectedRouteGroupBox.Text = "Selected Route";
             // 
-            // routeInfoControl1
+            // tableLayoutPanel2
             // 
-            routeInfoControl1.BackColor = SystemColors.Control;
-            routeInfoControl1.Location = new Point(96, 44);
-            routeInfoControl1.Name = "routeInfoControl1";
-            routeInfoControl1.Size = new Size(312, 220);
-            routeInfoControl1.TabIndex = 0;
+            tableLayoutPanel2.ColumnCount = 3;
+            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 480F));
+            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel2.Controls.Add(RouteInfoControl, 1, 1);
+            tableLayoutPanel2.Dock = DockStyle.Fill;
+            tableLayoutPanel2.Location = new Point(3, 18);
+            tableLayoutPanel2.Name = "tableLayoutPanel2";
+            tableLayoutPanel2.RowCount = 3;
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Absolute, 170F));
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel2.Size = new Size(519, 299);
+            tableLayoutPanel2.TabIndex = 0;
+            // 
+            // RouteInfoControl
+            // 
+            RouteInfoControl.BackColor = SystemColors.Window;
+            RouteInfoControl.Location = new Point(22, 67);
+            RouteInfoControl.Name = "RouteInfoControl";
+            RouteInfoControl.SelectedRoute = null;
+            RouteInfoControl.Size = new Size(474, 164);
+            RouteInfoControl.TabIndex = 0;
             // 
             // RoutesListBox
             // 
@@ -90,24 +110,35 @@
             RoutesListBox.Location = new Point(13, 12);
             RoutesListBox.Margin = new Padding(3, 2, 3, 2);
             RoutesListBox.Name = "RoutesListBox";
-            RoutesListBox.Size = new Size(325, 321);
+            RoutesListBox.Size = new Size(348, 319);
             RoutesListBox.TabIndex = 5;
             RoutesListBox.SelectedIndexChanged += RoutesListBox_SelectedIndexChanged;
             // 
             // panel1
             // 
+            panel1.Controls.Add(ClearRoutesListButton);
             panel1.Controls.Add(RemoveRouteButton);
-            panel1.Controls.Add(ChangeRouteButton);
             panel1.Controls.Add(AddRouteButton);
             panel1.Dock = DockStyle.Fill;
-            panel1.Location = new Point(13, 338);
+            panel1.Location = new Point(13, 336);
             panel1.Name = "panel1";
-            panel1.Size = new Size(325, 74);
+            panel1.Size = new Size(348, 74);
             panel1.TabIndex = 10;
+            // 
+            // ClearRoutesListButton
+            // 
+            ClearRoutesListButton.BackColor = Color.LightCoral;
+            ClearRoutesListButton.Location = new Point(229, 23);
+            ClearRoutesListButton.Name = "ClearRoutesListButton";
+            ClearRoutesListButton.Size = new Size(78, 28);
+            ClearRoutesListButton.TabIndex = 9;
+            ClearRoutesListButton.Text = "Clear";
+            ClearRoutesListButton.UseVisualStyleBackColor = false;
+            ClearRoutesListButton.Click += ClearRoutesList;
             // 
             // RemoveRouteButton
             // 
-            RemoveRouteButton.Location = new Point(211, 23);
+            RemoveRouteButton.Location = new Point(135, 23);
             RemoveRouteButton.Margin = new Padding(3, 2, 3, 2);
             RemoveRouteButton.Name = "RemoveRouteButton";
             RemoveRouteButton.Size = new Size(78, 28);
@@ -116,19 +147,9 @@
             RemoveRouteButton.UseVisualStyleBackColor = true;
             RemoveRouteButton.Click += RemoveSelectedRoute;
             // 
-            // ChangeRouteButton
-            // 
-            ChangeRouteButton.Location = new Point(118, 23);
-            ChangeRouteButton.Margin = new Padding(3, 2, 3, 2);
-            ChangeRouteButton.Name = "ChangeRouteButton";
-            ChangeRouteButton.Size = new Size(78, 28);
-            ChangeRouteButton.TabIndex = 7;
-            ChangeRouteButton.Text = "Change";
-            ChangeRouteButton.UseVisualStyleBackColor = true;
-            // 
             // AddRouteButton
             // 
-            AddRouteButton.Location = new Point(25, 23);
+            AddRouteButton.Location = new Point(31, 23);
             AddRouteButton.Margin = new Padding(3, 2, 3, 2);
             AddRouteButton.Name = "AddRouteButton";
             AddRouteButton.Size = new Size(78, 28);
@@ -141,13 +162,15 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(859, 415);
+            BackColor = SystemColors.Window;
+            ClientSize = new Size(915, 413);
             Controls.Add(tableLayoutPanel1);
             Margin = new Padding(3, 2, 3, 2);
             Name = "MainForm";
             Text = "Routes InfoSystem";
             tableLayoutPanel1.ResumeLayout(false);
             SelectedRouteGroupBox.ResumeLayout(false);
+            tableLayoutPanel2.ResumeLayout(false);
             panel1.ResumeLayout(false);
             ResumeLayout(false);
         }
@@ -158,11 +181,12 @@
         private TextBox textBox5;
         private TableLayoutPanel tableLayoutPanel1;
         private GroupBox SelectedRouteGroupBox;
-        private Panels.RouteInfoControl routeInfoControl1;
         private Button RemoveRouteButton;
-        private Button ChangeRouteButton;
         private ListBox RoutesListBox;
         private Button AddRouteButton;
         private Panel panel1;
+        private Button ClearRoutesListButton;
+        private TableLayoutPanel tableLayoutPanel2;
+        private Panels.RouteInfoControl RouteInfoControl;
     }
 }
