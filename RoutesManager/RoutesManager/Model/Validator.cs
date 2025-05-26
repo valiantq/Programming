@@ -61,6 +61,20 @@ public static class Validator
     }
 
     /// <summary>
+    /// Проверяет что значение указанного строкового свойства содержит только цифры.
+    /// </summary>
+    /// <param name="paramName">Имя проверяемого параметра.</param>
+    /// <param name="value">Проверяемая величина.</param>
+    /// <exception cref="ArgumentException"></exception>
+    public static void AssertContainsOnlyDigits(string paramName, string value)
+    {
+        if (!Regex.IsMatch(value, @"^\d*$"))
+        {
+            throw new ArgumentException("Строка должна содержать только цифры", paramName);
+        }
+    }
+
+    /// <summary>
     /// Проверяет строку, содержащую номер телефона на корректность.
     /// </summary>
     /// <param name="paramName">Имя проверяемого параметра.</param>

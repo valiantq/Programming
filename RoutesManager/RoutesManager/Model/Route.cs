@@ -6,6 +6,16 @@
 public class Route
 {
     /// <summary>
+    /// Количество созданных прямоугольников за все время работы программы.
+    /// </summary>
+    public static int AllRoutesCount { get; private set; }
+
+    /// <summary>
+    /// Уникальный идентификатор прямоугольника.
+    /// </summary>
+    public int Id { get; } = 0;
+
+    /// <summary>
     /// Название пункта отправления.
     /// </summary>
     private string _departureAirport = "";
@@ -100,18 +110,25 @@ public class Route
         TakeOffTime = takeOffTime;
         FlightTime = flightTime;
         RouteType = type;
+
+        AllRoutesCount += 1;
+        Id = AllRoutesCount;
     }
 
     /// <summary>
     /// Создает экземпляр без инициализации полей.
     /// </summary>
-    public Route() { }
+    public Route() 
+    {
+        AllRoutesCount += 1;
+        Id = AllRoutesCount;
+    }
     
     /// <summary>
     /// Возвращает строковое представление маршрута.
     /// </summary>
     public override string ToString()
     {
-        return $"{TakeOffTime.ToString()[..^3]} : {DepartureAirport} -> {ArrivalAirport}";
+        return $"{Id}. {TakeOffTime.ToString()[..^3]} : {DepartureAirport} -> {ArrivalAirport}";
     }
 }
