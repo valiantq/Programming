@@ -94,7 +94,7 @@
             EditButton.TabIndex = 25;
             EditButton.Text = "Edit";
             EditButton.UseVisualStyleBackColor = true;
-            EditButton.Click += EditRoute;
+            EditButton.Click += StartEditing;
             // 
             // DepartureDateTimePicker
             // 

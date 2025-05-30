@@ -31,45 +31,51 @@ public partial class RouteEditor : UserControl
                 AllowOnlyView();
             }
             _inEditing = value;
+            InEditingChanged?.Invoke(this, new(nameof(InEditing)));
         }
     }
 
     /// <summary>
-    /// Выбранный маршрут.
+    /// Маршрут для редактирования.
     /// </summary>
-    private Route? _selectedRoute;
+    private Route? _routeCopy;
 
     /// <summary>
-    /// Возвращает или задает выбранный маршрут.
+    /// Возвращает или задает маршрут для редактирования.
     /// </summary>
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
-    public Route? SelectedRoute
+    public Route? RouteCopy
     {
-        get => _selectedRoute;
+        get => _routeCopy;
         set
         {
             if (value is null)
             {
-                _selectedRoute = null;
+                _routeCopy = null;
                 ClearRouteInfo();
             }
             else
             {
-                _selectedRoute = (Route)value.Clone();
+                _routeCopy = (Route)value.Clone();
                 ShowRouteInfo(value);
             }
         }
     }
 
     /// <summary>
-    /// Событие, вызываемое при принятии изменений.
+    /// Оповещает о начале или окончании редактирования.
     /// </summary>
-    public event Action<Route>? OnEditingAcepted;
+    public event PropertyChangedEventHandler? InEditingChanged;
 
     /// <summary>
-    /// Событие, вызываемое при отмене изменений.
+    /// Оповещает о принятии результатов редактирования.
     /// </summary>
-    public event Action? OnEditingCanceled;
+    public event EventHandler? EditingAcepted;
+
+    /// <summary>
+    /// Оповещает об отмене редактирования.
+    /// </summary>
+    public event EventHandler? EditingCanceled;
 
     /// <summary>
     /// Создает экземпляр панели для редактирования маршрутов.
@@ -143,7 +149,7 @@ public partial class RouteEditor : UserControl
     /// <summary>
     /// Начинает редактирование маршрута.
     /// </summary>
-    private void EditRoute(object sender, EventArgs e)
+    private void StartEditing(object sender, EventArgs e)
     {
         InEditing = true;
     }
@@ -153,7 +159,7 @@ public partial class RouteEditor : UserControl
     /// </summary>
     private void AcceptEditing(object sender, EventArgs e)
     {
-        ArgumentNullException.ThrowIfNull(SelectedRoute);
+        ArgumentNullException.ThrowIfNull(RouteCopy);
 
         if (DeparturePointTextBox.BackColor != Color.White ||
             ArrivalPointTextBox.BackColor != Color.White ||
@@ -163,8 +169,8 @@ public partial class RouteEditor : UserControl
             return;
         }
 
-        OnEditingAcepted?.Invoke(SelectedRoute);
         InEditing = false;
+        EditingAcepted?.Invoke(this, new());
     }
 
     /// <summary>
@@ -172,11 +178,11 @@ public partial class RouteEditor : UserControl
     /// </summary>
     private void CancelEditing(object sender, EventArgs e)
     {
-        ArgumentNullException.ThrowIfNull(SelectedRoute);
+        ArgumentNullException.ThrowIfNull(RouteCopy);
 
         ClearRouteInfo();
-        OnEditingCanceled?.Invoke();
         InEditing = false;
+        EditingCanceled?.Invoke(this, new());
     }
 
     #region Валидация
@@ -186,11 +192,11 @@ public partial class RouteEditor : UserControl
     /// </summary>
     private void DepartureAirportChanged(object sender, EventArgs e)
     {
-        if (SelectedRoute is null) return;
+        if (RouteCopy is null) return;
 
         try
         {
-            SelectedRoute.DepartureAirport = DeparturePointTextBox.Text;
+            RouteCopy.DepartureAirport = DeparturePointTextBox.Text;
             DeparturePointTextBox.BackColor = Color.White;
         }
         catch (Exception)
@@ -204,11 +210,11 @@ public partial class RouteEditor : UserControl
     /// </summary>
     private void ArrivalAirportChanged(object sender, EventArgs e)
     {
-        if (SelectedRoute is null) return;
+        if (RouteCopy is null) return;
 
         try
         {
-            SelectedRoute.ArrivalAirport = ArrivalPointTextBox.Text;
+            RouteCopy.ArrivalAirport = ArrivalPointTextBox.Text;
             ArrivalPointTextBox.BackColor = Color.White;
         }
         catch (Exception)
@@ -222,11 +228,11 @@ public partial class RouteEditor : UserControl
     /// </summary>
     private void DepartureDateTimeChanged(DateTime newValue)
     {
-        if (SelectedRoute is null) return;
+        if (RouteCopy is null) return;
 
         try
         {
-            SelectedRoute.TakeOffTime = DepartureDateTimePicker.Value;
+            RouteCopy.TakeOffTime = DepartureDateTimePicker.Value;
             DepartureDateTimePicker.BackColor = Color.White;
         }
         catch (Exception)
@@ -240,11 +246,11 @@ public partial class RouteEditor : UserControl
     /// </summary>
     private void FlightTimeTextBox_TextChanged(object sender, EventArgs e)
     {
-        if (SelectedRoute is null) return;
+        if (RouteCopy is null) return;
 
         try
         {
-            SelectedRoute.FlightTime = int.Parse(FlightTimeTextBox.Text);
+            RouteCopy.FlightTime = int.Parse(FlightTimeTextBox.Text);
             FlightTimeTextBox.BackColor = Color.White;
         }
         catch (Exception)
@@ -258,10 +264,11 @@ public partial class RouteEditor : UserControl
     /// </summary>
     private void RouteTypeChanged(object sender, EventArgs e)
     {
-        if (SelectedRoute is null) return;
-        SelectedRoute.RouteType = IsInternationalCheckBox.Checked ?
+        if (RouteCopy is null) return;
+        RouteCopy.RouteType = IsInternationalCheckBox.Checked ?
             RouteType.International : RouteType.Internal;
     }
 
     #endregion
+
 }

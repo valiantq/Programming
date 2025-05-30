@@ -25,7 +25,7 @@ public partial class MainForm : Form
         set
         {
             _selectedRoute = value;
-            RouteEditor.SelectedRoute = value;
+            RouteEditor.RouteCopy = value;
         }
     }
 
@@ -42,9 +42,11 @@ public partial class MainForm : Form
         }
         RoutesListBox.SelectedIndex = 0;
 
-        RouteEditor.OnEditingAcepted += AcceptEdit;
-        RouteEditor.OnEditingCanceled += CancelEdit;
+        RouteEditor.InEditingChanged += InEditingChanged;
+        RouteEditor.EditingAcepted += AcceptEdit;
+        RouteEditor.EditingCanceled += CancelEdit;
     }
+
     /// <summary>
     /// Обрабатывает выбор маршрута в списке.
     /// </summary>
@@ -111,7 +113,8 @@ public partial class MainForm : Form
     /// </summary>
     private void ClearRoutesList(object sender, EventArgs e)
     {
-        if (MessageBox.Show("Delete all routes?", "", MessageBoxButtons.OKCancel) == DialogResult.OK)
+        if (MessageBox.Show("Delete all routes?", "", MessageBoxButtons.OKCancel)
+            == DialogResult.OK)
         {
             Routes = [];
             UpdateRoutesList();
@@ -120,29 +123,39 @@ public partial class MainForm : Form
     }
 
     /// <summary>
-    /// Обрабатывает смену выбранного в списке маршрута.
-    /// </summary>
-    private void RoutesListBox_SelectedValueChanged(object sender, EventArgs e)
-    {
-        SelectedRoute = (Route?)RoutesListBox.SelectedItem;
-    }
-
-    /// <summary>
     /// Заменяет выбранный маршрут отредактированным.
     /// </summary>
-    private void AcceptEdit(Route route)
+    private void AcceptEdit(object? sender, EventArgs e)
     {
         ArgumentNullException.ThrowIfNull(SelectedRoute);
-        Routes[Routes.IndexOf(SelectedRoute)] = route;
-        SelectedRoute = route;
+        ArgumentNullException.ThrowIfNull(RouteEditor.RouteCopy);
+
+        Route? editedRoute = RouteEditor.RouteCopy;
+
+        Routes[Routes.IndexOf(SelectedRoute)] = editedRoute;
+        SelectedRoute = editedRoute;
         UpdateRoutesList();
     }
 
     /// <summary>
-    /// Отменяет редактирование маршрута.
+    /// Отменяет результаты редактирования.
     /// </summary>
-    private void CancelEdit()
+    private void CancelEdit(object? seneder, EventArgs e)
     {
         SelectedRoute = _selectedRoute;
+    }
+
+    /// <summary>
+    /// Разрешает или запрещает использование контролов при редактировании.
+    /// </summary>
+    private void InEditingChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        foreach (Control c in MainPanel.Controls)
+        {
+            if (c != SelectedRouteGroupBox)
+            {
+                c.Enabled = !RouteEditor.InEditing;
+            }
+        }
     }
 }

@@ -80,7 +80,7 @@
             RouteEditor.BackColor = SystemColors.Window;
             RouteEditor.Location = new Point(6, 21);
             RouteEditor.Name = "RouteEditor";
-            RouteEditor.SelectedRoute = null;
+            RouteEditor.RouteCopy = null;
             RouteEditor.Size = new Size(535, 280);
             RouteEditor.TabIndex = 0;
             // 
