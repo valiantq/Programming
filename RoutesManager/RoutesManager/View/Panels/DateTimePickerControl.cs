@@ -27,6 +27,11 @@ public partial class DateTimePickerControl : UserControl
     }
 
     /// <summary>
+    /// Событие, вызываемое при изменении значения в одном из внутренних контролов.
+    /// </summary>
+    public event Action<DateTime>? ValueChanged;
+
+    /// <summary>
     /// Создает экземпляр панели с выбором даты и времени.
     /// </summary>
     public DateTimePickerControl()
@@ -35,5 +40,13 @@ public partial class DateTimePickerControl : UserControl
 
         TimePicker.Format = DateTimePickerFormat.Custom;
         TimePicker.CustomFormat = "HH:mm";
+    }
+
+    /// <summary>
+    /// Вызвает событие изменения значения.
+    /// </summary>
+    private void DateTimePicker_ValueChanged(object sender, EventArgs e)
+    {
+        ValueChanged?.Invoke(Value);
     }
 }

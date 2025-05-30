@@ -1,4 +1,5 @@
 using RoutesManager.Model;
+using System.ComponentModel;
 
 namespace RoutesManager.View;
 
@@ -7,18 +8,24 @@ public partial class MainForm : Form
     /// <summary>
     /// Список маршрутов.
     /// </summary>
-    private List<Route> _routes = [];
+    private List<Route> Routes { get; set; } = [];
 
     /// <summary>
-    /// Возвращает или задает выбранный маршрут.
+    /// Выбранный маршрут.
     /// </summary>
-    private Route? SelectedRoute
+    private Route? _selectedRoute;
+
+    /// <summary>
+    /// Возвращает и задает выбранный маршрут.
+    /// </summary>
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+    public Route? SelectedRoute
     {
-        get => RouteInfoControl.SelectedRoute;
+        get => _selectedRoute;
         set
         {
-            if (value == RouteInfoControl.SelectedRoute) return;
-            RouteInfoControl.SelectedRoute = value;
+            _selectedRoute = value;
+            RouteEditor.SelectedRoute = value;
         }
     }
 
@@ -33,10 +40,26 @@ public partial class MainForm : Form
         {
             AddRandomRoute(new object(), new EventArgs());
         }
+        RoutesListBox.SelectedIndex = 0;
 
-        SelectedRoute = _routes[0];
-
-        RouteInfoControl.OnRouteEdited += SelectedRouteEdited;
+        RouteEditor.OnEditingAcepted += AcceptEdit;
+        RouteEditor.OnEditingCanceled += CancelEdit;
+    }
+    /// <summary>
+    /// Обрабатывает выбор маршрута в списке.
+    /// </summary>
+    private void RouteSelect(object sender, EventArgs e)
+    {
+        int i = RoutesListBox.SelectedIndex;
+        if (i < 0)
+        {
+            SelectedRoute = null;
+            MessageBox.Show("");
+        }
+        else
+        {
+            SelectedRoute = Routes[i];
+        }
     }
 
     /// <summary>
@@ -45,7 +68,7 @@ public partial class MainForm : Form
     private void UpdateRoutesList()
     {
         RoutesListBox.Items.Clear();
-        foreach (Route route in _routes)
+        foreach (Route route in Routes)
         {
             RoutesListBox.Items.Add(route);
         }
@@ -56,8 +79,9 @@ public partial class MainForm : Form
     /// </summary>
     private void AddRandomRoute(object sender, EventArgs e)
     {
-        _routes.Add(RoutesFactory.RandomRoute());
+        Routes.Add(RoutesFactory.RandomRoute());
         UpdateRoutesList();
+        RoutesListBox.SelectedIndex = RoutesListBox.Items.Count - 1;
     }
 
     /// <summary>
@@ -65,36 +89,21 @@ public partial class MainForm : Form
     /// </summary>
     private void RemoveSelectedRoute(object sender, EventArgs e)
     {
-        int selectedIndex = RoutesListBox.SelectedIndex;
-        if (selectedIndex == -1) return;
+        int i = RoutesListBox.SelectedIndex;
+        if (i == -1) return;
 
-        _routes.RemoveAt(selectedIndex);
+        Routes.RemoveAt(i);
+
         UpdateRoutesList();
-
-        if (_routes.Count == 0) return;
-        if (selectedIndex == _routes.Count)
+        if (i == Routes.Count)
         {
-            selectedIndex -= 1;
+            i -= 1;
         }
-        RoutesListBox.SelectedIndex = selectedIndex;
-    }
-
-    /// <summary>
-    /// Обрабатывает смену выбранного в списке маршрута.
-    /// </summary>
-    private void RoutesListBox_SelectedIndexChanged(object sender, EventArgs e)
-    {
-        if (RoutesListBox.SelectedIndex == -1) return;
-        SelectedRoute = (Route?)RoutesListBox.SelectedItem;
-    }
-
-    /// <summary>
-    /// Принимает изменения в отредактированном маршруте.
-    /// </summary>
-    /// <param name="route"></param>
-    private void SelectedRouteEdited(Route route)
-    {
-        SelectedRoute = route;
+        RoutesListBox.SelectedIndex = i;
+        if (Routes.Count == 0)
+        {
+            SelectedRoute = null;
+        }
     }
 
     /// <summary>
@@ -104,8 +113,36 @@ public partial class MainForm : Form
     {
         if (MessageBox.Show("Delete all routes?", "", MessageBoxButtons.OKCancel) == DialogResult.OK)
         {
-            _routes = [];
+            Routes = [];
             UpdateRoutesList();
+            SelectedRoute = null;
         }
+    }
+
+    /// <summary>
+    /// Обрабатывает смену выбранного в списке маршрута.
+    /// </summary>
+    private void RoutesListBox_SelectedValueChanged(object sender, EventArgs e)
+    {
+        SelectedRoute = (Route?)RoutesListBox.SelectedItem;
+    }
+
+    /// <summary>
+    /// Заменяет выбранный маршрут отредактированным.
+    /// </summary>
+    private void AcceptEdit(Route route)
+    {
+        ArgumentNullException.ThrowIfNull(SelectedRoute);
+        Routes[Routes.IndexOf(SelectedRoute)] = route;
+        SelectedRoute = route;
+        UpdateRoutesList();
+    }
+
+    /// <summary>
+    /// Отменяет редактирование маршрута.
+    /// </summary>
+    private void CancelEdit()
+    {
+        SelectedRoute = _selectedRoute;
     }
 }

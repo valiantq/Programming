@@ -39,6 +39,7 @@
             DatePicker.Name = "DatePicker";
             DatePicker.Size = new Size(151, 23);
             DatePicker.TabIndex = 0;
+            DatePicker.ValueChanged += DateTimePicker_ValueChanged;
             // 
             // TimePicker
             // 
@@ -49,6 +50,7 @@
             TimePicker.ShowUpDown = true;
             TimePicker.Size = new Size(88, 25);
             TimePicker.TabIndex = 1;
+            TimePicker.ValueChanged += DateTimePicker_ValueChanged;
             // 
             // DateTimePickerControl
             // 

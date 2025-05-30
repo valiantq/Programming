@@ -3,7 +3,7 @@
 /// <summary>
 /// Хранит данные авиарейса.
 /// </summary>
-public class Route
+public class Route : ICloneable
 {
     /// <summary>
     /// Количество созданных прямоугольников за все время работы программы.
@@ -130,5 +130,13 @@ public class Route
     public override string ToString()
     {
         return $"{Id}. {TakeOffTime.ToString()[..^3]} : {DepartureAirport} -> {ArrivalAirport}";
+    }
+
+    /// <summary>
+    /// Возвращает копию данного маршрута.
+    /// </summary>
+    public object Clone()
+    {
+        return MemberwiseClone();
     }
 }
