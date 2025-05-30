@@ -36,6 +36,8 @@
             // 
             DatePicker.Dock = DockStyle.Top;
             DatePicker.Location = new Point(0, 0);
+            DatePicker.MaxDate = new DateTime(3000, 12, 31, 0, 0, 0, 0);
+            DatePicker.MinDate = new DateTime(2000, 1, 1, 0, 0, 0, 0);
             DatePicker.Name = "DatePicker";
             DatePicker.Size = new Size(151, 23);
             DatePicker.TabIndex = 0;
@@ -44,7 +46,7 @@
             // TimePicker
             // 
             TimePicker.Font = new Font("Segoe UI", 10F);
-            TimePicker.Format = DateTimePickerFormat.Time;
+            TimePicker.Format = DateTimePickerFormat.Custom;
             TimePicker.Location = new Point(0, 29);
             TimePicker.Name = "TimePicker";
             TimePicker.ShowUpDown = true;

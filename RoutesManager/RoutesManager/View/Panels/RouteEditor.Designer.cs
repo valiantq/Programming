@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             ArrivalPointTextBox = new TextBox();
             DeparturePointTextBox = new TextBox();
             AcceptButton = new Button();
@@ -42,6 +43,8 @@
             ArrivalLabel = new Label();
             IdLabel = new Label();
             IdTextBox = new TextBox();
+            RouteErrorProvider = new ErrorProvider(components);
+            ((System.ComponentModel.ISupportInitialize)RouteErrorProvider).BeginInit();
             SuspendLayout();
             // 
             // ArrivalPointTextBox
@@ -183,6 +186,12 @@
             IdTextBox.TabIndex = 40;
             IdTextBox.Text = "12";
             // 
+            // RouteErrorProvider
+            // 
+            RouteErrorProvider.BlinkRate = 0;
+            RouteErrorProvider.BlinkStyle = ErrorBlinkStyle.NeverBlink;
+            RouteErrorProvider.ContainerControl = this;
+            // 
             // RouteEditor
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -204,6 +213,7 @@
             Controls.Add(DeparturePointTextBox);
             Name = "RouteEditor";
             Size = new Size(535, 280);
+            ((System.ComponentModel.ISupportInitialize)RouteErrorProvider).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -223,5 +233,6 @@
         private Label ArrivalLabel;
         private Label IdLabel;
         private TextBox IdTextBox;
+        private ErrorProvider RouteErrorProvider;
     }
 }

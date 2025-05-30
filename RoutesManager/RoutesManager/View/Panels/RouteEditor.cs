@@ -84,6 +84,9 @@ public partial class RouteEditor : UserControl
     {
         InitializeComponent();
 
+        DepartureDateTimePicker.MinDate = DateTime.Now;
+        DepartureDateTimePicker.MaxDate = DateTime.Now.AddYears(50);
+
         InEditing = false;
         DepartureDateTimePicker.ValueChanged += DepartureDateTimeChanged;
     }
@@ -197,10 +200,14 @@ public partial class RouteEditor : UserControl
         try
         {
             RouteCopy.DepartureAirport = DeparturePointTextBox.Text;
+
+            RouteErrorProvider.SetError(DeparturePointTextBox, null);
             DeparturePointTextBox.BackColor = Color.White;
         }
-        catch (Exception)
+        catch (ArgumentException)
         {
+            RouteErrorProvider.SetError(DeparturePointTextBox,
+                "Названия места отправления должно быть длинной от 1 до 100 символов.");
             DeparturePointTextBox.BackColor = Color.LightPink;
         }
     }
@@ -215,10 +222,14 @@ public partial class RouteEditor : UserControl
         try
         {
             RouteCopy.ArrivalAirport = ArrivalPointTextBox.Text;
+
+            RouteErrorProvider.SetError(ArrivalPointTextBox, null);
             ArrivalPointTextBox.BackColor = Color.White;
         }
-        catch (Exception)
+        catch (ArgumentException)
         {
+            RouteErrorProvider.SetError(ArrivalPointTextBox,
+                "Названия места прибытия должно быть длинной от 1 до 100 символов.");
             ArrivalPointTextBox.BackColor = Color.LightPink;
         }
     }
@@ -233,11 +244,13 @@ public partial class RouteEditor : UserControl
         try
         {
             RouteCopy.TakeOffTime = DepartureDateTimePicker.Value;
-            DepartureDateTimePicker.BackColor = Color.White;
+
+            RouteErrorProvider.SetError(DepartureDateTimePicker, null);
         }
-        catch (Exception)
+        catch (ArgumentException)
         {
-            DepartureDateTimePicker.BackColor = Color.LightPink;
+            RouteErrorProvider.SetError(DepartureDateTimePicker,
+                "Время отправления должно быть не ранее сегодняшнего дня.");
         }
     }
 
@@ -251,10 +264,18 @@ public partial class RouteEditor : UserControl
         try
         {
             RouteCopy.FlightTime = int.Parse(FlightTimeTextBox.Text);
+
+            RouteErrorProvider.SetError(FlightTimeTextBox, null);
             FlightTimeTextBox.BackColor = Color.White;
         }
-        catch (Exception)
+        catch (FormatException)
         {
+            FlightTimeTextBox.BackColor = Color.LightPink;
+        }
+        catch (ArgumentException)
+        {
+            RouteErrorProvider.SetError(FlightTimeTextBox,
+                "Время полета может быть от 0 до 100 минут.");
             FlightTimeTextBox.BackColor = Color.LightPink;
         }
     }

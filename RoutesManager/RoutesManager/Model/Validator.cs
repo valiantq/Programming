@@ -42,7 +42,7 @@ public static class Validator
 
         if (value > max || value < min)
         {
-            throw new ArgumentOutOfRangeException(paramName);
+            throw new ArgumentOutOfRangeException($"Число должно входить в промежуток [{min}, {max}]", paramName);
         }
     }
 
@@ -85,7 +85,7 @@ public static class Validator
         Regex phoneNumberRegex = new(@"^\+?\d{1,3}-?(\d{3}|\(\d{3}\))-?\d{3}-?\d{2}-?\d{2}$");
         if (!phoneNumberRegex.IsMatch(value))
         {
-            throw new ArgumentException($"Номер телефона был некорректным", paramName);
+            throw new ArgumentException("Номер телефона был некорректным", paramName);
         }
     }
 }

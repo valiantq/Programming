@@ -27,6 +27,26 @@ public partial class DateTimePickerControl : UserControl
     }
 
     /// <summary>
+    /// Возвращает и задает минимальную дату, которую можно выбрать.
+    /// </summary>
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public DateTime MinDate
+    {
+        get => DatePicker.MinDate;
+        set => DatePicker.MinDate = value;
+    }
+
+    /// <summary>
+    /// Возвращает и задает максимальную дату, которую можно выбрать.
+    /// </summary>
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public DateTime MaxDate
+    {
+        get => DatePicker.MaxDate;
+        set => DatePicker.MaxDate = value;
+    }
+
+    /// <summary>
     /// Событие, вызываемое при изменении значения в одном из внутренних контролов.
     /// </summary>
     public event Action<DateTime>? ValueChanged;
@@ -37,8 +57,6 @@ public partial class DateTimePickerControl : UserControl
     public DateTimePickerControl()
     {
         InitializeComponent();
-
-        TimePicker.Format = DateTimePickerFormat.Custom;
         TimePicker.CustomFormat = "HH:mm";
     }
 
@@ -49,4 +67,5 @@ public partial class DateTimePickerControl : UserControl
     {
         ValueChanged?.Invoke(Value);
     }
+
 }
