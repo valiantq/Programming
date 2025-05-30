@@ -1,5 +1,6 @@
 using RoutesManager.Model;
 using System.ComponentModel;
+using System.Text.Json;
 
 namespace RoutesManager.View;
 
@@ -36,15 +37,57 @@ public partial class MainForm : Form
     {
         InitializeComponent();
 
-        for (int i = 0; i < 10; i++)
-        {
-            AddRandomRoute(new object(), new EventArgs());
-        }
-        RoutesListBox.SelectedIndex = 0;
-
         RouteEditor.InEditingChanged += InEditingChanged;
         RouteEditor.EditingAcepted += AcceptEdit;
         RouteEditor.EditingCanceled += CancelEdit;
+    }
+
+    /// <summary>
+    /// Выполняет необходимые действия при загрузке формы.
+    /// </summary>
+    private void MainForm_Load(object sender, EventArgs e)
+    {
+        try
+        {
+            LoadRoutesData();
+            MessageBox.Show("Данные маршрутов загружены.");
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Данные маршрутов не были загружены " +
+                    $"или загружены неправильно из-за ошибки:\n{ex.Message}", "Ошибка");
+        }
+        
+        UpdateRoutesList();
+
+        if (Routes.Count > 0)
+        {
+            RoutesListBox.SelectedIndex = 0;
+        }
+    }
+
+    /// <summary>
+    /// Выполняет необходимые действия при закрытии формы.
+    /// </summary>
+    private void MainForm_Closing(object sender, FormClosingEventArgs e)
+    {
+        if (MessageBox.Show("Данные маршрутов будут сохранены", "Выйти из приложения?",
+            MessageBoxButtons.OKCancel) == DialogResult.OK)
+        {
+            try
+            {
+                SaveRoutesData();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Данные маршрутов не были сохранены " +
+                    $"или сохранены неправильно из-за ошибки\n{ex.Message}");
+            }
+        }
+        else
+        {
+            e.Cancel = true;
+        }
     }
 
     /// <summary>
@@ -169,5 +212,23 @@ public partial class MainForm : Form
                 c.Enabled = !RouteEditor.InEditing;
             }
         }
+    }
+
+    /// <summary>
+    /// Считывает список маршрутов из файла в формате json.
+    /// </summary>
+    private void LoadRoutesData()
+    {
+        using FileStream fs = new("RoutesData.json", FileMode.Open);
+        Routes = JsonSerializer.Deserialize<List<Route>>(fs) ?? [];
+    }
+
+    /// <summary>
+    /// Сохраняет список маршрутов в файл в формате json.
+    /// </summary>
+    private void SaveRoutesData()
+    {
+        using FileStream fs = new("RoutesData.json", FileMode.OpenOrCreate);
+        JsonSerializer.Serialize(fs, Routes);
     }
 }

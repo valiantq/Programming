@@ -149,6 +149,8 @@
             Margin = new Padding(3, 2, 3, 2);
             Name = "MainForm";
             Text = "Routes InfoSystem";
+            FormClosing += MainForm_Closing;
+            Load += MainForm_Load;
             MainPanel.ResumeLayout(false);
             SelectedRouteGroupBox.ResumeLayout(false);
             ListControlPanel.ResumeLayout(false);
