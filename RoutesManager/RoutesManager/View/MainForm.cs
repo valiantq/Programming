@@ -56,7 +56,6 @@ public partial class MainForm : Form
         if (i < 0)
         {
             SelectedRoute = null;
-            MessageBox.Show("");
         }
         else
         {
@@ -69,6 +68,8 @@ public partial class MainForm : Form
     /// </summary>
     private void UpdateRoutesList()
     {
+        SortRoutes();
+
         RoutesListBox.Items.Clear();
         foreach (Route route in Routes)
         {
@@ -77,13 +78,24 @@ public partial class MainForm : Form
     }
 
     /// <summary>
+    /// Сортирует маршруты по времени
+    /// вылета от ближайших к дальнейшим.
+    /// </summary>
+    private void SortRoutes()
+    {
+        Routes.Sort((r1, r2) =>
+        (r1.TakeOffTime > r2.TakeOffTime ? 1 : -1));
+    }
+
+    /// <summary>
     /// Добавляет случайный маршрут.
     /// </summary>
     private void AddRandomRoute(object sender, EventArgs e)
     {
-        Routes.Add(RoutesFactory.RandomRoute());
+        Route newRoute = RoutesFactory.RandomRoute();
+        Routes.Add(newRoute);
         UpdateRoutesList();
-        RoutesListBox.SelectedIndex = RoutesListBox.Items.Count - 1;
+        RoutesListBox.SelectedIndex = Routes.IndexOf(newRoute);
     }
 
     /// <summary>
