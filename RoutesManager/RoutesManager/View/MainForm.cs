@@ -7,11 +7,6 @@ namespace RoutesManager.View;
 public partial class MainForm : Form
 {
     /// <summary>
-    /// Файл с данными маршрутов, с которым в данный момент работает программа.
-    /// </summary>
-    private FileStream? CurrentFile { get; set; }
-
-    /// <summary>
     /// Список маршрутов.
     /// </summary>
     private List<Route> Routes { get; set; } = [];
@@ -52,37 +47,18 @@ public partial class MainForm : Form
     /// </summary>
     private void MainForm_Load(object sender, EventArgs e)
     {
-        //try
-        //{
-        //    LoadRoutesData();
-        //    MessageBox.Show("Данные маршрутов загружены.");
-        //}
-        //catch (Exception ex)
-        //{
-        //    DialogResult result = MessageBox.Show(
-        //        $"Данные маршрутов не были загружены " +
-        //        $"или загружены неправильно из-за ошибки:\n{ex.Message}",
-        //        "Ошибка",
-        //        MessageBoxButtons.CancelTryContinue);
-
-        //    switch (result)
-        //    {
-        //        case DialogResult.Continue:
-        //            Routes = [];
-        //            break;
-
-        //        case DialogResult.TryAgain:
-
-        //            break;
-
-        //        case DialogResult.Cancel:
-        //            this.
-        //            break;
-
-        //    }
-        //}
-
-        //UpdateRoutesList();
+        try
+        {
+            LoadRoutesData();
+            MessageBox.Show("Данные маршрутов загружены.");
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Данные маршрутов не были загружены " +
+                    $"или загружены неправильно из-за ошибки:\n{ex.Message}", "Ошибка");
+        }
+        
+        UpdateRoutesList();
 
         if (Routes.Count > 0)
         {
@@ -95,35 +71,23 @@ public partial class MainForm : Form
     /// </summary>
     private void MainForm_Closing(object sender, FormClosingEventArgs e)
     {
-        //DialogResult result = MessageBox.Show(
-        //    "Сохранить данные маршрутов?",
-        //    "Закрытие приложения",
-        //    MessageBoxButtons.YesNoCancel);
-
-        //switch (result)
-        //{
-        //    case (DialogResult.Yes):
-
-        //}
-
-        //if (true)
-        //{
-        //    try
-        //    {
-        //        SaveRoutesData();
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        MessageBox.Show($"Данные маршрутов не были сохранены " +
-        //            $"или сохранены неправильно из-за ошибки\n{ex.Message}");
-        //    }
-        //}
-        //else
-        //{
-        //    e.Cancel = true;
-        //}
-
-        CurrentFile?.Close();
+        if (MessageBox.Show("Данные маршрутов будут сохранены", "Выйти из приложения?",
+            MessageBoxButtons.OKCancel) == DialogResult.OK)
+        {
+            try
+            {
+                SaveRoutesData();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Данные маршрутов не были сохранены " +
+                    $"или сохранены неправильно из-за ошибки\n{ex.Message}");
+            }
+        }
+        else
+        {
+            e.Cancel = true;
+        }
     }
 
     /// <summary>
@@ -251,41 +215,12 @@ public partial class MainForm : Form
     }
 
     /// <summary>
-    /// Открывает выбранный пользователем файл и выводит его содержимое.
+    /// Считывает список маршрутов из файла в формате json.
     /// </summary>
-    private void OpenFile(object sender, EventArgs e)
+    private void LoadRoutesData()
     {
-        CurrentFile?.Close();
-
-        try
-        {
-            OpenFileDialog dialog = new()
-            {
-                FileName = "Select a json file",
-                Filter = "Файлы json (*.json)|*.json",
-                Title = "Open json file"
-            };
-
-            if (dialog.ShowDialog() == DialogResult.OK)
-            {
-                CurrentFile = new(dialog.FileName, FileMode.Open);
-                Routes = ReadRoutesData(CurrentFile);
-                UpdateRoutesList();
-            }
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show($"Не удалось открыть файл из за ошибки:\n{ex.Message}", "Ошибка");
-        }
-    }
-
-    /// <summary>
-    /// Считывает список маршрутов из указанного файла в формате json.
-    /// </summary>
-    private static List<Route> ReadRoutesData(FileStream file)
-    {
-        List<Route>? routes = JsonSerializer.Deserialize<List<Route>>(file);
-        return routes ?? throw new IOException("Не удалось считать данные.");
+        using FileStream fs = new("RoutesData.json", FileMode.Open);
+        Routes = JsonSerializer.Deserialize<List<Route>>(fs) ?? [];
     }
 
     /// <summary>
@@ -293,7 +228,7 @@ public partial class MainForm : Form
     /// </summary>
     private void SaveRoutesData()
     {
-        using FileStream fs = new("RoutesData.json", FileMode.Create);
+        using FileStream fs = new("RoutesData.json", FileMode.OpenOrCreate);
         JsonSerializer.Serialize(fs, Routes);
     }
 }
