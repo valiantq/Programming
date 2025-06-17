@@ -228,7 +228,7 @@ public partial class MainForm : Form
     /// </summary>
     private void SaveRoutesData()
     {
-        using FileStream fs = new("RoutesData.json", FileMode.OpenOrCreate);
+        using FileStream fs = new("RoutesData.json", FileMode.Create);
         JsonSerializer.Serialize(fs, Routes);
     }
 }
