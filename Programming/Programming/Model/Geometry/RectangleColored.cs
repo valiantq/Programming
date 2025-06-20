@@ -6,14 +6,9 @@
 public class RectangleColored   
 {
     /// <summary>
-    /// Количество всех созданных прямоугольников.
-    /// </summary>
-    private static int _allRectanglesCount;
-
-    /// <summary>
     /// Возвращает количество всех созданных прямоугольников.
     /// </summary>
-    public static int AllRectanglesCount { get => _allRectanglesCount; }
+    public static int AllRectanglesCount { get; private set; }
 
     /// <summary>
     /// Возвращает ID, равный количетству созданных прямоугольников.
@@ -89,7 +84,7 @@ public class RectangleColored
     public RectangleColored()
     {
         ID = AllRectanglesCount;
-        _allRectanglesCount += 1;
+        AllRectanglesCount += 1;
     }
 
     public override string ToString()
