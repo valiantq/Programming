@@ -9,7 +9,7 @@ public partial class MainForm : Form
     /// <summary>
     /// Список маршрутов.
     /// </summary>
-    private List<Route> Routes { get; set; } = [];
+    private BindingList<Route> Routes { get; set; } = [];
 
     /// <summary>
     /// Выбранный маршрут.
@@ -58,12 +58,13 @@ public partial class MainForm : Form
                     $"или загружены неправильно из-за ошибки:\n{ex.Message}", "Ошибка");
         }
         
-        UpdateRoutesList();
-
         if (Routes.Count > 0)
         {
             RoutesListBox.SelectedIndex = 0;
         }
+
+        RoutesListBox.DataSource = Routes;
+        Routes.ListChanged += SortRoutes;
     }
 
     /// <summary>
@@ -107,27 +108,28 @@ public partial class MainForm : Form
     }
 
     /// <summary>
-    /// Обновляет список маршрутов на форме.
-    /// </summary>
-    private void UpdateRoutesList()
-    {
-        SortRoutes();
-
-        RoutesListBox.Items.Clear();
-        foreach (Route route in Routes)
-        {
-            RoutesListBox.Items.Add(route);
-        }
-    }
-
-    /// <summary>
     /// Сортирует маршруты по времени
     /// вылета от ближайших к дальнейшим.
     /// </summary>
-    private void SortRoutes()
+    private void SortRoutes(object? sender, ListChangedEventArgs e)
     {
-        Routes.Sort((r1, r2) =>
-        (r1.TakeOffTime > r2.TakeOffTime ? 1 : -1));
+        int n = Routes.Count;
+        for (int i = 0; i < n - 1; i++)
+        {
+            int minIndex = i;
+            for (int j = i + 1; j < n; j++)
+            {
+                if (Routes[j].TakeOffTime < Routes[minIndex].TakeOffTime)
+                {
+                    minIndex = j;
+                }
+            }
+
+            if (minIndex != i)
+            {
+                (Routes[minIndex], Routes[i]) = (Routes[i], Routes[minIndex]);
+            }
+        }
     }
 
     /// <summary>
@@ -137,7 +139,6 @@ public partial class MainForm : Form
     {
         Route newRoute = RoutesFactory.RandomRoute();
         Routes.Add(newRoute);
-        UpdateRoutesList();
         RoutesListBox.SelectedIndex = Routes.IndexOf(newRoute);
     }
 
@@ -151,7 +152,6 @@ public partial class MainForm : Form
 
         Routes.RemoveAt(i);
 
-        UpdateRoutesList();
         if (i == Routes.Count)
         {
             i -= 1;
@@ -171,8 +171,7 @@ public partial class MainForm : Form
         if (MessageBox.Show("Delete all routes?", "", MessageBoxButtons.OKCancel)
             == DialogResult.OK)
         {
-            Routes = [];
-            UpdateRoutesList();
+            Routes.Clear();
             SelectedRoute = null;
         }
     }
@@ -189,7 +188,6 @@ public partial class MainForm : Form
 
         Routes[Routes.IndexOf(SelectedRoute)] = editedRoute;
         SelectedRoute = editedRoute;
-        UpdateRoutesList();
     }
 
     /// <summary>
@@ -220,7 +218,7 @@ public partial class MainForm : Form
     private void LoadRoutesData()
     {
         using FileStream fs = new("RoutesData.json", FileMode.Open);
-        Routes = JsonSerializer.Deserialize<List<Route>>(fs) ?? [];
+        Routes = JsonSerializer.Deserialize<BindingList<Route>>(fs) ?? [];
     }
 
     /// <summary>
