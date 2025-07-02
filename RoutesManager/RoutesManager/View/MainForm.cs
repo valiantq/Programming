@@ -156,7 +156,11 @@ public partial class MainForm : Form
         {
             i -= 1;
         }
+
+        // Для того, чтобы срабатывало RoutesListBox.SelectedIndexChanged
+        RoutesListBox.SelectedIndex = -1;
         RoutesListBox.SelectedIndex = i;
+
         if (Routes.Count == 0)
         {
             SelectedRoute = null;

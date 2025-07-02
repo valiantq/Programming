@@ -154,9 +154,17 @@ public partial class RouteEditor : UserControl
     /// </summary>
     private void StartEditing(object sender, EventArgs e)
     {
-        InEditing = true;
+        if (RouteCopy is null)
+        {
+            RouteErrorProvider.SetError(EditButton, "Сначала выберите маршрут для редактирования.");
+        }
+        else
+        {
+            RouteErrorProvider.SetError(EditButton, null);
+            InEditing = true;
+        }
     }
-
+    
     /// <summary>
     /// Принимает результаты редактирования маршрута.
     /// </summary>
