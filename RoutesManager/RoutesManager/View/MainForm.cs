@@ -92,9 +92,25 @@ public partial class MainForm : Form
     }
 
     /// <summary>
+    /// Сортирует маршруты по времени
+    /// вылета от ближайших к дальнейшим.
+    /// </summary>
+    private void SortRoutes(object? sender, ListChangedEventArgs e)
+    {
+        // Чтобы BindingList не вызывал событие ListChanged множество раз
+        // отвязываем его на время сортировки.
+
+        Routes.ListChanged -= SortRoutes;
+
+        Routes.SelectionSortByTakeOffTime();
+
+        Routes.ListChanged += SortRoutes;
+    }
+
+    /// <summary>
     /// Обрабатывает выбор маршрута в списке.
     /// </summary>
-    private void RouteSelect(object sender, EventArgs e)
+    private void RoutesListBox_SelectedIndexChanged(object sender, EventArgs e)
     {
         int i = RoutesListBox.SelectedIndex;
         if (i < 0)
@@ -104,31 +120,6 @@ public partial class MainForm : Form
         else
         {
             SelectedRoute = Routes[i];
-        }
-    }
-
-    /// <summary>
-    /// Сортирует маршруты по времени
-    /// вылета от ближайших к дальнейшим.
-    /// </summary>
-    private void SortRoutes(object? sender, ListChangedEventArgs e)
-    {
-        int n = Routes.Count;
-        for (int i = 0; i < n - 1; i++)
-        {
-            int minIndex = i;
-            for (int j = i + 1; j < n; j++)
-            {
-                if (Routes[j].TakeOffTime < Routes[minIndex].TakeOffTime)
-                {
-                    minIndex = j;
-                }
-            }
-
-            if (minIndex != i)
-            {
-                (Routes[minIndex], Routes[i]) = (Routes[i], Routes[minIndex]);
-            }
         }
     }
 
@@ -180,6 +171,8 @@ public partial class MainForm : Form
         }
     }
 
+    #region RoutesEditor events
+
     /// <summary>
     /// Заменяет выбранный маршрут отредактированным.
     /// </summary>
@@ -188,7 +181,7 @@ public partial class MainForm : Form
         ArgumentNullException.ThrowIfNull(SelectedRoute);
         ArgumentNullException.ThrowIfNull(RouteEditor.RouteCopy);
 
-        Route? editedRoute = RouteEditor.RouteCopy;
+        Route editedRoute = RouteEditor.RouteCopy;
 
         Routes[Routes.IndexOf(SelectedRoute)] = editedRoute;
         SelectedRoute = editedRoute;
@@ -216,6 +209,10 @@ public partial class MainForm : Form
         }
     }
 
+    #endregion
+
+    #region Сохранение и загрузка данных
+
     /// <summary>
     /// Считывает список маршрутов из файла в формате json.
     /// </summary>
@@ -233,4 +230,7 @@ public partial class MainForm : Form
         using FileStream fs = new("RoutesData.json", FileMode.Create);
         JsonSerializer.Serialize(fs, Routes);
     }
+
+    #endregion
+
 }

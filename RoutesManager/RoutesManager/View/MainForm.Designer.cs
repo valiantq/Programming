@@ -92,7 +92,7 @@
             RoutesListBox.Name = "RoutesListBox";
             RoutesListBox.Size = new Size(430, 489);
             RoutesListBox.TabIndex = 5;
-            RoutesListBox.SelectedIndexChanged += RouteSelect;
+            RoutesListBox.SelectedIndexChanged += RoutesListBox_SelectedIndexChanged;
             // 
             // ListControlPanel
             // 
