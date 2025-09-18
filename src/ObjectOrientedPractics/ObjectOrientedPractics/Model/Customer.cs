@@ -53,7 +53,7 @@ public class Customer
     /// </summary>
     public Customer(string fullName, string address)
     {
-        Id = IdGenerator.GetNextItemId();
+        Id = IdGenerator.GetNextCustomerId();
         FullName = fullName;
         Address = address;
     }
@@ -63,7 +63,7 @@ public class Customer
     /// </summary>
     public Customer()
     {
-        Id = IdGenerator.GetNextItemId();
+        Id = IdGenerator.GetNextCustomerId();
     }
 
     public override string ToString()

@@ -31,8 +31,8 @@
             MainTabControl = new TabControl();
             ItemsTabPage = new TabPage();
             CustomersTabPage = new TabPage();
-            CustomersTab = new ObjectOrientedPractics.View.Tabs.CustomersTab();
-            itemsTab2 = new ObjectOrientedPractics.View.Tabs.ItemsTab();
+            customersTab1 = new ObjectOrientedPractics.View.Tabs.CustomersTab();
+            itemsTab1 = new ObjectOrientedPractics.View.Tabs.ItemsTab();
             MainTabControl.SuspendLayout();
             ItemsTabPage.SuspendLayout();
             CustomersTabPage.SuspendLayout();
@@ -51,7 +51,7 @@
             // 
             // ItemsTabPage
             // 
-            ItemsTabPage.Controls.Add(itemsTab2);
+            ItemsTabPage.Controls.Add(itemsTab1);
             ItemsTabPage.Location = new Point(4, 24);
             ItemsTabPage.Name = "ItemsTabPage";
             ItemsTabPage.Padding = new Padding(3);
@@ -62,7 +62,7 @@
             // 
             // CustomersTabPage
             // 
-            CustomersTabPage.Controls.Add(CustomersTab);
+            CustomersTabPage.Controls.Add(customersTab1);
             CustomersTabPage.Location = new Point(4, 24);
             CustomersTabPage.Name = "CustomersTabPage";
             CustomersTabPage.Padding = new Padding(3);
@@ -73,19 +73,19 @@
             // 
             // CustomersTab
             // 
-            CustomersTab.Dock = DockStyle.Fill;
-            CustomersTab.Location = new Point(3, 3);
-            CustomersTab.Name = "CustomersTab";
-            CustomersTab.Size = new Size(770, 427);
-            CustomersTab.TabIndex = 0;
+            customersTab1.Dock = DockStyle.Fill;
+            customersTab1.Location = new Point(3, 3);
+            customersTab1.Name = "CustomersTab";
+            customersTab1.Size = new Size(770, 427);
+            customersTab1.TabIndex = 0;
             // 
             // itemsTab2
             // 
-            itemsTab2.Dock = DockStyle.Fill;
-            itemsTab2.Location = new Point(3, 3);
-            itemsTab2.Name = "itemsTab2";
-            itemsTab2.Size = new Size(770, 427);
-            itemsTab2.TabIndex = 0;
+            itemsTab1.Dock = DockStyle.Fill;
+            itemsTab1.Location = new Point(3, 3);
+            itemsTab1.Name = "itemsTab2";
+            itemsTab1.Size = new Size(770, 427);
+            itemsTab1.TabIndex = 0;
             // 
             // MainForm
             // 
@@ -105,9 +105,8 @@
 
         private TabControl MainTabControl;
         private TabPage CustomersTabPage;
-        private View.Tabs.ItemsTab itemsTab1;
         private TabPage ItemsTabPage;
-        private View.Tabs.CustomersTab CustomersTab;
-        private View.Tabs.ItemsTab itemsTab2;
+        private View.Tabs.CustomersTab customersTab1;
+        private View.Tabs.ItemsTab itemsTab1;
     }
 }
