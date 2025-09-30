@@ -30,9 +30,9 @@
         {
             MainTabControl = new TabControl();
             ItemsTabPage = new TabPage();
+            itemsTab1 = new ObjectOrientedPractics.View.Tabs.ItemsTab();
             CustomersTabPage = new TabPage();
             customersTab1 = new ObjectOrientedPractics.View.Tabs.CustomersTab();
-            itemsTab1 = new ObjectOrientedPractics.View.Tabs.ItemsTab();
             MainTabControl.SuspendLayout();
             ItemsTabPage.SuspendLayout();
             CustomersTabPage.SuspendLayout();
@@ -60,6 +60,14 @@
             ItemsTabPage.Text = "Items";
             ItemsTabPage.UseVisualStyleBackColor = true;
             // 
+            // itemsTab1
+            // 
+            itemsTab1.Dock = DockStyle.Fill;
+            itemsTab1.Location = new Point(3, 3);
+            itemsTab1.Name = "itemsTab1";
+            itemsTab1.Size = new Size(770, 427);
+            itemsTab1.TabIndex = 0;
+            // 
             // CustomersTabPage
             // 
             CustomersTabPage.Controls.Add(customersTab1);
@@ -71,21 +79,13 @@
             CustomersTabPage.Text = "Customers";
             CustomersTabPage.UseVisualStyleBackColor = true;
             // 
-            // CustomersTab
+            // customersTab1
             // 
             customersTab1.Dock = DockStyle.Fill;
             customersTab1.Location = new Point(3, 3);
-            customersTab1.Name = "CustomersTab";
+            customersTab1.Name = "customersTab1";
             customersTab1.Size = new Size(770, 427);
             customersTab1.TabIndex = 0;
-            // 
-            // itemsTab2
-            // 
-            itemsTab1.Dock = DockStyle.Fill;
-            itemsTab1.Location = new Point(3, 3);
-            itemsTab1.Name = "itemsTab2";
-            itemsTab1.Size = new Size(770, 427);
-            itemsTab1.TabIndex = 0;
             // 
             // MainForm
             // 
@@ -93,6 +93,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(784, 461);
             Controls.Add(MainTabControl);
+            MinimumSize = new Size(600, 450);
             Name = "MainForm";
             Text = "Object Oriented Practics";
             MainTabControl.ResumeLayout(false);
