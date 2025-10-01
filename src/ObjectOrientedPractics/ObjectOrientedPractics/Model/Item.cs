@@ -67,14 +67,20 @@ public class Item
     }
 
     /// <summary>
+    /// Возвращает и задает категорию товара.
+    /// </summary>
+    public Category Category { get; set; }
+
+    /// <summary>
     /// Создает экземпляр товара.
     /// </summary>
-    public Item(string name, string info, double cost)
+    public Item(string name, string info, double cost, Category category)
     {
         Id = IdGenerator.GetNextItemId();
         Name = name;
         Info = info;
         Cost = cost;
+        Category = category;
     }
 
     /// <summary>

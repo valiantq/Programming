@@ -17,6 +17,7 @@ public static class ItemFactory
             Name = item.Name,
             Cost = item.Cost,
             Info = item.Info,
+            Category = item.Category
         };
     }
 

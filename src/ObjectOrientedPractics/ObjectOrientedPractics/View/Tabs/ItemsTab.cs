@@ -1,5 +1,6 @@
 ﻿using ObjectOrientedPractics.Model;
 using ObjectOrientedPractics.Services;
+using System.Text.Json;
 
 namespace ObjectOrientedPractics.View.Tabs;
 
@@ -9,7 +10,7 @@ namespace ObjectOrientedPractics.View.Tabs;
 public partial class ItemsTab : UserControl
 {
     private readonly List<Item> _items = [];
-    
+
     private Item? _selectedItem;
 
     /// <summary>
@@ -32,6 +33,8 @@ public partial class ItemsTab : UserControl
     public ItemsTab()
     {
         InitializeComponent();
+
+        CategoryComboBox.DataSource = Enum.GetValues(typeof(Category));
     }
 
     /// <summary>
@@ -97,6 +100,7 @@ public partial class ItemsTab : UserControl
             NameTextBox.Text = item.Name;
             DescriptionTextBox.Text = item.Info;
             CostTextBox.Text = item.Cost.ToString();
+            CategoryComboBox.SelectedItem = item.Category;
         }
         else
         {
@@ -104,6 +108,7 @@ public partial class ItemsTab : UserControl
             NameTextBox.Text = "";
             DescriptionTextBox.Text = "";
             CostTextBox.Text = "";
+            CategoryComboBox.SelectedItem = null;
         }
     }
 
@@ -149,6 +154,13 @@ public partial class ItemsTab : UserControl
         {
             ValidationErrorProvider.SetError(DescriptionTextBox, "Введите описание товара длиной до 1000 символов");
         }
+    }
+
+    private void CategoryComboBox_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if (SelectedItem is null) return;
+        
+        SelectedItem.Category = (Category)CategoryComboBox.SelectedItem;
     }
 
     #endregion

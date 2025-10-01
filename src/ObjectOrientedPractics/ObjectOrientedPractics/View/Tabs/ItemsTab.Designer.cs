@@ -38,6 +38,8 @@
             ClearButton = new Button();
             ItemsEditPanel = new TableLayoutPanel();
             IdAndCostPanel = new Panel();
+            CategoryLabel = new Label();
+            CategoryComboBox = new ComboBox();
             NameLabel = new Label();
             CostLabel = new Label();
             CostTextBox = new TextBox();
@@ -159,7 +161,7 @@
             ItemsEditPanel.Location = new Point(313, 3);
             ItemsEditPanel.Name = "ItemsEditPanel";
             ItemsEditPanel.RowCount = 5;
-            ItemsEditPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 130F));
+            ItemsEditPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 170F));
             ItemsEditPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 80F));
             ItemsEditPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
             ItemsEditPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 110F));
@@ -169,6 +171,8 @@
             // 
             // IdAndCostPanel
             // 
+            IdAndCostPanel.Controls.Add(CategoryLabel);
+            IdAndCostPanel.Controls.Add(CategoryComboBox);
             IdAndCostPanel.Controls.Add(NameLabel);
             IdAndCostPanel.Controls.Add(CostLabel);
             IdAndCostPanel.Controls.Add(CostTextBox);
@@ -178,13 +182,31 @@
             IdAndCostPanel.Dock = DockStyle.Fill;
             IdAndCostPanel.Location = new Point(3, 3);
             IdAndCostPanel.Name = "IdAndCostPanel";
-            IdAndCostPanel.Size = new Size(454, 124);
+            IdAndCostPanel.Size = new Size(454, 164);
             IdAndCostPanel.TabIndex = 0;
+            // 
+            // CategoryLabel
+            // 
+            CategoryLabel.AutoSize = true;
+            CategoryLabel.Location = new Point(15, 105);
+            CategoryLabel.Name = "CategoryLabel";
+            CategoryLabel.Size = new Size(58, 15);
+            CategoryLabel.TabIndex = 7;
+            CategoryLabel.Text = "Category:";
+            // 
+            // CategoryComboBox
+            // 
+            CategoryComboBox.FormattingEnabled = true;
+            CategoryComboBox.Location = new Point(79, 102);
+            CategoryComboBox.Name = "CategoryComboBox";
+            CategoryComboBox.Size = new Size(135, 23);
+            CategoryComboBox.TabIndex = 6;
+            CategoryComboBox.SelectedIndexChanged += CategoryComboBox_SelectedIndexChanged;
             // 
             // NameLabel
             // 
             NameLabel.AutoSize = true;
-            NameLabel.Location = new Point(3, 109);
+            NameLabel.Location = new Point(3, 149);
             NameLabel.Name = "NameLabel";
             NameLabel.Size = new Size(42, 15);
             NameLabel.TabIndex = 5;
@@ -193,7 +215,7 @@
             // CostLabel
             // 
             CostLabel.AutoSize = true;
-            CostLabel.Location = new Point(3, 76);
+            CostLabel.Location = new Point(15, 76);
             CostLabel.Name = "CostLabel";
             CostLabel.Size = new Size(34, 15);
             CostLabel.TabIndex = 4;
@@ -201,7 +223,7 @@
             // 
             // CostTextBox
             // 
-            CostTextBox.Location = new Point(51, 73);
+            CostTextBox.Location = new Point(79, 73);
             CostTextBox.Name = "CostTextBox";
             CostTextBox.Size = new Size(100, 23);
             CostTextBox.TabIndex = 3;
@@ -209,7 +231,7 @@
             // 
             // IdTextBox
             // 
-            IdTextBox.Location = new Point(51, 44);
+            IdTextBox.Location = new Point(79, 44);
             IdTextBox.Name = "IdTextBox";
             IdTextBox.ReadOnly = true;
             IdTextBox.Size = new Size(100, 23);
@@ -218,7 +240,7 @@
             // IdLabel
             // 
             IdLabel.AutoSize = true;
-            IdLabel.Location = new Point(3, 47);
+            IdLabel.Location = new Point(15, 47);
             IdLabel.Name = "IdLabel";
             IdLabel.Size = new Size(21, 15);
             IdLabel.TabIndex = 1;
@@ -237,7 +259,7 @@
             // NameTextBox
             // 
             NameTextBox.Dock = DockStyle.Fill;
-            NameTextBox.Location = new Point(3, 133);
+            NameTextBox.Location = new Point(3, 173);
             NameTextBox.Name = "NameTextBox";
             NameTextBox.Size = new Size(454, 74);
             NameTextBox.TabIndex = 2;
@@ -247,7 +269,7 @@
             // DescriptionTextBox
             // 
             DescriptionTextBox.Dock = DockStyle.Fill;
-            DescriptionTextBox.Location = new Point(3, 233);
+            DescriptionTextBox.Location = new Point(3, 273);
             DescriptionTextBox.Name = "DescriptionTextBox";
             DescriptionTextBox.Size = new Size(454, 104);
             DescriptionTextBox.TabIndex = 3;
@@ -258,7 +280,7 @@
             // 
             DescriptionLabel.AutoSize = true;
             DescriptionLabel.Dock = DockStyle.Bottom;
-            DescriptionLabel.Location = new Point(3, 215);
+            DescriptionLabel.Location = new Point(3, 255);
             DescriptionLabel.Name = "DescriptionLabel";
             DescriptionLabel.Size = new Size(454, 15);
             DescriptionLabel.TabIndex = 1;
@@ -307,5 +329,7 @@
         private RichTextBox DescriptionTextBox;
         private Button ClearButton;
         private ErrorProvider ValidationErrorProvider;
+        private Label CategoryLabel;
+        private ComboBox CategoryComboBox;
     }
 }
