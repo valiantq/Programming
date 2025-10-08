@@ -9,8 +9,6 @@ public class Customer
 {
     private string _fullName = "";
 
-    private string _address = "";
-
     /// <summary>
     /// Возвращает и задает универсальный идентефикатор покупателя.
     /// </summary>
@@ -35,23 +33,12 @@ public class Customer
     /// <summary>
     /// Возвращает и задает адрес доставки покупателя.
     /// </summary>
-    public string Address
-    {
-        get => _address;
-        set
-        {
-            if (_address != value)
-            {
-                ValueValidator.AssertStringOnLength(value, 500, nameof(Address));
-                _address = value;
-            }
-        }
-    }
+    public Address Address { get; set; } = new();
 
     /// <summary>
     /// Создает экземпляр класса покупателя.
     /// </summary>
-    public Customer(string fullName, string address)
+    public Customer(string fullName, Address address)
     {
         Id = IdGenerator.GetNextCustomerId();
         FullName = fullName;
@@ -68,6 +55,6 @@ public class Customer
 
     public override string ToString()
     {
-        return $"{FullName} - {Address}. ID:{Id}";
+        return $"{FullName}. ID:{Id}";
     }
 }

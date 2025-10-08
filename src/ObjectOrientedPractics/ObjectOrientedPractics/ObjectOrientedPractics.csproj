@@ -9,9 +9,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Update="data\random_customers.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
     <None Update="data\random_items.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

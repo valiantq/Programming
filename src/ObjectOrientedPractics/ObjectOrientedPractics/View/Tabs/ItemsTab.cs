@@ -1,6 +1,5 @@
 ﻿using ObjectOrientedPractics.Model;
 using ObjectOrientedPractics.Services;
-using System.Text.Json;
 
 namespace ObjectOrientedPractics.View.Tabs;
 
@@ -60,7 +59,7 @@ public partial class ItemsTab : UserControl
 
     private void AddButton_Click(object sender, EventArgs e)
     {
-        _items.Add(ItemFactory.GetRandomItem());
+        _items.Add(ValueFactory.GetRandomItem());
         UpdateItemsList();
         ItemsListBox.SelectedIndex = _items.Count - 1;
     }

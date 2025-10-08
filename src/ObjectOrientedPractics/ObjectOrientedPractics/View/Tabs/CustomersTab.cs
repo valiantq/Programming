@@ -47,7 +47,7 @@ public partial class CustomersTab : UserControl
 
     private void AddButton_Click(object sender, EventArgs e)
     {
-        _customers.Add(CustomerFactory.GetRandomCustomer());
+        _customers.Add(ValueFactory.GetRandomCustomer());
         UpdateCustomersList();
         CustomersListBox.SelectedIndex = _customers.Count - 1;
     }
@@ -85,13 +85,13 @@ public partial class CustomersTab : UserControl
         {
             IdTextBox.Text = customer.Id.ToString();
             FullNameTextBox.Text = customer.FullName;
-            AddressTextBox.Text = customer.Address;
+            AddressControl.Address = customer.Address;
         }
         else
         {
             IdTextBox.Text = "";
             FullNameTextBox.Text = "";
-            AddressTextBox.Text = "";
+            AddressControl.Address = null;
         }
     }
 
@@ -110,22 +110,6 @@ public partial class CustomersTab : UserControl
         {
             ValidationErrorProvider.SetError(FullNameTextBox,
                 "Введите корректное полное имя покупателя длиной до 200 символов");
-        }
-    }
-
-    private void AddressTextBox_TextChanged(object sender, EventArgs e)
-    {
-        if (SelectedCustomer is null) return;
-
-        try
-        {
-            SelectedCustomer.Address = AddressTextBox.Text;
-            ValidationErrorProvider.SetError(AddressTextBox, null);
-        }
-        catch
-        {
-            ValidationErrorProvider.SetError(AddressTextBox,
-                "Введите корректный адрес покупателя длиной до 500 символов");
         }
     }
 

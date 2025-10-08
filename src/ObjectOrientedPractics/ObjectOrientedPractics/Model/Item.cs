@@ -9,8 +9,8 @@ public class Item
 {
     private string _name = "";
 
-    private string _info = "";
-
+    private string _info = ""; 
+    
     private double _cost;
 
     /// <summary>
