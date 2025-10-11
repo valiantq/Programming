@@ -8,7 +8,7 @@ namespace ObjectOrientedPractics.View.Tabs;
 /// </summary>
 public partial class ItemsTab : UserControl
 {
-    private readonly List<Item> _items = [];
+    private List<Item> _items = [];
 
     private Item? _selectedItem;
 
@@ -26,6 +26,19 @@ public partial class ItemsTab : UserControl
                 _selectedItem = value;
                 ShowItemInfo(value);
             }
+        }
+    }
+
+    public List<Item> Items
+    {
+        get => _items;
+        set
+        {
+            if (value != _items)
+            {
+                _items = value;
+            }
+            UpdateItemsList();
         }
     }
 
@@ -159,7 +172,8 @@ public partial class ItemsTab : UserControl
     {
         if (SelectedItem is null) return;
         
-        SelectedItem.Category = (Category)CategoryComboBox.SelectedItem;
+        SelectedItem.Category = (Category)(CategoryComboBox.SelectedItem ??
+            throw new NullReferenceException("Выбранный элемент в CategoryComboBox.SelectedItem был null"));
     }
 
     #endregion

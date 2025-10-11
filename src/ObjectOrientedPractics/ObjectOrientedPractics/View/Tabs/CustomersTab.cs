@@ -9,6 +9,19 @@ public partial class CustomersTab : UserControl
 
     private Customer? _selectedCustomer;
 
+    public List<Customer> Customers
+    {
+        get => _customers;
+        set
+        {
+            if (value != _customers)
+            {
+                _customers = value;
+            }
+            UpdateCustomersList();
+        }
+    }
+
     private Customer? SelectedCustomer
     {
         get => _selectedCustomer;
