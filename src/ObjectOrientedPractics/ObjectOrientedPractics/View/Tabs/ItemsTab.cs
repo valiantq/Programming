@@ -8,8 +8,8 @@ namespace ObjectOrientedPractics.View.Tabs;
 /// </summary>
 public partial class ItemsTab : UserControl
 {
-    private readonly List<Item> _items = [];
-    
+    private List<Item> _items = [];
+
     private Item? _selectedItem;
 
     /// <summary>
@@ -29,9 +29,24 @@ public partial class ItemsTab : UserControl
         }
     }
 
+    public List<Item> Items
+    {
+        get => _items;
+        set
+        {
+            if (value != _items)
+            {
+                _items = value;
+            }
+            UpdateItemsList();
+        }
+    }
+
     public ItemsTab()
     {
         InitializeComponent();
+
+        CategoryComboBox.DataSource = Enum.GetValues(typeof(Category));
     }
 
     /// <summary>
@@ -57,7 +72,7 @@ public partial class ItemsTab : UserControl
 
     private void AddButton_Click(object sender, EventArgs e)
     {
-        _items.Add(ItemFactory.GetRandomItem());
+        _items.Add(ValueFactory.GetRandomItem());
         UpdateItemsList();
         ItemsListBox.SelectedIndex = _items.Count - 1;
     }
@@ -97,6 +112,7 @@ public partial class ItemsTab : UserControl
             NameTextBox.Text = item.Name;
             DescriptionTextBox.Text = item.Info;
             CostTextBox.Text = item.Cost.ToString();
+            CategoryComboBox.SelectedItem = item.Category;
         }
         else
         {
@@ -104,6 +120,7 @@ public partial class ItemsTab : UserControl
             NameTextBox.Text = "";
             DescriptionTextBox.Text = "";
             CostTextBox.Text = "";
+            CategoryComboBox.SelectedItem = null;
         }
     }
 
@@ -149,6 +166,14 @@ public partial class ItemsTab : UserControl
         {
             ValidationErrorProvider.SetError(DescriptionTextBox, "Введите описание товара длиной до 1000 символов");
         }
+    }
+
+    private void CategoryComboBox_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if (SelectedItem is null) return;
+        
+        SelectedItem.Category = (Category)(CategoryComboBox.SelectedItem ??
+            throw new NullReferenceException("Выбранный элемент в CategoryComboBox.SelectedItem был null"));
     }
 
     #endregion

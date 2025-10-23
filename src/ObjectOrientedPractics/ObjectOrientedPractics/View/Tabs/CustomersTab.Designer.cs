@@ -43,8 +43,7 @@
             IdLabel = new Label();
             SelectedItemLabel = new Label();
             FullNameTextBox = new RichTextBox();
-            AddressTextBox = new RichTextBox();
-            AddressLabel = new Label();
+            AddressControl = new AddressControl();
             ValidationErrorProvider = new ErrorProvider(components);
             MainPanel.SuspendLayout();
             ItemsListPanel.SuspendLayout();
@@ -62,10 +61,11 @@
             MainPanel.Controls.Add(ItemsEditPanel, 1, 0);
             MainPanel.Dock = DockStyle.Fill;
             MainPanel.Location = new Point(0, 0);
+            MainPanel.Margin = new Padding(3, 4, 3, 4);
             MainPanel.Name = "MainPanel";
             MainPanel.RowCount = 1;
             MainPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            MainPanel.Size = new Size(825, 486);
+            MainPanel.Size = new Size(971, 576);
             MainPanel.TabIndex = 1;
             // 
             // ItemsListPanel
@@ -80,13 +80,14 @@
             ItemsListPanel.Controls.Add(CustomersLabel, 0, 0);
             ItemsListPanel.Controls.Add(ClearButton, 2, 2);
             ItemsListPanel.Dock = DockStyle.Fill;
-            ItemsListPanel.Location = new Point(3, 3);
+            ItemsListPanel.Location = new Point(3, 4);
+            ItemsListPanel.Margin = new Padding(3, 4, 3, 4);
             ItemsListPanel.Name = "ItemsListPanel";
             ItemsListPanel.RowCount = 3;
-            ItemsListPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
+            ItemsListPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 27F));
             ItemsListPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            ItemsListPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
-            ItemsListPanel.Size = new Size(324, 480);
+            ItemsListPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 67F));
+            ItemsListPanel.Size = new Size(382, 568);
             ItemsListPanel.TabIndex = 0;
             // 
             // CustomersListBox
@@ -94,19 +95,20 @@
             ItemsListPanel.SetColumnSpan(CustomersListBox, 3);
             CustomersListBox.Dock = DockStyle.Fill;
             CustomersListBox.FormattingEnabled = true;
-            CustomersListBox.ItemHeight = 15;
-            CustomersListBox.Location = new Point(3, 23);
+            CustomersListBox.Location = new Point(3, 31);
+            CustomersListBox.Margin = new Padding(3, 4, 3, 4);
             CustomersListBox.Name = "CustomersListBox";
-            CustomersListBox.Size = new Size(318, 404);
+            CustomersListBox.Size = new Size(376, 466);
             CustomersListBox.TabIndex = 0;
             CustomersListBox.SelectedIndexChanged += CustomersListBox_SelectedIndexChanged;
             // 
             // AddButton
             // 
             AddButton.Dock = DockStyle.Fill;
-            AddButton.Location = new Point(3, 433);
+            AddButton.Location = new Point(3, 505);
+            AddButton.Margin = new Padding(3, 4, 3, 4);
             AddButton.Name = "AddButton";
-            AddButton.Size = new Size(102, 44);
+            AddButton.Size = new Size(121, 59);
             AddButton.TabIndex = 1;
             AddButton.Text = "Add";
             AddButton.UseVisualStyleBackColor = true;
@@ -115,9 +117,10 @@
             // RemoveButton
             // 
             RemoveButton.Dock = DockStyle.Fill;
-            RemoveButton.Location = new Point(111, 433);
+            RemoveButton.Location = new Point(130, 505);
+            RemoveButton.Margin = new Padding(3, 4, 3, 4);
             RemoveButton.Name = "RemoveButton";
-            RemoveButton.Size = new Size(102, 44);
+            RemoveButton.Size = new Size(121, 59);
             RemoveButton.TabIndex = 2;
             RemoveButton.Text = "Remove";
             RemoveButton.UseVisualStyleBackColor = true;
@@ -128,18 +131,19 @@
             CustomersLabel.AutoSize = true;
             CustomersLabel.Dock = DockStyle.Bottom;
             CustomersLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            CustomersLabel.Location = new Point(3, 5);
+            CustomersLabel.Location = new Point(3, 7);
             CustomersLabel.Name = "CustomersLabel";
-            CustomersLabel.Size = new Size(102, 15);
+            CustomersLabel.Size = new Size(121, 20);
             CustomersLabel.TabIndex = 3;
             CustomersLabel.Text = "Customers";
             // 
             // ClearButton
             // 
             ClearButton.Dock = DockStyle.Fill;
-            ClearButton.Location = new Point(219, 433);
+            ClearButton.Location = new Point(257, 505);
+            ClearButton.Margin = new Padding(3, 4, 3, 4);
             ClearButton.Name = "ClearButton";
-            ClearButton.Size = new Size(102, 44);
+            ClearButton.Size = new Size(122, 59);
             ClearButton.TabIndex = 4;
             ClearButton.Text = "Clear";
             ClearButton.UseVisualStyleBackColor = true;
@@ -151,18 +155,17 @@
             ItemsEditPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             ItemsEditPanel.Controls.Add(IdAndCostPanel, 0, 0);
             ItemsEditPanel.Controls.Add(FullNameTextBox, 0, 1);
-            ItemsEditPanel.Controls.Add(AddressTextBox, 0, 3);
-            ItemsEditPanel.Controls.Add(AddressLabel, 0, 2);
+            ItemsEditPanel.Controls.Add(AddressControl, 0, 2);
             ItemsEditPanel.Dock = DockStyle.Fill;
-            ItemsEditPanel.Location = new Point(333, 3);
+            ItemsEditPanel.Location = new Point(391, 4);
+            ItemsEditPanel.Margin = new Padding(3, 4, 3, 4);
             ItemsEditPanel.Name = "ItemsEditPanel";
-            ItemsEditPanel.RowCount = 5;
-            ItemsEditPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 100F));
-            ItemsEditPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 80F));
-            ItemsEditPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            ItemsEditPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 110F));
+            ItemsEditPanel.RowCount = 4;
+            ItemsEditPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 133F));
+            ItemsEditPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 107F));
+            ItemsEditPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 240F));
             ItemsEditPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            ItemsEditPanel.Size = new Size(489, 480);
+            ItemsEditPanel.Size = new Size(577, 568);
             ItemsEditPanel.TabIndex = 1;
             // 
             // IdAndCostPanel
@@ -172,34 +175,36 @@
             IdAndCostPanel.Controls.Add(IdLabel);
             IdAndCostPanel.Controls.Add(SelectedItemLabel);
             IdAndCostPanel.Dock = DockStyle.Fill;
-            IdAndCostPanel.Location = new Point(3, 3);
+            IdAndCostPanel.Location = new Point(3, 4);
+            IdAndCostPanel.Margin = new Padding(3, 4, 3, 4);
             IdAndCostPanel.Name = "IdAndCostPanel";
-            IdAndCostPanel.Size = new Size(483, 94);
+            IdAndCostPanel.Size = new Size(571, 125);
             IdAndCostPanel.TabIndex = 0;
             // 
             // FullNameLabel
             // 
             FullNameLabel.AutoSize = true;
-            FullNameLabel.Location = new Point(0, 79);
+            FullNameLabel.Location = new Point(0, 105);
             FullNameLabel.Name = "FullNameLabel";
-            FullNameLabel.Size = new Size(64, 15);
+            FullNameLabel.Size = new Size(79, 20);
             FullNameLabel.TabIndex = 5;
             FullNameLabel.Text = "Full Name:";
             // 
             // IdTextBox
             // 
-            IdTextBox.Location = new Point(51, 44);
+            IdTextBox.Location = new Point(58, 59);
+            IdTextBox.Margin = new Padding(3, 4, 3, 4);
             IdTextBox.Name = "IdTextBox";
             IdTextBox.ReadOnly = true;
-            IdTextBox.Size = new Size(100, 23);
+            IdTextBox.Size = new Size(114, 27);
             IdTextBox.TabIndex = 2;
             // 
             // IdLabel
             // 
             IdLabel.AutoSize = true;
-            IdLabel.Location = new Point(3, 47);
+            IdLabel.Location = new Point(3, 63);
             IdLabel.Name = "IdLabel";
-            IdLabel.Size = new Size(21, 15);
+            IdLabel.Size = new Size(27, 20);
             IdLabel.TabIndex = 1;
             IdLabel.Text = "ID:";
             // 
@@ -207,41 +212,32 @@
             // 
             SelectedItemLabel.AutoSize = true;
             SelectedItemLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            SelectedItemLabel.Location = new Point(3, 20);
+            SelectedItemLabel.Location = new Point(3, 27);
             SelectedItemLabel.Name = "SelectedItemLabel";
-            SelectedItemLabel.Size = new Size(113, 15);
+            SelectedItemLabel.Size = new Size(139, 20);
             SelectedItemLabel.TabIndex = 0;
             SelectedItemLabel.Text = "Selected Customer";
             // 
             // FullNameTextBox
             // 
             FullNameTextBox.Dock = DockStyle.Fill;
-            FullNameTextBox.Location = new Point(3, 103);
+            FullNameTextBox.Location = new Point(3, 137);
+            FullNameTextBox.Margin = new Padding(3, 4, 3, 4);
             FullNameTextBox.Name = "FullNameTextBox";
-            FullNameTextBox.Size = new Size(483, 74);
+            FullNameTextBox.Size = new Size(571, 99);
             FullNameTextBox.TabIndex = 2;
             FullNameTextBox.Text = "";
             FullNameTextBox.TextChanged += FullNameTextBox_TextChanged;
             // 
-            // AddressTextBox
+            // AddressControl
             // 
-            AddressTextBox.Dock = DockStyle.Fill;
-            AddressTextBox.Location = new Point(3, 203);
-            AddressTextBox.Name = "AddressTextBox";
-            AddressTextBox.Size = new Size(483, 104);
-            AddressTextBox.TabIndex = 3;
-            AddressTextBox.Text = "";
-            AddressTextBox.TextChanged += AddressTextBox_TextChanged;
-            // 
-            // AddressLabel
-            // 
-            AddressLabel.AutoSize = true;
-            AddressLabel.Dock = DockStyle.Bottom;
-            AddressLabel.Location = new Point(3, 185);
-            AddressLabel.Name = "AddressLabel";
-            AddressLabel.Size = new Size(483, 15);
-            AddressLabel.TabIndex = 1;
-            AddressLabel.Text = "Address:";
+            AddressControl.Address = null;
+            AddressControl.Location = new Point(3, 245);
+            AddressControl.Margin = new Padding(3, 5, 3, 5);
+            AddressControl.MinimumSize = new Size(571, 240);
+            AddressControl.Name = "AddressControl";
+            AddressControl.Size = new Size(571, 240);
+            AddressControl.TabIndex = 3;
             // 
             // ValidationErrorProvider
             // 
@@ -249,16 +245,16 @@
             // 
             // CustomersTab
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(MainPanel);
+            Margin = new Padding(3, 4, 3, 4);
             Name = "CustomersTab";
-            Size = new Size(825, 486);
+            Size = new Size(971, 576);
             MainPanel.ResumeLayout(false);
             ItemsListPanel.ResumeLayout(false);
             ItemsListPanel.PerformLayout();
             ItemsEditPanel.ResumeLayout(false);
-            ItemsEditPanel.PerformLayout();
             IdAndCostPanel.ResumeLayout(false);
             IdAndCostPanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)ValidationErrorProvider).EndInit();
@@ -281,8 +277,7 @@
         private Label IdLabel;
         private Label SelectedItemLabel;
         private RichTextBox FullNameTextBox;
-        private RichTextBox AddressTextBox;
-        private Label AddressLabel;
         private ErrorProvider ValidationErrorProvider;
+        private AddressControl AddressControl;
     }
 }

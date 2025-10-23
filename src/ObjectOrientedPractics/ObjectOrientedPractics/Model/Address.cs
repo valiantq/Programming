@@ -1,0 +1,142 @@
+﻿using ObjectOrientedPractics.Services;
+
+namespace ObjectOrientedPractics.Model;
+
+/// <summary>
+/// Хранит данные определенного адреса.
+/// </summary>
+public class Address
+{
+    /// <summary>
+    /// Возвращает и задает индекс.
+    /// </summary>
+    public int Index
+    {
+        get => _index;
+        set
+        {
+            if (value != _index)
+            {
+                ValueValidator.AssertInRange(
+                    nameof(Index), value, 100000, 1000000);
+                _index = value;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Возвращает и задает страну.
+    /// </summary>
+    public string Country
+    {
+        get => _country;
+        set
+        {
+            if (value != _country)
+            {
+                ValueValidator.AssertStringOnLength(
+                    value, 50, nameof(Country));
+                _country = value;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Возвращает и задает город (населенный пункт).
+    /// </summary>
+    public string City
+    {
+        get => _city;
+        set
+        {
+            if (value != _city)
+            {
+                ValueValidator.AssertStringOnLength(
+                    value, 50, nameof(City));
+                _city = value;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Возвращает и задает улицу.
+    /// </summary>
+    public string Street
+    {
+        get => _street;
+        set
+        {
+            if (value != _street)
+            {
+                ValueValidator.AssertStringOnLength(
+                    value, 100, nameof(Street));
+                _street = value;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Возвращает и задает номер дома.
+    /// </summary>
+    public string Building
+    {
+        get => _building;
+        set
+        {
+            if (_building != value)
+            {
+                ValueValidator.AssertStringOnLength(
+                    value, 10, nameof(Building));
+                _building = value;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Возвращает и задает квартиру/помещение.
+    /// </summary>
+    public string Apartment
+    {
+        get => _apartment;
+        set
+        {
+            if (value != _apartment)
+            {
+                ValueValidator.AssertStringOnLength(
+                    value, 10, nameof(Apartment));
+                _apartment = value;
+            }
+        }
+    }
+
+    private int _index;
+
+    private string _country = "";
+
+    private string _city = "";
+
+    private string _street = "";
+
+    private string _building = "";
+
+    private string _apartment = "";
+
+    /// <summary>
+    /// Создает экземпляр адреса.
+    /// </summary>
+    public Address(int index, string country, string city,
+        string street, string building, string apartment)
+    {
+        Index = index;
+        Country = country;
+        City = city;
+        Street = street;
+        Building = building;
+        Apartment = apartment;
+    }
+
+    /// <summary>
+    /// Создает экземпляр адреса со значениями полей по умолчанию.
+    /// </summary>
+    public Address() { }
+}
