@@ -41,6 +41,11 @@ public class Customer
     public Cart Cart { get; set; } = new();
 
     /// <summary>
+    /// Возвращает и задает список заказов покупателя.
+    /// </summary>
+    public List<Order> Orders { get; set; } = [];
+
+    /// <summary>
     /// Создает экземпляр класса покупателя.
     /// </summary>
     public Customer(string fullName, Address address)
