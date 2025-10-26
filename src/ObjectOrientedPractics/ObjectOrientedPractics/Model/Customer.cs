@@ -45,7 +45,7 @@ public class Customer
     /// </summary>
     public Customer(string fullName, Address address)
     {
-        Id = IdGenerator.GetNextCustomerId();
+        Id = IdGenerator.GetNext();
         FullName = fullName;
         Address = address;
     }
@@ -55,7 +55,7 @@ public class Customer
     /// </summary>
     public Customer()
     {
-        Id = IdGenerator.GetNextCustomerId();
+        Id = IdGenerator.GetNext();
     }
 
     public override string ToString()

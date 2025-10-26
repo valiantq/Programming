@@ -76,7 +76,7 @@ public class Item
     /// </summary>
     public Item(string name, string info, double cost, Category category)
     {
-        Id = IdGenerator.GetNextItemId();
+        Id = IdGenerator.GetNext();
         Name = name;
         Info = info;
         Cost = cost;
@@ -88,7 +88,7 @@ public class Item
     /// </summary>
     public Item()
     {
-        Id = IdGenerator.GetNextItemId();
+        Id = IdGenerator.GetNext();
     }
 
     public override string ToString()
