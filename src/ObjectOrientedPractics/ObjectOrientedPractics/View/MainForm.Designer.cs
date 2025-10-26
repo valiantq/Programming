@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             MainTabControl = new TabControl();
             ItemsTabPage = new TabPage();
             itemsTab = new ObjectOrientedPractics.View.Tabs.ItemsTab();
@@ -55,17 +56,17 @@
             ItemsTabPage.Location = new Point(4, 24);
             ItemsTabPage.Name = "ItemsTabPage";
             ItemsTabPage.Padding = new Padding(3);
-            ItemsTabPage.Size = new Size(901, 460);
+            ItemsTabPage.Size = new Size(824, 433);
             ItemsTabPage.TabIndex = 0;
             ItemsTabPage.Text = "Items";
             ItemsTabPage.UseVisualStyleBackColor = true;
             // 
-            // itemsTab1
+            // itemsTab
             // 
             itemsTab.Dock = DockStyle.Fill;
             itemsTab.Location = new Point(3, 3);
-            itemsTab.Name = "itemsTab1";
-            itemsTab.Size = new Size(895, 454);
+            itemsTab.Name = "itemsTab";
+            itemsTab.Size = new Size(818, 427);
             itemsTab.TabIndex = 0;
             // 
             // CustomersTabPage
@@ -79,11 +80,11 @@
             CustomersTabPage.Text = "Customers";
             CustomersTabPage.UseVisualStyleBackColor = true;
             // 
-            // customersTab1
+            // customersTab
             // 
             customersTab.Dock = DockStyle.Fill;
             customersTab.Location = new Point(3, 3);
-            customersTab.Name = "customersTab1";
+            customersTab.Name = "customersTab";
             customersTab.Size = new Size(818, 427);
             customersTab.TabIndex = 0;
             // 

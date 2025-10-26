@@ -34,6 +34,11 @@ public class Customer
     /// Возвращает и задает адрес доставки покупателя.
     /// </summary>
     public Address Address { get; set; } = new();
+    
+    /// <summary>
+    /// Возвращает и задает корзину товаров покупателя.
+    /// </summary>
+    public Cart Cart { get; set; } = new();
 
     /// <summary>
     /// Создает экземпляр класса покупателя.
