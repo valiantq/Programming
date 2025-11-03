@@ -28,12 +28,27 @@ public class Order
     public List<Item> Items { get; set; } = [];
 
     /// <summary>
+    /// Возвращает и задает статус заказа.
+    /// </summary>
+    public OrderStatus Status { get; set; } = OrderStatus.New;
+
+    /// <summary>
     /// Возвращает суммарную стоимость товаров в корзине.
     /// </summary>
     public double Amount
         => Items
         .Select(item => item.Cost)
         .Sum();
+
+    /// <summary>
+    /// Создает экземпляр заказа с полями по умолчанию.
+    /// </summary>
+    public Order(List<Item> items, Address deliveryAddress)
+    {
+        Id = IdGenerator.GetNext();
+        Items = items;
+        DeliveryAddress = deliveryAddress;
+    }
 
     /// <summary>
     /// Создает экземпляр заказа с полями по умолчанию.

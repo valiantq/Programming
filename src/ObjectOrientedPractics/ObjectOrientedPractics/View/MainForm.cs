@@ -4,7 +4,7 @@ namespace ObjectOrientedPractics;
 
 public partial class MainForm : Form
 {
-    private Store _store = new();
+    private readonly Store _store = new();
 
     public MainForm()
     {
@@ -12,5 +12,15 @@ public partial class MainForm : Form
 
         itemsTab.Items = _store.Items;
         customersTab.Customers = _store.Customers;
+        cartsTab.Items = _store.Items;
+        cartsTab.Customers = _store.Customers;
+    }
+
+    private void MainTabControl_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if (MainTabControl.SelectedIndex == 2)
+        {
+            cartsTab.RefreshData();
+        }
     }
 }
