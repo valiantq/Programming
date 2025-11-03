@@ -30,6 +30,10 @@ public partial class CartsTab : UserControl
 
         ItemsListBox.DataSource = Items;
         CustomerComboBox.DataSource = Customers;
+
+        ItemsListBox.DisplayMember = "Name";
+        CustomerComboBox.DisplayMember = "Name";
+        CartListBox.DisplayMember = "Name";
     }
 
     public void RefreshData()
@@ -42,6 +46,10 @@ public partial class CartsTab : UserControl
 
         CartListBox.DataSource = null;
         CartListBox.DataSource = _selectedCustomer?.Cart.Items;
+
+        ItemsListBox.DisplayMember = "Name";
+        CustomerComboBox.DisplayMember = "FullName";
+        CartListBox.DisplayMember = "Name";
     }
 
     #region EventHandlers
@@ -51,7 +59,7 @@ public partial class CartsTab : UserControl
         SelectedCustomer = (Customer?)CustomerComboBox.SelectedItem;
         RefreshCart();
     }
-    
+
     private void AddButton_Click(object sender, EventArgs e)
     {
         if (ItemsListBox.SelectedItem is null) return;
@@ -92,6 +100,7 @@ public partial class CartsTab : UserControl
     {
         CartListBox.DataSource = null;
         CartListBox.DataSource = _selectedCustomer?.Cart.Items;
+        CartListBox.DisplayMember = "Name";
 
         AmountSumLabel.Text = SelectedCustomer?.Cart.Amount.ToString("F2")
             ?? "0,00";

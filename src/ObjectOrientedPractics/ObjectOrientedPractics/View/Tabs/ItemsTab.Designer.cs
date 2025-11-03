@@ -70,7 +70,7 @@
             MainPanel.Name = "MainPanel";
             MainPanel.RowCount = 1;
             MainPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            MainPanel.Size = new Size(887, 577);
+            MainPanel.Size = new Size(900, 550);
             MainPanel.TabIndex = 0;
             // 
             // ItemsListPanel
@@ -92,7 +92,7 @@
             ItemsListPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 27F));
             ItemsListPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             ItemsListPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 67F));
-            ItemsListPanel.Size = new Size(348, 569);
+            ItemsListPanel.Size = new Size(354, 542);
             ItemsListPanel.TabIndex = 0;
             // 
             // ItemsListBox
@@ -103,17 +103,17 @@
             ItemsListBox.Location = new Point(3, 31);
             ItemsListBox.Margin = new Padding(3, 4, 3, 4);
             ItemsListBox.Name = "ItemsListBox";
-            ItemsListBox.Size = new Size(342, 467);
+            ItemsListBox.Size = new Size(348, 440);
             ItemsListBox.TabIndex = 0;
             ItemsListBox.SelectedIndexChanged += ItemsListBox_SelectedIndexChanged;
             // 
             // AddButton
             // 
             AddButton.Dock = DockStyle.Fill;
-            AddButton.Location = new Point(3, 506);
+            AddButton.Location = new Point(3, 479);
             AddButton.Margin = new Padding(3, 4, 3, 4);
             AddButton.Name = "AddButton";
-            AddButton.Size = new Size(110, 59);
+            AddButton.Size = new Size(112, 59);
             AddButton.TabIndex = 1;
             AddButton.Text = "Add";
             AddButton.UseVisualStyleBackColor = true;
@@ -122,10 +122,10 @@
             // RemoveButton
             // 
             RemoveButton.Dock = DockStyle.Fill;
-            RemoveButton.Location = new Point(119, 506);
+            RemoveButton.Location = new Point(121, 479);
             RemoveButton.Margin = new Padding(3, 4, 3, 4);
             RemoveButton.Name = "RemoveButton";
-            RemoveButton.Size = new Size(110, 59);
+            RemoveButton.Size = new Size(112, 59);
             RemoveButton.TabIndex = 2;
             RemoveButton.Text = "Remove";
             RemoveButton.UseVisualStyleBackColor = true;
@@ -138,17 +138,17 @@
             ItemsLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             ItemsLabel.Location = new Point(3, 7);
             ItemsLabel.Name = "ItemsLabel";
-            ItemsLabel.Size = new Size(110, 20);
+            ItemsLabel.Size = new Size(112, 20);
             ItemsLabel.TabIndex = 3;
             ItemsLabel.Text = "Items";
             // 
             // ClearButton
             // 
             ClearButton.Dock = DockStyle.Fill;
-            ClearButton.Location = new Point(235, 506);
+            ClearButton.Location = new Point(239, 479);
             ClearButton.Margin = new Padding(3, 4, 3, 4);
             ClearButton.Name = "ClearButton";
-            ClearButton.Size = new Size(110, 59);
+            ClearButton.Size = new Size(112, 59);
             ClearButton.TabIndex = 4;
             ClearButton.Text = "Clear";
             ClearButton.UseVisualStyleBackColor = true;
@@ -163,7 +163,7 @@
             ItemsEditPanel.Controls.Add(DescriptionTextBox, 0, 3);
             ItemsEditPanel.Controls.Add(DescriptionLabel, 0, 2);
             ItemsEditPanel.Dock = DockStyle.Fill;
-            ItemsEditPanel.Location = new Point(357, 4);
+            ItemsEditPanel.Location = new Point(363, 4);
             ItemsEditPanel.Margin = new Padding(3, 4, 3, 4);
             ItemsEditPanel.Name = "ItemsEditPanel";
             ItemsEditPanel.RowCount = 5;
@@ -172,7 +172,7 @@
             ItemsEditPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 27F));
             ItemsEditPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 147F));
             ItemsEditPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            ItemsEditPanel.Size = new Size(527, 569);
+            ItemsEditPanel.Size = new Size(534, 542);
             ItemsEditPanel.TabIndex = 1;
             // 
             // IdAndCostPanel
@@ -189,7 +189,7 @@
             IdAndCostPanel.Location = new Point(3, 4);
             IdAndCostPanel.Margin = new Padding(3, 4, 3, 4);
             IdAndCostPanel.Name = "IdAndCostPanel";
-            IdAndCostPanel.Size = new Size(521, 219);
+            IdAndCostPanel.Size = new Size(528, 219);
             IdAndCostPanel.TabIndex = 0;
             // 
             // CategoryLabel
@@ -272,7 +272,7 @@
             NameTextBox.Location = new Point(3, 231);
             NameTextBox.Margin = new Padding(3, 4, 3, 4);
             NameTextBox.Name = "NameTextBox";
-            NameTextBox.Size = new Size(521, 99);
+            NameTextBox.Size = new Size(528, 99);
             NameTextBox.TabIndex = 2;
             NameTextBox.Text = "";
             NameTextBox.TextChanged += NameTextBox_TextChanged;
@@ -283,7 +283,7 @@
             DescriptionTextBox.Location = new Point(3, 365);
             DescriptionTextBox.Margin = new Padding(3, 4, 3, 4);
             DescriptionTextBox.Name = "DescriptionTextBox";
-            DescriptionTextBox.Size = new Size(521, 139);
+            DescriptionTextBox.Size = new Size(528, 139);
             DescriptionTextBox.TabIndex = 3;
             DescriptionTextBox.Text = "";
             DescriptionTextBox.TextChanged += DescriptionTextBox_TextChanged;
@@ -294,7 +294,7 @@
             DescriptionLabel.Dock = DockStyle.Bottom;
             DescriptionLabel.Location = new Point(3, 341);
             DescriptionLabel.Name = "DescriptionLabel";
-            DescriptionLabel.Size = new Size(521, 20);
+            DescriptionLabel.Size = new Size(528, 20);
             DescriptionLabel.TabIndex = 1;
             DescriptionLabel.Text = "Description:";
             // 
@@ -309,7 +309,7 @@
             Controls.Add(MainPanel);
             Margin = new Padding(3, 4, 3, 4);
             Name = "ItemsTab";
-            Size = new Size(887, 577);
+            Size = new Size(900, 550);
             MainPanel.ResumeLayout(false);
             ItemsListPanel.ResumeLayout(false);
             ItemsListPanel.PerformLayout();
