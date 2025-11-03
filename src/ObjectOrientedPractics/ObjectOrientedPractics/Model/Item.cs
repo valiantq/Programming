@@ -90,9 +90,4 @@ public class Item
     {
         Id = IdGenerator.GetNext();
     }
-
-    public override string ToString()
-    {
-        return $"{Name} - {Cost}р. ID:{Id}";
-    }
 }

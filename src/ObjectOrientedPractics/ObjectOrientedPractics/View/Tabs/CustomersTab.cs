@@ -38,6 +38,8 @@ public partial class CustomersTab : UserControl
     public CustomersTab()
     {
         InitializeComponent();
+
+        CustomersListBox.DisplayMember = "FullName";
     }
 
     private void UpdateCustomersList()

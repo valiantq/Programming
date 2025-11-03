@@ -62,9 +62,4 @@ public class Customer
     {
         Id = IdGenerator.GetNext();
     }
-
-    public override string ToString()
-    {
-        return $"{FullName}. ID:{Id}";
-    }
 }

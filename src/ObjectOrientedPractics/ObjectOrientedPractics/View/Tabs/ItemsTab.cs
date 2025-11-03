@@ -46,6 +46,8 @@ public partial class ItemsTab : UserControl
     {
         InitializeComponent();
 
+        ItemsListBox.DisplayMember = "Name";
+
         CategoryComboBox.DataSource = Enum.GetValues(typeof(Category));
     }
 
