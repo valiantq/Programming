@@ -11,16 +11,25 @@ public partial class MainForm : Form
         InitializeComponent();
 
         itemsTab.Items = _store.Items;
+
         customersTab.Customers = _store.Customers;
+
         cartsTab.Items = _store.Items;
         cartsTab.Customers = _store.Customers;
+
+        OrdersTab.Customers = _store.Customers;
     }
 
     private void MainTabControl_SelectedIndexChanged(object sender, EventArgs e)
     {
-        if (MainTabControl.SelectedIndex == 2)
+        switch (MainTabControl.SelectedIndex)
         {
-            cartsTab.RefreshData();
+            case 2:
+                cartsTab.RefreshData();
+                break;
+            case 3:
+                OrdersTab.UpdateOrders();
+                break;
         }
     }
 }

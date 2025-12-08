@@ -36,10 +36,13 @@
             customersTab = new ObjectOrientedPractics.View.Tabs.CustomersTab();
             CartsTabPage = new TabPage();
             cartsTab = new ObjectOrientedPractics.View.Tabs.CartsTab();
+            OrdersTabPage = new TabPage();
+            OrdersTab = new ObjectOrientedPractics.View.Tabs.OrdersTab();
             MainTabControl.SuspendLayout();
             ItemsTabPage.SuspendLayout();
             CustomersTabPage.SuspendLayout();
             CartsTabPage.SuspendLayout();
+            OrdersTabPage.SuspendLayout();
             SuspendLayout();
             // 
             // MainTabControl
@@ -47,12 +50,13 @@
             MainTabControl.Controls.Add(ItemsTabPage);
             MainTabControl.Controls.Add(CustomersTabPage);
             MainTabControl.Controls.Add(CartsTabPage);
+            MainTabControl.Controls.Add(OrdersTabPage);
             MainTabControl.Dock = DockStyle.Fill;
             MainTabControl.Location = new Point(0, 0);
             MainTabControl.Margin = new Padding(3, 4, 3, 4);
             MainTabControl.Name = "MainTabControl";
             MainTabControl.SelectedIndex = 0;
-            MainTabControl.Size = new Size(951, 615);
+            MainTabControl.Size = new Size(1282, 753);
             MainTabControl.TabIndex = 0;
             MainTabControl.SelectedIndexChanged += MainTabControl_SelectedIndexChanged;
             // 
@@ -63,7 +67,7 @@
             ItemsTabPage.Margin = new Padding(3, 4, 3, 4);
             ItemsTabPage.Name = "ItemsTabPage";
             ItemsTabPage.Padding = new Padding(3, 4, 3, 4);
-            ItemsTabPage.Size = new Size(943, 582);
+            ItemsTabPage.Size = new Size(1174, 620);
             ItemsTabPage.TabIndex = 0;
             ItemsTabPage.Text = "Items";
             ItemsTabPage.UseVisualStyleBackColor = true;
@@ -74,7 +78,7 @@
             itemsTab.Location = new Point(3, 4);
             itemsTab.Margin = new Padding(3, 5, 3, 5);
             itemsTab.Name = "itemsTab";
-            itemsTab.Size = new Size(937, 574);
+            itemsTab.Size = new Size(1168, 612);
             itemsTab.TabIndex = 0;
             // 
             // CustomersTabPage
@@ -84,7 +88,7 @@
             CustomersTabPage.Margin = new Padding(3, 4, 3, 4);
             CustomersTabPage.Name = "CustomersTabPage";
             CustomersTabPage.Padding = new Padding(3, 4, 3, 4);
-            CustomersTabPage.Size = new Size(943, 582);
+            CustomersTabPage.Size = new Size(1174, 620);
             CustomersTabPage.TabIndex = 1;
             CustomersTabPage.Text = "Customers";
             CustomersTabPage.UseVisualStyleBackColor = true;
@@ -95,7 +99,7 @@
             customersTab.Location = new Point(3, 4);
             customersTab.Margin = new Padding(3, 5, 3, 5);
             customersTab.Name = "customersTab";
-            customersTab.Size = new Size(937, 574);
+            customersTab.Size = new Size(1168, 612);
             customersTab.TabIndex = 0;
             // 
             // CartsTabPage
@@ -104,7 +108,7 @@
             CartsTabPage.Location = new Point(4, 29);
             CartsTabPage.Margin = new Padding(3, 4, 3, 4);
             CartsTabPage.Name = "CartsTabPage";
-            CartsTabPage.Size = new Size(943, 582);
+            CartsTabPage.Size = new Size(1174, 620);
             CartsTabPage.TabIndex = 2;
             CartsTabPage.Text = "Carts";
             CartsTabPage.UseVisualStyleBackColor = true;
@@ -115,23 +119,43 @@
             cartsTab.Location = new Point(0, 0);
             cartsTab.Margin = new Padding(3, 5, 3, 5);
             cartsTab.Name = "cartsTab";
-            cartsTab.Size = new Size(943, 582);
+            cartsTab.Size = new Size(1174, 620);
             cartsTab.TabIndex = 0;
+            // 
+            // OrdersTabPage
+            // 
+            OrdersTabPage.Controls.Add(OrdersTab);
+            OrdersTabPage.Location = new Point(4, 29);
+            OrdersTabPage.Name = "OrdersTabPage";
+            OrdersTabPage.Size = new Size(1274, 720);
+            OrdersTabPage.TabIndex = 3;
+            OrdersTabPage.Text = "Orders";
+            OrdersTabPage.UseVisualStyleBackColor = true;
+            // 
+            // OrdersTab
+            // 
+            OrdersTab.Dock = DockStyle.Fill;
+            OrdersTab.Location = new Point(0, 0);
+            OrdersTab.MinimumSize = new Size(1200, 700);
+            OrdersTab.Name = "OrdersTab";
+            OrdersTab.Size = new Size(1274, 720);
+            OrdersTab.TabIndex = 0;
             // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(951, 615);
+            ClientSize = new Size(1282, 753);
             Controls.Add(MainTabControl);
             Margin = new Padding(3, 4, 3, 4);
-            MinimumSize = new Size(683, 584);
+            MinimumSize = new Size(1300, 800);
             Name = "MainForm";
             Text = "Object Oriented Practics";
             MainTabControl.ResumeLayout(false);
             ItemsTabPage.ResumeLayout(false);
             CustomersTabPage.ResumeLayout(false);
             CartsTabPage.ResumeLayout(false);
+            OrdersTabPage.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -144,5 +168,7 @@
         private View.Tabs.ItemsTab itemsTab;
         private TabPage CartsTabPage;
         private View.Tabs.CartsTab cartsTab;
+        private TabPage OrdersTabPage;
+        private View.Tabs.OrdersTab OrdersTab;
     }
 }

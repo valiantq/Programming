@@ -76,11 +76,13 @@ public partial class CartsTab : UserControl
 
     private void CreateOrderButton_Click(object sender, EventArgs e)
     {
-        SelectedCustomer?.Orders.Add(
+        if (SelectedCustomer is null || SelectedCustomer.Cart.Items.Count == 0) return;
+
+        SelectedCustomer.Orders.Add(
             new Order(
                 new List<Item>(SelectedCustomer.Cart.Items),
                 SelectedCustomer.Address));
-        SelectedCustomer?.Cart.Items.Clear();
+        SelectedCustomer.Cart.Items.Clear();
         RefreshCart();
     }
 
