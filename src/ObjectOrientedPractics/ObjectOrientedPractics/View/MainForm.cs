@@ -1,23 +1,15 @@
 using ObjectOrientedPractics.Model;
+using ObjectOrientedPractics.Services;
 
 namespace ObjectOrientedPractics;
 
 public partial class MainForm : Form
 {
-    private readonly Store _store = new();
+    private Store _store;
 
     public MainForm()
     {
         InitializeComponent();
-
-        itemsTab.Items = _store.Items;
-
-        customersTab.Customers = _store.Customers;
-
-        cartsTab.Items = _store.Items;
-        cartsTab.Customers = _store.Customers;
-
-        OrdersTab.Customers = _store.Customers;
     }
 
     private void MainTabControl_SelectedIndexChanged(object sender, EventArgs e)
@@ -31,5 +23,29 @@ public partial class MainForm : Form
                 OrdersTab.UpdateOrders();
                 break;
         }
+    }
+
+    private void MainForm_Load(object sender, EventArgs e)
+    {
+        Store? loadedStore = StoreSerializer.DeserializeStore();
+        if (loadedStore is null)
+        {
+            MessageBox.Show("Failed to load store data. A new store will be created.", null, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+        _store = loadedStore ?? new();
+
+        itemsTab.Items = _store.Items;
+
+        customersTab.Customers = _store.Customers;
+
+        cartsTab.Items = _store.Items;
+        cartsTab.Customers = _store.Customers;
+
+        OrdersTab.Customers = _store.Customers;
+    }
+
+    private void SaveData(object sender, FormClosingEventArgs e)
+    {
+        StoreSerializer.SerializeStore(_store);
     }
 }
