@@ -75,6 +75,7 @@
             OrdersDataGridView.AllowUserToAddRows = false;
             OrdersDataGridView.AllowUserToDeleteRows = false;
             OrdersDataGridView.AllowUserToResizeRows = false;
+            OrdersDataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             OrdersDataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             OrdersDataGridView.Dock = DockStyle.Fill;
             OrdersDataGridView.Location = new Point(3, 21);
@@ -167,6 +168,7 @@
             StatusComboBox.Size = new Size(133, 23);
             StatusComboBox.TabIndex = 6;
             StatusComboBox.Text = "New";
+            StatusComboBox.SelectedIndexChanged += StatusComboBox_SelectedIndexChanged;
             // 
             // CreatedTextBox
             // 
@@ -218,6 +220,7 @@
             // AddressControl
             // 
             AddressControl.Address = null;
+            AddressControl.IsReadOnly = true;
             AddressControl.Location = new Point(6, 88);
             AddressControl.MinimumSize = new Size(500, 180);
             AddressControl.Name = "AddressControl";

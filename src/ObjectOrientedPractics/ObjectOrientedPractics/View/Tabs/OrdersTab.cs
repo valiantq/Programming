@@ -6,16 +6,10 @@ public partial class OrdersTab : UserControl
 {
     public List<Customer> Customers { get; set; } = [];
 
-    public List<Order> Orders =>
+    private List<Tuple<Order, string>> OrdersWithCustomerNames =>
         Customers
-        .SelectMany(c => c.Orders)
+        .SelectMany(c => c.Orders.Select(o => Tuple.Create(o, c.FullName)))
         .ToList();
-
-    // TODO: Реализовать отображение клиентов к заказам.
-    //public Dictionary<Customer, List<Order>> Orders =>
-    //    Customers
-    //    .Select(c => new KeyValuePair<Customer, List<Order>>(c, c.Orders))
-    //    .ToDictionary();
 
     private Order? _selectedOrder;
 
@@ -37,12 +31,24 @@ public partial class OrdersTab : UserControl
         InitializeComponent();
 
         OrderItemsListBox.DisplayMember = "Name";
+        StatusComboBox.DataSource = Enum.GetValues(typeof(OrderStatus));
+
+        UpdateOrders();
     }
 
     public void UpdateOrders()
     {
         OrdersDataGridView.DataSource = null;
-        OrdersDataGridView.DataSource = Orders;
+        OrdersDataGridView.DataSource = OrdersWithCustomerNames
+            .Select(x => new
+            {
+                Id = x.Item1.Id,
+                Created = x.Item1.Created,
+                Amount = x.Item1.Amount,
+                Address = x.Item1.DeliveryAddress,
+                Status = x.Item1.Status,
+                Customer = x.Item2
+            }).ToList();
     }
 
     private void OrdersDataGridView_SelectionChanged(object sender, EventArgs e)
@@ -54,7 +60,7 @@ public partial class OrdersTab : UserControl
         else
         {
             int selectedOrderId = (int)OrdersDataGridView.SelectedRows[0].Cells["Id"].Value;
-            SelectedOrder = Orders.First(order => order.Id == selectedOrderId);
+            SelectedOrder = OrdersWithCustomerNames.First(order => order.Item1.Id == selectedOrderId).Item1;
         }
     }
 
@@ -83,11 +89,19 @@ public partial class OrdersTab : UserControl
 
     private void OrdersDataGridView_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
     {
-        if(OrdersDataGridView.Columns[e.ColumnIndex].Name == "AddressColumn" && e.Value != null)
+        if (OrdersDataGridView.Columns[e.ColumnIndex].Name == "Address" && e.Value != null)
         {
             Address address = (Address)e.Value;
             e.Value = $"{address.Country}, {address.City}";
             e.FormattingApplied = true;
+        }
+    }
+
+    private void StatusComboBox_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if (SelectedOrder is not null && StatusComboBox.SelectedItem is not null)
+        {
+            SelectedOrder.Status = (OrderStatus)StatusComboBox.SelectedItem;
         }
     }
 }

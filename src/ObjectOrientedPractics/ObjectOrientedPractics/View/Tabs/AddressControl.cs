@@ -4,10 +4,28 @@ namespace ObjectOrientedPractics.View.Tabs;
 
 public partial class AddressControl : UserControl
 {
+    /// <summary>
+    /// Возвращает и задает признак доступности редактирования адреса.
+    /// false означает, что элемент позволяет редактировать адрес. true - что нет.
+    /// </summary>
+    public bool IsReadOnly
+    {
+        get => !IndexTextBox.Enabled;
+        set
+        {
+            IndexTextBox.Enabled = !value;
+            CountryTextBox.Enabled = !value;
+            CityTextBox.Enabled = !value;
+            StreetTextBox.Enabled = !value;
+            BuildingTextBox.Enabled = !value;
+            ApartmentTextBox.Enabled = !value;
+        }
+    }
+
     private Address? _address;
 
     /// <summary>
-    /// Возвращет и задает редактируемый адрес.
+    /// Возвращает и задает редактируемый адрес.
     /// При задании адреса выводит на экран информацию о нем.
     /// </summary>
     public Address? Address
