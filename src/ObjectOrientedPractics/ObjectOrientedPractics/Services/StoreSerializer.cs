@@ -27,7 +27,7 @@ public static class StoreSerializer
     /// </summary>
     public static void SerializeStore(Store store)
     {
-        using var fs = new FileStream(_filePath, FileMode.OpenOrCreate);
+        using var fs = new FileStream(_filePath, FileMode.Create);
         JsonSerializer.Serialize(fs, store, _options);
     }
 
