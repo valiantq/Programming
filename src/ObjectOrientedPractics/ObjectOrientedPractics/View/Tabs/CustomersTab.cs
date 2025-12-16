@@ -1,7 +1,7 @@
-﻿using ObjectOrientedPractics.Model;
-using ObjectOrientedPractics.Services;
+﻿using ObjectOrientedPractices.Model;
+using ObjectOrientedPractices.Services;
 
-namespace ObjectOrientedPractics.View.Tabs;
+namespace ObjectOrientedPractices.View.Tabs;
 
 public partial class CustomersTab : UserControl
 {

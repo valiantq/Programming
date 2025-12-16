@@ -1,6 +1,6 @@
 ﻿using System.Text.RegularExpressions;
 
-namespace ObjectOrientedPractics.Services;
+namespace ObjectOrientedPractices.Services;
 
 /// <summary>
 /// Предоставляет статические методы для валидации параметров.

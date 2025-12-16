@@ -1,4 +1,4 @@
-﻿namespace ObjectOrientedPractics
+﻿namespace ObjectOrientedPractices
 {
     partial class MainForm
     {
@@ -31,13 +31,13 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             MainTabControl = new TabControl();
             ItemsTabPage = new TabPage();
-            itemsTab = new ObjectOrientedPractics.View.Tabs.ItemsTab();
+            itemsTab = new ObjectOrientedPractices.View.Tabs.ItemsTab();
             CustomersTabPage = new TabPage();
-            customersTab = new ObjectOrientedPractics.View.Tabs.CustomersTab();
+            customersTab = new ObjectOrientedPractices.View.Tabs.CustomersTab();
             CartsTabPage = new TabPage();
-            cartsTab = new ObjectOrientedPractics.View.Tabs.CartsTab();
+            cartsTab = new ObjectOrientedPractices.View.Tabs.CartsTab();
             OrdersTabPage = new TabPage();
-            OrdersTab = new ObjectOrientedPractics.View.Tabs.OrdersTab();
+            OrdersTab = new ObjectOrientedPractices.View.Tabs.OrdersTab();
             MainTabControl.SuspendLayout();
             ItemsTabPage.SuspendLayout();
             CustomersTabPage.SuspendLayout();
@@ -148,7 +148,7 @@
             Controls.Add(MainTabControl);
             MinimumSize = new Size(1140, 610);
             Name = "MainForm";
-            Text = "Object Oriented Practics";
+            Text = "Object Oriented Practices";
             FormClosing += SaveData;
             Load += MainForm_Load;
             MainTabControl.ResumeLayout(false);

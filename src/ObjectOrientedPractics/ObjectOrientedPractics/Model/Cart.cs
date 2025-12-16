@@ -1,4 +1,4 @@
-﻿namespace ObjectOrientedPractics.Model;
+﻿namespace ObjectOrientedPractices.Model;
 
 /// <summary>
 /// Хранит данные корзины товаров.
@@ -6,7 +6,7 @@
 public class Cart
 {
     /// <summary>
-    /// Возвращает и задает списко товаров в корзине.
+    /// Возвращает и задает список товаров в корзине.
     /// </summary>
     public List<Item> Items { get; set; } = [];
 

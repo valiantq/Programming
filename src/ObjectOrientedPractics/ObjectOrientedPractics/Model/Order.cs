@@ -1,6 +1,6 @@
-﻿using ObjectOrientedPractics.Services;
+﻿using ObjectOrientedPractices.Services;
 
-namespace ObjectOrientedPractics.Model;
+namespace ObjectOrientedPractices.Model;
 
 /// <summary>
 /// Хранит данные заказа.
@@ -8,7 +8,7 @@ namespace ObjectOrientedPractics.Model;
 public class Order
 {
     /// <summary>
-    /// Универсальный идентефикатор заказа.
+    /// Универсальный идентификатор заказа.
     /// </summary>
     public int Id { get; }
 

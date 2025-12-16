@@ -1,6 +1,6 @@
-﻿using ObjectOrientedPractics.Services;
+﻿using ObjectOrientedPractices.Services;
 
-namespace ObjectOrientedPractics.Model;
+namespace ObjectOrientedPractices.Model;
 
 /// <summary>
 /// Хранит данные товара.

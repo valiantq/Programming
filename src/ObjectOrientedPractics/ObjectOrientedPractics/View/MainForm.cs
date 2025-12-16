@@ -1,7 +1,7 @@
-using ObjectOrientedPractics.Model;
-using ObjectOrientedPractics.Services;
+using ObjectOrientedPractices.Model;
+using ObjectOrientedPractices.Services;
 
-namespace ObjectOrientedPractics;
+namespace ObjectOrientedPractices;
 
 public partial class MainForm : Form
 {

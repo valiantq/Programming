@@ -1,4 +1,4 @@
-﻿namespace ObjectOrientedPractics.Services;
+﻿namespace ObjectOrientedPractices.Services;
 
 /// <summary>
 /// Предоставляет функциональность для генерации уникальных идентификаторов.

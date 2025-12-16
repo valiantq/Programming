@@ -1,6 +1,6 @@
-﻿using ObjectOrientedPractics.Model;
+﻿using ObjectOrientedPractices.Model;
 
-namespace ObjectOrientedPractics.View.Tabs;
+namespace ObjectOrientedPractices.View.Tabs;
 
 public partial class CartsTab : UserControl
 {

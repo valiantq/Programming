@@ -1,6 +1,6 @@
-﻿namespace ObjectOrientedPractics.Services;
+﻿namespace ObjectOrientedPractices.Services;
 
-using ObjectOrientedPractics.Model;
+using ObjectOrientedPractices.Model;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 

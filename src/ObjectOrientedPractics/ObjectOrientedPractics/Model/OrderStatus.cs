@@ -1,4 +1,4 @@
-﻿namespace ObjectOrientedPractics.Model;
+﻿namespace ObjectOrientedPractices.Model;
 
 /// <summary>
 /// Хранит варианты статуса заказа.
