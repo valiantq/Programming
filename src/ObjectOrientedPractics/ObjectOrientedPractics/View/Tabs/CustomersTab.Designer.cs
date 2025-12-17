@@ -38,6 +38,7 @@
             ClearButton = new Button();
             CustomersEditPanel = new TableLayoutPanel();
             IdAndCostPanel = new Panel();
+            IsPriorityCheckBox = new CheckBox();
             FullNameLabel = new Label();
             IdTextBox = new TextBox();
             IdLabel = new Label();
@@ -164,6 +165,7 @@
             // 
             // IdAndCostPanel
             // 
+            IdAndCostPanel.Controls.Add(IsPriorityCheckBox);
             IdAndCostPanel.Controls.Add(FullNameLabel);
             IdAndCostPanel.Controls.Add(IdTextBox);
             IdAndCostPanel.Controls.Add(IdLabel);
@@ -173,6 +175,17 @@
             IdAndCostPanel.Name = "IdAndCostPanel";
             IdAndCostPanel.Size = new Size(461, 94);
             IdAndCostPanel.TabIndex = 0;
+            // 
+            // IsPriorityCheckBox
+            // 
+            IsPriorityCheckBox.AutoSize = true;
+            IsPriorityCheckBox.Location = new Point(172, 46);
+            IsPriorityCheckBox.Name = "IsPriorityCheckBox";
+            IsPriorityCheckBox.Size = new Size(64, 19);
+            IsPriorityCheckBox.TabIndex = 6;
+            IsPriorityCheckBox.Text = "Priority";
+            IsPriorityCheckBox.UseVisualStyleBackColor = true;
+            IsPriorityCheckBox.CheckedChanged += IsPriorityCheckBox_CheckedChanged;
             // 
             // FullNameLabel
             // 
@@ -224,6 +237,7 @@
             // 
             AddressControl.Address = null;
             AddressControl.Dock = DockStyle.Fill;
+            AddressControl.IsReadOnly = false;
             AddressControl.Location = new Point(3, 184);
             AddressControl.Margin = new Padding(3, 4, 3, 4);
             AddressControl.MinimumSize = new Size(500, 180);
@@ -270,5 +284,6 @@
         private RichTextBox FullNameTextBox;
         private ErrorProvider ValidationErrorProvider;
         private AddressControl AddressControl;
+        private CheckBox IsPriorityCheckBox;
     }
 }

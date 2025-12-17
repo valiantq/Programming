@@ -32,6 +32,7 @@ public partial class OrdersTab : UserControl
 
         OrderItemsListBox.DisplayMember = "Name";
         StatusComboBox.DataSource = Enum.GetValues(typeof(OrderStatus));
+        DeliveryTimeComboBox.DataSource = PriorityOrder.DeliveryTimeOptions;
 
         UpdateOrders();
     }
@@ -85,6 +86,16 @@ public partial class OrdersTab : UserControl
             OrderItemsListBox.DataSource = null;
             AmountValueLabel.Text = null;
         }
+
+        if (order is PriorityOrder priorityOrder)
+        {
+            PriorityOptionsPanel.Visible = true;
+            DeliveryTimeComboBox.SelectedItem = priorityOrder.DeliveryTime;
+        }
+        else
+        {
+            PriorityOptionsPanel.Visible = false;
+        }
     }
 
     private void OrdersDataGridView_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
@@ -102,6 +113,15 @@ public partial class OrdersTab : UserControl
         if (SelectedOrder is not null && StatusComboBox.SelectedItem is not null)
         {
             SelectedOrder.Status = (OrderStatus)StatusComboBox.SelectedItem;
+        }
+    }
+
+    private void DeliveryTimeComboBox_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if (SelectedOrder is PriorityOrder priorityOrder &&
+           DeliveryTimeComboBox.SelectedItem is string selectedTime)
+        {
+            priorityOrder.DeliveryTime = selectedTime;
         }
     }
 }

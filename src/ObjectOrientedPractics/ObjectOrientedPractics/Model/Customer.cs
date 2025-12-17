@@ -46,6 +46,11 @@ public class Customer
     public List<Order> Orders { get; set; } = [];
 
     /// <summary>
+    /// Возвращает и задает признак приоритетности покупателя.
+    /// </summary>
+    public bool IsPriority { get; set; } = false;
+
+    /// <summary>
     /// Создает экземпляр класса покупателя.
     /// </summary>
     public Customer(string fullName, Address address)

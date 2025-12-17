@@ -101,12 +101,14 @@ public partial class CustomersTab : UserControl
             IdTextBox.Text = customer.Id.ToString();
             FullNameTextBox.Text = customer.FullName;
             AddressControl.Address = customer.Address;
+            IsPriorityCheckBox.Checked = customer.IsPriority;
         }
         else
         {
             IdTextBox.Text = "";
             FullNameTextBox.Text = "";
             AddressControl.Address = null;
+            IsPriorityCheckBox.Checked = false;
         }
     }
 
@@ -126,6 +128,13 @@ public partial class CustomersTab : UserControl
             ValidationErrorProvider.SetError(FullNameTextBox,
                 "Введите корректное полное имя покупателя длиной до 200 символов");
         }
+    }
+
+    private void IsPriorityCheckBox_CheckedChanged(object sender, EventArgs e)
+    {
+        if (SelectedCustomer is not Customer customer) return;
+
+        customer.IsPriority = IsPriorityCheckBox.Checked;
     }
 
     #endregion

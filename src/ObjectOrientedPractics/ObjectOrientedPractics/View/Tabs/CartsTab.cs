@@ -76,12 +76,18 @@ public partial class CartsTab : UserControl
 
     private void CreateOrderButton_Click(object sender, EventArgs e)
     {
-        if (SelectedCustomer is null || SelectedCustomer.Cart.Items.Count == 0) return;
+        if (SelectedCustomer is not Customer customer ||
+            customer.Cart.Items.Count == 0) return;
+        
+        Order newOrder = customer.IsPriority ? 
+            new PriorityOrder() : new Order();
 
-        SelectedCustomer.Orders.Add(
-            new Order(
-                new List<Item>(SelectedCustomer.Cart.Items),
-                SelectedCustomer.Address));
+        newOrder.Items = customer.Cart.Items;
+        newOrder.DeliveryAddress = customer.Address;
+        // Инициализация DeliveryDate и DeliveryTime для PriorityOrder
+
+        SelectedCustomer.Orders.Add(newOrder);
+
         SelectedCustomer.Cart.Items.Clear();
         RefreshCart();
     }
