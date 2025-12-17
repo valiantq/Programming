@@ -39,17 +39,30 @@ public partial class OrdersTab : UserControl
 
     public void UpdateOrders()
     {
+        Bitmap starIcon = Properties.Resources.StarIcon;
+        Bitmap emptyIcon = Properties.Resources.EmptyIcon;
+
         OrdersDataGridView.DataSource = null;
         OrdersDataGridView.DataSource = OrdersWithCustomerNames
+            .OrderByDescending(x => x.Item1 is PriorityOrder)
+            .ThenByDescending(x => x.Item1.Status)
             .Select(x => new
             {
+                PriorityIcon = x.Item1 is PriorityOrder ? starIcon : emptyIcon,
                 Id = x.Item1.Id,
                 Created = x.Item1.Created,
                 Amount = x.Item1.Amount,
                 Address = x.Item1.DeliveryAddress,
                 Status = x.Item1.Status,
                 Customer = x.Item2
-            }).ToList();
+            })
+            .ToList();
+
+        if (OrdersDataGridView.Columns["PriorityIcon"] is DataGridViewImageColumn imageColumn)
+        {
+            imageColumn.HeaderText = "";
+            imageColumn.ImageLayout = DataGridViewImageCellLayout.Zoom;
+        }
     }
 
     private void OrdersDataGridView_SelectionChanged(object sender, EventArgs e)

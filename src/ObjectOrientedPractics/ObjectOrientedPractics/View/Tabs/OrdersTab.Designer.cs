@@ -88,6 +88,7 @@
             OrdersDataGridView.MultiSelect = false;
             OrdersDataGridView.Name = "OrdersDataGridView";
             OrdersDataGridView.ReadOnly = true;
+            OrdersDataGridView.RowHeadersVisible = false;
             OrdersDataGridView.RowHeadersWidth = 51;
             OrdersDataGridView.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             OrdersDataGridView.Size = new Size(519, 502);
