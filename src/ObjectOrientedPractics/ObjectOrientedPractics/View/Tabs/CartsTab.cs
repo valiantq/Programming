@@ -82,9 +82,8 @@ public partial class CartsTab : UserControl
         Order newOrder = customer.IsPriority ? 
             new PriorityOrder() : new Order();
 
-        newOrder.Items = customer.Cart.Items;
+        newOrder.Items = [..customer.Cart.Items];
         newOrder.DeliveryAddress = customer.Address;
-        // Инициализация DeliveryDate и DeliveryTime для PriorityOrder
 
         SelectedCustomer.Orders.Add(newOrder);
 
