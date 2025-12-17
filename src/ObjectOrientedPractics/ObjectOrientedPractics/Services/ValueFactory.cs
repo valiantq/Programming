@@ -1,7 +1,7 @@
-﻿using ObjectOrientedPractics.Model;
+﻿using ObjectOrientedPractices.Model;
 using System.Text.Json;
 
-namespace ObjectOrientedPractics.Services;
+namespace ObjectOrientedPractices.Services;
 
 /// <summary>
 /// Предоставляет статические функции для генерации случайных объектов
@@ -75,7 +75,7 @@ public static class ValueFactory
     ];
 
     /// <summary>
-    /// Возвращет объект товара со случайными значениями.
+    /// Возвращает объект товара со случайными значениями.
     /// </summary>
     public static Item GetRandomItem()
     {
@@ -92,7 +92,7 @@ public static class ValueFactory
     }
 
     /// <summary>
-    /// Возвращет объект покупателя со случайными значениями.
+    /// Возвращает объект покупателя со случайными значениями.
     /// </summary>
     public static Customer GetRandomCustomer()
     {
@@ -105,12 +105,12 @@ public static class ValueFactory
     }
 
     /// <summary>
-    /// Возвращет объект адреса со случайными значениями.
+    /// Возвращает объект адреса со случайными значениями.
     /// </summary>
     public static Address GetRandomAddress()
     {
         Random rand = new();
-        string[] counryCityStreet = _countriesCitiesStreets[rand.Next(_countriesCitiesStreets.Length)];
+        string[] countryCityStreet = _countriesCitiesStreets[rand.Next(_countriesCitiesStreets.Length)];
 
         string building = rand.Next(100).ToString();
         int complexBuildingNumberChance = rand.Next(100);
@@ -126,9 +126,9 @@ public static class ValueFactory
         return new Address
         {
             Index = rand.Next(100000, 1000000),
-            Country = counryCityStreet[0],
-            City = counryCityStreet[1],
-            Street = counryCityStreet[2],
+            Country = countryCityStreet[0],
+            City = countryCityStreet[1],
+            Street = countryCityStreet[2],
             Building = building,
             Apartment = rand.Next(300).ToString()
         };

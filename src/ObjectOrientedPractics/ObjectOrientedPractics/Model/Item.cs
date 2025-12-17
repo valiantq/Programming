@@ -1,6 +1,6 @@
-﻿using ObjectOrientedPractics.Services;
+﻿using ObjectOrientedPractices.Services;
 
-namespace ObjectOrientedPractics.Model;
+namespace ObjectOrientedPractices.Model;
 
 /// <summary>
 /// Хранит данные товара.
@@ -76,7 +76,7 @@ public class Item
     /// </summary>
     public Item(string name, string info, double cost, Category category)
     {
-        Id = IdGenerator.GetNextItemId();
+        Id = IdGenerator.GetNext();
         Name = name;
         Info = info;
         Cost = cost;
@@ -88,11 +88,6 @@ public class Item
     /// </summary>
     public Item()
     {
-        Id = IdGenerator.GetNextItemId();
-    }
-
-    public override string ToString()
-    {
-        return $"{Name} - {Cost}р. ID:{Id}";
+        Id = IdGenerator.GetNext();
     }
 }

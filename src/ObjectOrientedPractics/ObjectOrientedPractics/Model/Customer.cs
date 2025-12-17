@@ -1,6 +1,6 @@
-﻿using ObjectOrientedPractics.Services;
+﻿using ObjectOrientedPractices.Services;
 
-namespace ObjectOrientedPractics.Model;
+namespace ObjectOrientedPractices.Model;
 
 /// <summary>
 /// Хранит данные покупателя.
@@ -34,13 +34,23 @@ public class Customer
     /// Возвращает и задает адрес доставки покупателя.
     /// </summary>
     public Address Address { get; set; } = new();
+    
+    /// <summary>
+    /// Возвращает и задает корзину товаров покупателя.
+    /// </summary>
+    public Cart Cart { get; set; } = new();
+
+    /// <summary>
+    /// Возвращает и задает список заказов покупателя.
+    /// </summary>
+    public List<Order> Orders { get; set; } = [];
 
     /// <summary>
     /// Создает экземпляр класса покупателя.
     /// </summary>
     public Customer(string fullName, Address address)
     {
-        Id = IdGenerator.GetNextCustomerId();
+        Id = IdGenerator.GetNext();
         FullName = fullName;
         Address = address;
     }
@@ -50,11 +60,6 @@ public class Customer
     /// </summary>
     public Customer()
     {
-        Id = IdGenerator.GetNextCustomerId();
-    }
-
-    public override string ToString()
-    {
-        return $"{FullName}. ID:{Id}";
+        Id = IdGenerator.GetNext();
     }
 }

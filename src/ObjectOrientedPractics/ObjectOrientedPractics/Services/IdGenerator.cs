@@ -1,29 +1,17 @@
-﻿namespace ObjectOrientedPractics.Services;
+﻿namespace ObjectOrientedPractices.Services;
 
 /// <summary>
-/// Предоставляет статические методы для генерации уникальных идентефикаторов
-/// на основе количества уже созданных экземпляров классов.
+/// Предоставляет функциональность для генерации уникальных идентификаторов.
 /// </summary>
 public static class IdGenerator
 {
     /// <summary>
-    /// Вовзращает следующий идентефикатор товара.
+    /// Возвращает следующий уникальный идентификатор.
     /// </summary>
-    public static int GetNextItemId()
-    {
-        return _itemsCount++;
-    }
+    public static int GetNext() => _nextId++;
 
     /// <summary>
-    /// Возвращает следующий идентефикатор покупателя.
+    /// Следующий уникальный идентификатор.
     /// </summary>
-    /// <returns></returns>
-    public static int GetNextCustomerId()
-    {
-        return _customersCount++;
-    }
-
-    private static int _itemsCount = 0;
-
-    private static int _customersCount = 0;
+    private static int _nextId = 0;
 }
