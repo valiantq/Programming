@@ -29,6 +29,8 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
+            Model.PriorityOrder priorityOrder1 = new Model.PriorityOrder();
+            Model.Address address1 = new Model.Address();
             MainTabControl = new TabControl();
             ItemsTabPage = new TabPage();
             itemsTab = new ObjectOrientedPractices.View.Tabs.ItemsTab();
@@ -38,11 +40,14 @@
             cartsTab = new ObjectOrientedPractices.View.Tabs.CartsTab();
             OrdersTabPage = new TabPage();
             OrdersTab = new ObjectOrientedPractices.View.Tabs.OrdersTab();
+            PriorityOrderTabPage = new TabPage();
+            priorityOrderTab1 = new ObjectOrientedPractices.View.Tabs.PriorityOrderTab();
             MainTabControl.SuspendLayout();
             ItemsTabPage.SuspendLayout();
             CustomersTabPage.SuspendLayout();
             CartsTabPage.SuspendLayout();
             OrdersTabPage.SuspendLayout();
+            PriorityOrderTabPage.SuspendLayout();
             SuspendLayout();
             // 
             // MainTabControl
@@ -51,6 +56,7 @@
             MainTabControl.Controls.Add(CustomersTabPage);
             MainTabControl.Controls.Add(CartsTabPage);
             MainTabControl.Controls.Add(OrdersTabPage);
+            MainTabControl.Controls.Add(PriorityOrderTabPage);
             MainTabControl.Dock = DockStyle.Fill;
             MainTabControl.Location = new Point(0, 0);
             MainTabControl.Name = "MainTabControl";
@@ -140,6 +146,35 @@
             OrdersTab.Size = new Size(1050, 525);
             OrdersTab.TabIndex = 0;
             // 
+            // PriorityOrderTabPage
+            // 
+            PriorityOrderTabPage.Controls.Add(priorityOrderTab1);
+            PriorityOrderTabPage.Location = new Point(4, 24);
+            PriorityOrderTabPage.Name = "PriorityOrderTabPage";
+            PriorityOrderTabPage.Size = new Size(1116, 543);
+            PriorityOrderTabPage.TabIndex = 4;
+            PriorityOrderTabPage.Text = "PriorityOrder";
+            PriorityOrderTabPage.UseVisualStyleBackColor = true;
+            // 
+            // priorityOrderTab1
+            // 
+            address1.Apartment = "";
+            address1.Building = "";
+            address1.City = "";
+            address1.Country = "";
+            address1.Index = 0;
+            address1.Street = "";
+            priorityOrder1.DeliveryAddress = address1;
+            priorityOrder1.DeliveryDate = new DateTime(2026, 1, 2, 1, 2, 33, 219);
+            priorityOrder1.DeliveryTime = "15:00 – 17:00";
+            priorityOrder1.Status = Model.OrderStatus.New;
+            priorityOrderTab1.CurrentOrder = priorityOrder1;
+            priorityOrderTab1.Dock = DockStyle.Fill;
+            priorityOrderTab1.Location = new Point(0, 0);
+            priorityOrderTab1.Name = "priorityOrderTab1";
+            priorityOrderTab1.Size = new Size(1116, 543);
+            priorityOrderTab1.TabIndex = 0;
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -156,6 +191,7 @@
             CustomersTabPage.ResumeLayout(false);
             CartsTabPage.ResumeLayout(false);
             OrdersTabPage.ResumeLayout(false);
+            PriorityOrderTabPage.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -170,5 +206,7 @@
         private View.Tabs.CartsTab cartsTab;
         private TabPage OrdersTabPage;
         private View.Tabs.OrdersTab OrdersTab;
+        private TabPage PriorityOrderTabPage;
+        private View.Tabs.PriorityOrderTab priorityOrderTab1;
     }
 }
