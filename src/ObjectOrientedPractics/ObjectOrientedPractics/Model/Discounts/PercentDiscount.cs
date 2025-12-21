@@ -7,7 +7,7 @@ namespace ObjectOrientedPractices.Model;
 /// </summary>
 public class PercentDiscount : IDiscount
 {
-    private int _percentCount;
+    private int _percentCount = 0;
 
     /// <summary>
     /// Возвращает или задает количество процентов скидки.
@@ -88,11 +88,20 @@ public class PercentDiscount : IDiscount
     }
 
     /// <summary>
-    /// Создает экземпляр скидки с указанным количеством процентов.
+    /// Создает экземпляр скидки с указанным количеством процентов и категорией товаров.
     /// </summary>
-    public PercentDiscount(int percentCount)
+    public PercentDiscount(int percentCount, Category itemsCategory)
     {
         PercentCount = percentCount;
+        ItemsCategory = itemsCategory;
+    }
+
+    /// <summary>
+    /// Создает экземпляр процентной скидки на указанную категорию товаров.
+    /// </summary>
+    public PercentDiscount(Category itemsCategory)
+    {
+        ItemsCategory = itemsCategory;
     }
 
     /// <summary>
