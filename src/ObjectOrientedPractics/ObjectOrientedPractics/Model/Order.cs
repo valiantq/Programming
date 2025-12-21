@@ -33,12 +33,33 @@ public class Order
     public OrderStatus Status { get; set; } = OrderStatus.New;
 
     /// <summary>
-    /// Возвращает суммарную стоимость товаров в корзине.
+    /// Возвращает суммарную стоимость товаров в заказе.
     /// </summary>
     public double Amount
         => Items
         .Select(item => item.Cost)
         .Sum();
+
+    /// <summary>
+    /// Возвращает и задает сумму скидки, примененной к заказу.
+    /// </summary>
+    public double DiscountAmount
+    {
+        get => _discountAmount;
+        set
+        {
+            if (value != _discountAmount)
+            {
+                ValueValidator.AssertInRange(nameof(DiscountAmount), value, 0, Amount);
+                _discountAmount = value;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Возвращает итоговую сумму заказа с учетом примененной скидки.
+    /// </summary>
+    public double Total => Amount - DiscountAmount;
 
     /// <summary>
     /// Создает экземпляр заказа с полями по умолчанию.
@@ -57,4 +78,6 @@ public class Order
     {
         Id = IdGenerator.GetNext();
     }
+
+    private double _discountAmount;
 }

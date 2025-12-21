@@ -5,7 +5,7 @@ namespace ObjectOrientedPractices.Model;
 /// <summary>
 /// Хранит количество скидочных баллов, а так же предоставляет методы для получения и расчета скидок.
 /// </summary>
-public class PointsDiscount
+public class PointsDiscount : IDiscount
 {
     private int _points;
 

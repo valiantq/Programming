@@ -3,9 +3,9 @@
 namespace ObjectOrientedPractices.Model;
 
 /// <summary>
-/// Хранит количество скидочных баллов, а так же предоставляет методы для получения и расчета скидок.
+/// Хранит количество процентов скидки, а так же предоставляет методы для получения и расчета скидок.
 /// </summary>
-public class PercentDiscount
+public class PercentDiscount : IDiscount
 {
     private int _percentCount;
 

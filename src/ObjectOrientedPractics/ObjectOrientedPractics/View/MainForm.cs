@@ -42,12 +42,6 @@ public partial class MainForm : Form
         cartsTab.Customers = _store.Customers;
 
         OrdersTab.Customers = _store.Customers;
-
-        double res = Math.Round(10.5, MidpointRounding.ToPositiveInfinity);
-        double res1 = Math.Round(11.5, MidpointRounding.ToPositiveInfinity);
-        double res2 = Math.Round(10.6, MidpointRounding.ToPositiveInfinity);
-        double res3 = Math.Round(10.3, MidpointRounding.ToPositiveInfinity);
-        double res4 = Math.Round(10.5, MidpointRounding.ToPositiveInfinity);
     }
 
     private void SaveData(object sender, FormClosingEventArgs e)

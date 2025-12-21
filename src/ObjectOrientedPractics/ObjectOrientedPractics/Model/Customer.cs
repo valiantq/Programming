@@ -10,7 +10,7 @@ public class Customer
     private string _fullName = "";
 
     /// <summary>
-    /// Возвращает и задает универсальный идентефикатор покупателя.
+    /// Возвращает и задает универсальный идентификатор покупателя.
     /// </summary>
     public int Id { get; private init; }
 
@@ -50,6 +50,8 @@ public class Customer
     /// </summary>
     public bool IsPriority { get; set; } = false;
 
+    public List<IDiscount> Discounts { get; set; } = [];
+
     /// <summary>
     /// Создает экземпляр класса покупателя.
     /// </summary>
@@ -58,6 +60,7 @@ public class Customer
         Id = IdGenerator.GetNext();
         FullName = fullName;
         Address = address;
+        Discounts.Add(new PointsDiscount());
     }
 
     /// <summary>
@@ -66,5 +69,6 @@ public class Customer
     public Customer()
     {
         Id = IdGenerator.GetNext();
+        Discounts.Add(new PointsDiscount());
     }
 }
