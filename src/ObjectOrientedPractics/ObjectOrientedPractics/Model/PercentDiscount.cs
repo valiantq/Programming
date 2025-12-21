@@ -1,0 +1,102 @@
+﻿using ObjectOrientedPractices.Services;
+
+namespace ObjectOrientedPractices.Model;
+
+/// <summary>
+/// Хранит количество скидочных баллов, а так же предоставляет методы для получения и расчета скидок.
+/// </summary>
+public class PercentDiscount
+{
+    private int _percentCount;
+
+    /// <summary>
+    /// Возвращает или задает количество процентов скидки.
+    /// </summary>
+    public int PercentCount
+    {
+        get => _percentCount;
+        private set
+        {
+            ValueValidator.AssertInRange(nameof(PercentCount), value, 0, 10);
+            _percentCount = value;
+        }
+    }
+
+    /// <summary>
+    /// Возвращает или задает категорию товаров, на которые распространяется скидка.
+    /// </summary>
+    public Category ItemsCategory { get; private set; }
+
+    //private double _spent;
+
+    ///// <summary>
+    ///// Возвращает или задает сумму, потраченную на скидочную категорию товаров.
+    ///// </summary>
+    //public double Spent
+    //{
+    //    get => _spent;
+    //    private set
+    //    {
+    //        ValueValidator.AssertPositive(nameof(Spent), value);
+    //        _spent = value;
+
+    //        int percentCount = (int)Math.Round(_spent / 1000, MidpointRounding.ToPositiveInfinity);
+    //        PercentCount = percentCount <= 10 ? percentCount : 10;
+    //    }
+    //}
+
+    /// <summary>
+    /// Возвращает информацию о скидке в виде строки.
+    /// </summary>
+    public string Info => $"Процентная «{ ItemsCategory }» - { PercentCount }%,";
+
+    /// <summary>
+    /// Возвращает размер скидки, который может быть применен к переданному набору товаров.
+    /// </summary>
+    public double Calculate(List<Item> items)
+    {
+        double thisCategoryItemsAmount = items
+            .Where(item => item.Category == ItemsCategory)
+            .Sum(item => item.Cost);
+
+        return thisCategoryItemsAmount * PercentCount / 100;
+    }
+
+    /// <summary>
+    /// Применяет скидку к переданному набору товаров
+    /// и возвращает сумму примененной скидки.
+    /// </summary>
+    public double Apply(List<Item> items)
+    {
+        double discount = Calculate(items);
+
+        if (discount > 0) PercentCount = 0;
+
+        return discount;
+    }
+
+    /// <summary>
+    /// Добавляет баллы за покупку указанного списка товаров.
+    /// </summary>
+    public void Update(List<Item> items)
+    {
+        double thisCategoryItemsAmount = items
+            .Where(item => item.Category == ItemsCategory)
+            .Sum(item => item.Cost);
+
+        PercentCount += (int)thisCategoryItemsAmount / 1000;
+    }
+
+    /// <summary>
+    /// Создает экземпляр скидки с указанным количеством процентов.
+    /// </summary>
+    public PercentDiscount(int percentCount)
+    {
+        PercentCount = percentCount;
+    }
+
+    /// <summary>
+    /// Создает экземпляр скидки.
+    /// </summary>
+    public PercentDiscount() { }
+}
