@@ -27,24 +27,6 @@ public class PercentDiscount : IDiscount, IComparable<PercentDiscount>
     /// </summary>
     public Category ItemsCategory { get; private set; }
 
-    //private double _spent;
-
-    ///// <summary>
-    ///// Возвращает или задает сумму, потраченную на скидочную категорию товаров.
-    ///// </summary>
-    //public double Spent
-    //{
-    //    get => _spent;
-    //    private set
-    //    {
-    //        ValueValidator.AssertPositive(nameof(Spent), value);
-    //        _spent = value;
-
-    //        int percentCount = (int)Math.Round(_spent / 1000, MidpointRounding.ToPositiveInfinity);
-    //        PercentCount = percentCount <= 10 ? percentCount : 10;
-    //    }
-    //}
-
     /// <summary>
     /// Возвращает информацию о скидке в виде строки.
     /// </summary>

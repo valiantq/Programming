@@ -42,13 +42,23 @@ public partial class ItemsTab : UserControl
         }
     }
 
+    /// <summary>
+    /// Словарь, где ключи - названия методов сравнения объектов Item,
+    /// а значения - делегаты для сравнения.
+    /// </summary>
+    private Dictionary<string, Func<Item, Item, int>> _comparisons = new()
+    {
+        ["Name"] = (item1, item2) => item1.Name.CompareTo(item2.Name),
+        ["CostAscending"] = (item1, item2) => item1.Cost.CompareTo(item2.Cost),
+        ["CostDescending"] = (item1, item2) => -item1.Cost.CompareTo(item2.Cost),
+    };
+
     public ItemsTab()
     {
         InitializeComponent();
 
-        ItemsListBox.DisplayMember = "Name";
-
         CategoryComboBox.DataSource = Enum.GetValues(typeof(Category));
+        SortingMethodComboBox.DataSource = _comparisons.Select(pair => pair.Key).ToList();
     }
 
     /// <summary>
@@ -56,8 +66,16 @@ public partial class ItemsTab : UserControl
     /// </summary>
     private void UpdateItemsList()
     {
-        ItemsListBox.Items.Clear();
-        ItemsListBox.Items.AddRange(_items.ToArray());
+        List<Item> procesed = DataTools.GetFiltered(Items, item => item.Name.Contains(SearchTextBox.Text));
+
+        if (SortingMethodComboBox.SelectedItem is string comparisonName)
+        {
+            procesed = DataTools.GetSorted(procesed, _comparisons[comparisonName]);
+        }
+
+        ItemsListBox.DataSource = null;
+        ItemsListBox.DataSource = procesed;
+        ItemsListBox.DisplayMember = "Name";
     }
 
     private void ItemsListBox_SelectedIndexChanged(object sender, EventArgs e)
@@ -68,7 +86,7 @@ public partial class ItemsTab : UserControl
         }
         else
         {
-            SelectedItem = _items[ItemsListBox.SelectedIndex];
+            SelectedItem = (Item)ItemsListBox.Items[ItemsListBox.SelectedIndex];
         }
     }
 
@@ -84,7 +102,9 @@ public partial class ItemsTab : UserControl
         int i = ItemsListBox.SelectedIndex;
         if (i < 0) return;
 
-        _items.RemoveAt(i);
+        Item selectedItem = (Item)ItemsListBox.Items[i];
+
+        _items.Remove(selectedItem);
         UpdateItemsList();
 
         if (i == _items.Count)
@@ -101,6 +121,16 @@ public partial class ItemsTab : UserControl
             _items.Clear();
             UpdateItemsList();
         }
+    }
+
+    private void SearchTextBox_TextChanged(object sender, EventArgs e)
+    {
+        UpdateItemsList();
+    }
+
+    private void SortingMethodComboBox_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        UpdateItemsList();
     }
 
     /// <summary>
@@ -173,10 +203,12 @@ public partial class ItemsTab : UserControl
     private void CategoryComboBox_SelectedIndexChanged(object sender, EventArgs e)
     {
         if (SelectedItem is null) return;
-        
+
         SelectedItem.Category = (Category)(CategoryComboBox.SelectedItem ??
             throw new NullReferenceException("Выбранный элемент в CategoryComboBox.SelectedItem был null"));
     }
 
     #endregion
+
+    
 }
