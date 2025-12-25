@@ -5,7 +5,7 @@ namespace ObjectOrientedPractices.Model;
 /// <summary>
 /// Хранит данные товара.
 /// </summary>
-public class Item
+public class Item : ICloneable, IEquatable<Item>, IComparable<Item>
 {
     private string _name = "";
 
@@ -89,5 +89,36 @@ public class Item
     public Item()
     {
         Id = IdGenerator.GetNext();
+    }
+
+    public object Clone()
+    {
+        return new Item
+        {
+            Id = Id,
+            Name = Name,
+            Info = Info,
+            Cost = Cost,
+            Category = Category
+        };
+    }
+
+    public override bool Equals(object? obj)
+    {
+        return base.Equals(obj);
+    }
+
+    public bool Equals(Item? other)
+    {
+        if (other is null) return false;
+        if (ReferenceEquals(this, other)) return true;
+        return Equals((Item?)other);
+    }
+
+    public int CompareTo(Item? other)
+    {
+        ArgumentNullException.ThrowIfNull(other, nameof(other));
+
+        return Cost.CompareTo(other.Cost);
     }
 }

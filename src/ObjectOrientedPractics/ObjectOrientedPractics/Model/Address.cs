@@ -5,7 +5,7 @@ namespace ObjectOrientedPractices.Model;
 /// <summary>
 /// Хранит данные определенного адреса.
 /// </summary>
-public class Address
+public class Address : ICloneable, IEquatable<Address>
 {
     /// <summary>
     /// Возвращает и задает индекс.
@@ -139,4 +139,29 @@ public class Address
     /// Создает экземпляр адреса со значениями полей по умолчанию.
     /// </summary>
     public Address() { }
+
+    public object Clone()
+    {
+        return new Address
+        {
+            Index = Index,
+            Country = Country,
+            City = City,
+            Street = Street,
+            Building = Building,
+            Apartment = Apartment
+        };
+    }
+
+    public override bool Equals(object? obj)
+    {
+        return base.Equals(obj);
+    }
+
+    public bool Equals(Address? other)
+    {
+        if (other is null) return false;
+        if (ReferenceEquals(this, other)) return true;
+        return Equals((Address?)other);
+    }
 }

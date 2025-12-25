@@ -5,7 +5,7 @@ namespace ObjectOrientedPractices.Model;
 /// <summary>
 /// Хранит количество скидочных баллов, а так же предоставляет методы для получения и расчета скидок.
 /// </summary>
-public class PointsDiscount : IDiscount
+public class PointsDiscount : IDiscount, IComparable<PointsDiscount>
 {
     private int _points;
 
@@ -58,6 +58,13 @@ public class PointsDiscount : IDiscount
     {
         double earnedPoints = items.Sum(item => item.Cost) / 10;
         Points += (int)(Math.Round(earnedPoints, MidpointRounding.ToPositiveInfinity));
+    }
+
+    public int CompareTo(PointsDiscount? other)
+    {
+        ArgumentNullException.ThrowIfNull(other, nameof(other));
+
+        return Points.CompareTo(other.Points);
     }
 
     /// <summary>
