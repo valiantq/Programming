@@ -17,7 +17,7 @@ public class PointsDiscount : IDiscount
         get => _points;
         private set
         {
-            ValueValidator.AssertPositive(nameof(Points), value);
+            ValueValidator.AssertPositive(nameof(Points), value, false);
             _points = value;
         }
     }
@@ -37,7 +37,7 @@ public class PointsDiscount : IDiscount
         {
             return amount * 0.3;
         }
-        return amount - Points;
+        return Points;
     }
 
     /// <summary>

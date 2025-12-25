@@ -111,6 +111,16 @@ public partial class CustomersTab : UserControl
         UpdateDiscounts();
     }
 
+    private void UpdateDiscounts()
+    {
+        DiscountsListBox.DataSource = null;
+        if (SelectedCustomer is not null)
+        {
+            DiscountsListBox.DataSource = SelectedCustomer.Discounts;
+            DiscountsListBox.DisplayMember = "Info";
+        }
+    }
+
     #region Editing
 
     private void FullNameTextBox_TextChanged(object sender, EventArgs e)
@@ -155,16 +165,6 @@ public partial class CustomersTab : UserControl
             SelectedCustomer?.Discounts.Remove(discount);
         }
         UpdateDiscounts();
-    }
-
-    private void UpdateDiscounts()
-    {
-        DiscountsListBox.DataSource = null;
-        if (SelectedCustomer is not null)
-        {
-            DiscountsListBox.DataSource = SelectedCustomer.Discounts;
-            DiscountsListBox.DisplayMember = "Info";
-        }
     }
 
     #endregion
