@@ -1,10 +1,8 @@
 ﻿namespace ObjectOrientedPractices.Services;
 
 using ObjectOrientedPractices.Model;
-using System;
-using System.Text.Json;
-using System.Text.Json.Serialization;
-using System.Text.Json.Serialization.Metadata;
+using Newtonsoft.Json;
+using System.IO;
 
 /// <summary>
 /// Предоставляет статические методы для сохранения и загрузки данных магазина.
@@ -16,8 +14,17 @@ public static class StoreSerializer
     /// </summary>
     public static void SerializeStore(Store store)
     {
-        using var fs = new FileStream(_filePath, FileMode.Create);
-        JsonSerializer.Serialize(fs, store, _options);
+        var directory = Path.GetDirectoryName(_filePath);
+        if (directory != null && !Directory.Exists(directory))
+        {
+            Directory.CreateDirectory(directory);
+        }
+
+        using StreamWriter streamWriter = new StreamWriter(_filePath);
+        using JsonTextWriter jsonWriter = new JsonTextWriter(streamWriter);
+
+        JsonSerializer serializer = JsonSerializer.Create(_settings);
+        serializer.Serialize(jsonWriter, store);
     }
 
     /// <summary>
@@ -25,10 +32,18 @@ public static class StoreSerializer
     /// </summary>
     public static Store? DeserializeStore()
     {
+        if (!File.Exists(_filePath))
+        {
+            return null;
+        }
+
         try
         {
-            using var fs = new FileStream(_filePath, FileMode.OpenOrCreate);
-            return JsonSerializer.Deserialize<Store>(fs, _options);
+            using StreamReader streamReader = new StreamReader(_filePath);
+            using JsonTextReader jsonReader = new JsonTextReader(streamReader);
+
+            JsonSerializer serializer = JsonSerializer.Create(_settings);
+            return serializer.Deserialize<Store>(jsonReader);
         }
         catch
         {
@@ -42,56 +57,13 @@ public static class StoreSerializer
     private const string _filePath = "data\\store.json";
 
     /// <summary>
-    /// Опции сериализации JSON.
+    /// Настройки сериализации JSON.
     /// </summary>
-    private static readonly JsonSerializerOptions _options = new()
+    private static readonly JsonSerializerSettings _settings = new()
     {
-        ReferenceHandler = ReferenceHandler.Preserve,
-        TypeInfoResolver = new DefaultJsonTypeInfoResolver
-        {
-            Modifiers = { ConfigurePolymorphism }
-        }
+        PreserveReferencesHandling = PreserveReferencesHandling.Objects,
+        TypeNameHandling = TypeNameHandling.Auto,
+        Formatting = Formatting.Indented,
+        ObjectCreationHandling = ObjectCreationHandling.Replace,
     };
-
-    /// <summary>
-    /// Добавляет в тип информацию для поддержки полиморфной сериализации/десериализации.
-    /// </summary>
-    private static void ConfigurePolymorphism(JsonTypeInfo typeInfo)
-    {
-        List<JsonDerivedType> iDiscountTypes =
-        [
-            new JsonDerivedType(typeof(PointsDiscount), "pointsDiscount"),
-            new JsonDerivedType(typeof(PercentDiscount), "percentDiscount")
-        ];
-        List<JsonDerivedType> baseOrderTypes =
-        [
-            new JsonDerivedType(typeof(Order), "Order"),
-            new JsonDerivedType(typeof(PriorityOrder), "PriorityOrder"),
-        ];
-
-        if (typeInfo.Type == typeof(Order) || typeInfo.Type == typeof(IDiscount))
-        {
-            typeInfo.PolymorphismOptions = new JsonPolymorphismOptions
-            {
-                TypeDiscriminatorPropertyName = "$type",
-                IgnoreUnrecognizedTypeDiscriminators = true,
-                UnknownDerivedTypeHandling = JsonUnknownDerivedTypeHandling.FailSerialization,
-            };
-
-            if (typeInfo.Type == typeof(Order))
-            {
-                foreach (var type in baseOrderTypes)
-                {
-                    typeInfo.PolymorphismOptions.DerivedTypes.Add(type);
-                }
-            }
-            if (typeInfo.Type == typeof(IDiscount))
-            {
-                foreach (var type in iDiscountTypes)
-                {
-                    typeInfo.PolymorphismOptions.DerivedTypes.Add(type);
-                }
-            }
-        }
-    }
 }
