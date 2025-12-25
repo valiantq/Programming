@@ -17,7 +17,7 @@ public partial class MainForm : Form
         switch (MainTabControl.SelectedIndex)
         {
             case 2:
-                cartsTab.RefreshData();
+                cartsTab.RefreshTabData();
                 break;
             case 3:
                 OrdersTab.UpdateOrders();

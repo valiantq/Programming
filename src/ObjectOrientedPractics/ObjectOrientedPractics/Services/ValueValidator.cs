@@ -100,5 +100,27 @@ public static class ValueValidator
     {
         AssertInRange(propertyName, value.Length, 0, maxLength);
     }
-}
 
+    /// <summary>
+    /// Проверяет, что указанная дата находится в будущем, относительно текущей во время вызова.
+    /// </summary>
+    /// <param name="paramName">Имя проверяемого параметра.</param>
+    /// <param name="value">Проверяемая величина.</param>
+    /// <exception cref="ArgumentException"></exception>
+    public static void AssertDateTimeInFuture(string paramName, DateTime value)
+    {
+        if (value <= DateTime.Now)
+        {
+            throw new ArgumentException("Дата была раньше чем текущая.", paramName);
+        }
+    }
+
+    public static void AssertEnumerableContainsValue<T>(string paramName, T value, IEnumerable<T> validValues)
+    {
+        if (!validValues.Contains(value))
+        {
+            throw new ArgumentException("Коллекция не содержала указанного элемента", paramName);
+        }
+    }
+}
+   

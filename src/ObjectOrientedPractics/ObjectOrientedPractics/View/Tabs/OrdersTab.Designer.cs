@@ -34,6 +34,10 @@
             SelectedOrderPanel = new TableLayoutPanel();
             AmountLabel = new Label();
             SelectedOrderInfoPanel = new Panel();
+            PriorityOptionsPanel = new Panel();
+            DeliveryTimeLabel = new Label();
+            DeliveryTimeComboBox = new ComboBox();
+            PriorityOptionsLabel = new Label();
             OrderItemsLabel = new Label();
             StatusComboBox = new ComboBox();
             CreatedTextBox = new TextBox();
@@ -49,6 +53,7 @@
             ((System.ComponentModel.ISupportInitialize)OrdersDataGridView).BeginInit();
             SelectedOrderPanel.SuspendLayout();
             SelectedOrderInfoPanel.SuspendLayout();
+            PriorityOptionsPanel.SuspendLayout();
             SuspendLayout();
             // 
             // MainPanel
@@ -83,6 +88,7 @@
             OrdersDataGridView.MultiSelect = false;
             OrdersDataGridView.Name = "OrdersDataGridView";
             OrdersDataGridView.ReadOnly = true;
+            OrdersDataGridView.RowHeadersVisible = false;
             OrdersDataGridView.RowHeadersWidth = 51;
             OrdersDataGridView.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             OrdersDataGridView.Size = new Size(519, 502);
@@ -134,6 +140,8 @@
             // 
             // SelectedOrderInfoPanel
             // 
+            SelectedOrderInfoPanel.Controls.Add(AddressControl);
+            SelectedOrderInfoPanel.Controls.Add(PriorityOptionsPanel);
             SelectedOrderInfoPanel.Controls.Add(OrderItemsLabel);
             SelectedOrderInfoPanel.Controls.Add(StatusComboBox);
             SelectedOrderInfoPanel.Controls.Add(CreatedTextBox);
@@ -141,13 +149,50 @@
             SelectedOrderInfoPanel.Controls.Add(StatusLabel);
             SelectedOrderInfoPanel.Controls.Add(CreatedLabel);
             SelectedOrderInfoPanel.Controls.Add(IdLabel);
-            SelectedOrderInfoPanel.Controls.Add(AddressControl);
             SelectedOrderInfoPanel.Dock = DockStyle.Fill;
             SelectedOrderInfoPanel.Location = new Point(3, 2);
             SelectedOrderInfoPanel.Margin = new Padding(3, 2, 3, 2);
             SelectedOrderInfoPanel.Name = "SelectedOrderInfoPanel";
             SelectedOrderInfoPanel.Size = new Size(513, 274);
             SelectedOrderInfoPanel.TabIndex = 3;
+            // 
+            // PriorityOptionsPanel
+            // 
+            PriorityOptionsPanel.Controls.Add(DeliveryTimeLabel);
+            PriorityOptionsPanel.Controls.Add(DeliveryTimeComboBox);
+            PriorityOptionsPanel.Controls.Add(PriorityOptionsLabel);
+            PriorityOptionsPanel.Location = new Point(239, 12);
+            PriorityOptionsPanel.Name = "PriorityOptionsPanel";
+            PriorityOptionsPanel.Size = new Size(248, 87);
+            PriorityOptionsPanel.TabIndex = 8;
+            // 
+            // DeliveryTimeLabel
+            // 
+            DeliveryTimeLabel.AutoSize = true;
+            DeliveryTimeLabel.Location = new Point(11, 32);
+            DeliveryTimeLabel.Name = "DeliveryTimeLabel";
+            DeliveryTimeLabel.Size = new Size(82, 15);
+            DeliveryTimeLabel.TabIndex = 13;
+            DeliveryTimeLabel.Text = "Delivery Time:";
+            // 
+            // DeliveryTimeComboBox
+            // 
+            DeliveryTimeComboBox.FormattingEnabled = true;
+            DeliveryTimeComboBox.Location = new Point(99, 25);
+            DeliveryTimeComboBox.Name = "DeliveryTimeComboBox";
+            DeliveryTimeComboBox.Size = new Size(121, 23);
+            DeliveryTimeComboBox.TabIndex = 12;
+            DeliveryTimeComboBox.SelectedIndexChanged += DeliveryTimeComboBox_SelectedIndexChanged;
+            // 
+            // PriorityOptionsLabel
+            // 
+            PriorityOptionsLabel.AutoSize = true;
+            PriorityOptionsLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            PriorityOptionsLabel.Location = new Point(3, 0);
+            PriorityOptionsLabel.Name = "PriorityOptionsLabel";
+            PriorityOptionsLabel.Size = new Size(94, 15);
+            PriorityOptionsLabel.TabIndex = 0;
+            PriorityOptionsLabel.Text = "Priority Oprions";
             // 
             // OrderItemsLabel
             // 
@@ -276,6 +321,8 @@
             SelectedOrderPanel.PerformLayout();
             SelectedOrderInfoPanel.ResumeLayout(false);
             SelectedOrderInfoPanel.PerformLayout();
+            PriorityOptionsPanel.ResumeLayout(false);
+            PriorityOptionsPanel.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -298,5 +345,9 @@
         private Label AmountValueLabel;
         private Label AmountLabel;
         private Label OrdersLabel;
+        private Panel PriorityOptionsPanel;
+        private Label PriorityOptionsLabel;
+        private Label DeliveryTimeLabel;
+        private ComboBox DeliveryTimeComboBox;
     }
 }

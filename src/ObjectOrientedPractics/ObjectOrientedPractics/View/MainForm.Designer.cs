@@ -85,7 +85,7 @@
             CustomersTabPage.Location = new Point(4, 24);
             CustomersTabPage.Name = "CustomersTabPage";
             CustomersTabPage.Padding = new Padding(3);
-            CustomersTabPage.Size = new Size(192, 72);
+            CustomersTabPage.Size = new Size(1116, 543);
             CustomersTabPage.TabIndex = 1;
             CustomersTabPage.Text = "Customers";
             CustomersTabPage.UseVisualStyleBackColor = true;
@@ -96,7 +96,7 @@
             customersTab.Location = new Point(3, 3);
             customersTab.Margin = new Padding(3, 4, 3, 4);
             customersTab.Name = "customersTab";
-            customersTab.Size = new Size(186, 66);
+            customersTab.Size = new Size(1110, 537);
             customersTab.TabIndex = 0;
             // 
             // CartsTabPage
@@ -104,7 +104,7 @@
             CartsTabPage.Controls.Add(cartsTab);
             CartsTabPage.Location = new Point(4, 24);
             CartsTabPage.Name = "CartsTabPage";
-            CartsTabPage.Size = new Size(192, 72);
+            CartsTabPage.Size = new Size(1116, 543);
             CartsTabPage.TabIndex = 2;
             CartsTabPage.Text = "Carts";
             CartsTabPage.UseVisualStyleBackColor = true;
@@ -115,7 +115,7 @@
             cartsTab.Location = new Point(0, 0);
             cartsTab.Margin = new Padding(3, 4, 3, 4);
             cartsTab.Name = "cartsTab";
-            cartsTab.Size = new Size(192, 72);
+            cartsTab.Size = new Size(1116, 543);
             cartsTab.TabIndex = 0;
             // 
             // OrdersTabPage
@@ -124,7 +124,7 @@
             OrdersTabPage.Location = new Point(4, 24);
             OrdersTabPage.Margin = new Padding(3, 2, 3, 2);
             OrdersTabPage.Name = "OrdersTabPage";
-            OrdersTabPage.Size = new Size(192, 72);
+            OrdersTabPage.Size = new Size(1116, 543);
             OrdersTabPage.TabIndex = 3;
             OrdersTabPage.Text = "Orders";
             OrdersTabPage.UseVisualStyleBackColor = true;
@@ -137,7 +137,7 @@
             OrdersTab.MinimumSize = new Size(1050, 525);
             OrdersTab.Name = "OrdersTab";
             OrdersTab.SelectedOrder = null;
-            OrdersTab.Size = new Size(1050, 525);
+            OrdersTab.Size = new Size(1116, 543);
             OrdersTab.TabIndex = 0;
             // 
             // MainForm
@@ -170,5 +170,6 @@
         private View.Tabs.CartsTab cartsTab;
         private TabPage OrdersTabPage;
         private View.Tabs.OrdersTab OrdersTab;
+        private View.Tabs.PriorityOrderTab priorityOrderTab1;
     }
 }

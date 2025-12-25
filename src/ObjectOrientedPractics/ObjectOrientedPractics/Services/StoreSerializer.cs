@@ -1,8 +1,8 @@
 ﻿namespace ObjectOrientedPractices.Services;
 
 using ObjectOrientedPractices.Model;
-using System.Text.Json;
-using System.Text.Json.Serialization;
+using Newtonsoft.Json;
+using System.IO;
 
 /// <summary>
 /// Предоставляет статические методы для сохранения и загрузки данных магазина.
@@ -10,25 +10,21 @@ using System.Text.Json.Serialization;
 public static class StoreSerializer
 {
     /// <summary>
-    /// Путь к файлу с данными магазина относительно корневой папки приложения.
-    /// </summary>
-    private const string _filePath = "data\\store.json";
-
-    /// <summary>
-    /// Опции сериализации JSON.
-    /// </summary>
-    private static readonly JsonSerializerOptions _options = new()
-    {
-        ReferenceHandler = ReferenceHandler.Preserve
-    };
-
-    /// <summary>
     /// Сохраняет данные магазина в JSON файл.
     /// </summary>
     public static void SerializeStore(Store store)
     {
-        using var fs = new FileStream(_filePath, FileMode.Create);
-        JsonSerializer.Serialize(fs, store, _options);
+        var directory = Path.GetDirectoryName(_filePath);
+        if (directory != null && !Directory.Exists(directory))
+        {
+            Directory.CreateDirectory(directory);
+        }
+
+        using StreamWriter streamWriter = new StreamWriter(_filePath);
+        using JsonTextWriter jsonWriter = new JsonTextWriter(streamWriter);
+
+        JsonSerializer serializer = JsonSerializer.Create(_settings);
+        serializer.Serialize(jsonWriter, store);
     }
 
     /// <summary>
@@ -36,14 +32,38 @@ public static class StoreSerializer
     /// </summary>
     public static Store? DeserializeStore()
     {
+        if (!File.Exists(_filePath))
+        {
+            return null;
+        }
+
         try
         {
-            using var fs = new FileStream(_filePath, FileMode.OpenOrCreate);
-            return JsonSerializer.Deserialize<Store>(fs, _options);
+            using StreamReader streamReader = new StreamReader(_filePath);
+            using JsonTextReader jsonReader = new JsonTextReader(streamReader);
+
+            JsonSerializer serializer = JsonSerializer.Create(_settings);
+            return serializer.Deserialize<Store>(jsonReader);
         }
         catch
         {
             return null;
         }
     }
+
+    /// <summary>
+    /// Путь к файлу с данными магазина относительно корневой папки приложения.
+    /// </summary>
+    private const string _filePath = "data\\store.json";
+
+    /// <summary>
+    /// Настройки сериализации JSON.
+    /// </summary>
+    private static readonly JsonSerializerSettings _settings = new()
+    {
+        PreserveReferencesHandling = PreserveReferencesHandling.Objects,
+        TypeNameHandling = TypeNameHandling.Auto,
+        Formatting = Formatting.Indented,
+        ObjectCreationHandling = ObjectCreationHandling.Replace,
+    };
 }

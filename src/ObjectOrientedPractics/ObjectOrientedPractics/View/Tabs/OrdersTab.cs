@@ -32,23 +32,38 @@ public partial class OrdersTab : UserControl
 
         OrderItemsListBox.DisplayMember = "Name";
         StatusComboBox.DataSource = Enum.GetValues(typeof(OrderStatus));
+        DeliveryTimeComboBox.DataSource = PriorityOrder.DeliveryTimeOptions;
 
         UpdateOrders();
     }
 
     public void UpdateOrders()
     {
+        Bitmap starIcon = Properties.Resources.StarIcon;
+        Bitmap emptyIcon = Properties.Resources.EmptyIcon;
+
         OrdersDataGridView.DataSource = null;
         OrdersDataGridView.DataSource = OrdersWithCustomerNames
+            .OrderByDescending(x => x.Item1 is PriorityOrder)
+            .ThenByDescending(x => x.Item1.Status)
             .Select(x => new
             {
+                PriorityIcon = x.Item1 is PriorityOrder ? starIcon : emptyIcon,
                 Id = x.Item1.Id,
                 Created = x.Item1.Created,
                 Amount = x.Item1.Amount,
                 Address = x.Item1.DeliveryAddress,
                 Status = x.Item1.Status,
-                Customer = x.Item2
-            }).ToList();
+                Customer = x.Item2,
+                Total = x.Item1.Total
+            })
+            .ToList();
+
+        if (OrdersDataGridView.Columns["PriorityIcon"] is DataGridViewImageColumn imageColumn)
+        {
+            imageColumn.HeaderText = "";
+            imageColumn.ImageLayout = DataGridViewImageCellLayout.Zoom;
+        }
     }
 
     private void OrdersDataGridView_SelectionChanged(object sender, EventArgs e)
@@ -85,6 +100,16 @@ public partial class OrdersTab : UserControl
             OrderItemsListBox.DataSource = null;
             AmountValueLabel.Text = null;
         }
+
+        if (order is PriorityOrder priorityOrder)
+        {
+            PriorityOptionsPanel.Visible = true;
+            DeliveryTimeComboBox.SelectedItem = priorityOrder.DeliveryTime;
+        }
+        else
+        {
+            PriorityOptionsPanel.Visible = false;
+        }
     }
 
     private void OrdersDataGridView_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
@@ -102,6 +127,15 @@ public partial class OrdersTab : UserControl
         if (SelectedOrder is not null && StatusComboBox.SelectedItem is not null)
         {
             SelectedOrder.Status = (OrderStatus)StatusComboBox.SelectedItem;
+        }
+    }
+
+    private void DeliveryTimeComboBox_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if (SelectedOrder is PriorityOrder priorityOrder &&
+           DeliveryTimeComboBox.SelectedItem is string selectedTime)
+        {
+            priorityOrder.DeliveryTime = selectedTime;
         }
     }
 }
