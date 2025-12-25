@@ -5,7 +5,7 @@ namespace ObjectOrientedPractices.Model;
 /// <summary>
 /// Хранит данные заказа.
 /// </summary>
-public class Order
+public class Order : IEquatable<Order>
 {
     /// <summary>
     /// Универсальный идентификатор заказа.
@@ -80,4 +80,16 @@ public class Order
     }
 
     private double _discountAmount;
+
+    public override bool Equals(object? obj)
+    {
+        return base.Equals(obj);
+    }
+
+    public bool Equals(Order? other)
+    {
+        if (other is null) return false;
+        if (ReferenceEquals(this, other)) return true;
+        return Equals((Order?)other);
+    }
 }

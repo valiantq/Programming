@@ -3,7 +3,7 @@
 /// <summary>
 /// Хранит данные корзины товаров.
 /// </summary>
-public class Cart
+public class Cart : ICloneable
 {
     /// <summary>
     /// Возвращает и задает список товаров в корзине.
@@ -17,4 +17,12 @@ public class Cart
         => Items
         .Select(item => item.Cost)
         .Sum();
+
+    public object Clone()
+    {
+        return new Cart
+        {
+            Items = Items,
+        };
+    }
 }

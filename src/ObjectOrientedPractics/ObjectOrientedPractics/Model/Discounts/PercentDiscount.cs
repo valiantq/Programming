@@ -5,7 +5,7 @@ namespace ObjectOrientedPractices.Model;
 /// <summary>
 /// Хранит количество процентов скидки, а так же предоставляет методы для получения и расчета скидок.
 /// </summary>
-public class PercentDiscount : IDiscount
+public class PercentDiscount : IDiscount, IComparable<PercentDiscount>
 {
     private int _percentCount = 0;
 
@@ -85,6 +85,13 @@ public class PercentDiscount : IDiscount
             .Sum(item => item.Cost);
 
         PercentCount += (int)thisCategoryItemsAmount / 1000;
+    }
+
+    public int CompareTo(PercentDiscount? other)
+    {
+        ArgumentNullException.ThrowIfNull(other, nameof(other));
+
+        return PercentCount.CompareTo(other.PercentCount);
     }
 
     /// <summary>
