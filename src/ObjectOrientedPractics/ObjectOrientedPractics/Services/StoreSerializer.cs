@@ -58,20 +58,40 @@ public static class StoreSerializer
     /// </summary>
     private static void ConfigurePolymorphism(JsonTypeInfo typeInfo)
     {
-        if (typeInfo.Type == typeof(Order))
+        List<JsonDerivedType> iDiscountTypes =
+        [
+            new JsonDerivedType(typeof(PointsDiscount), "pointsDiscount"),
+            new JsonDerivedType(typeof(PercentDiscount), "percentDiscount")
+        ];
+        List<JsonDerivedType> baseOrderTypes =
+        [
+            new JsonDerivedType(typeof(Order), "Order"),
+            new JsonDerivedType(typeof(PriorityOrder), "PriorityOrder"),
+        ];
+
+        if (typeInfo.Type == typeof(Order) || typeInfo.Type == typeof(IDiscount))
         {
             typeInfo.PolymorphismOptions = new JsonPolymorphismOptions
             {
                 TypeDiscriminatorPropertyName = "$type",
                 IgnoreUnrecognizedTypeDiscriminators = true,
                 UnknownDerivedTypeHandling = JsonUnknownDerivedTypeHandling.FailSerialization,
-
-                DerivedTypes =
-                {
-                    new JsonDerivedType(typeof(Order), "Order"),
-                    new JsonDerivedType(typeof(PriorityOrder), "PriorityOrder"),
-                }
             };
+
+            if (typeInfo.Type == typeof(Order))
+            {
+                foreach (var type in baseOrderTypes)
+                {
+                    typeInfo.PolymorphismOptions.DerivedTypes.Add(type);
+                }
+            }
+            if (typeInfo.Type == typeof(IDiscount))
+            {
+                foreach (var type in iDiscountTypes)
+                {
+                    typeInfo.PolymorphismOptions.DerivedTypes.Add(type);
+                }
+            }
         }
     }
 }

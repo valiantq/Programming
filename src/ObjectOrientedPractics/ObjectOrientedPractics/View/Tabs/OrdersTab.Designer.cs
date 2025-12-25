@@ -140,6 +140,7 @@
             // 
             // SelectedOrderInfoPanel
             // 
+            SelectedOrderInfoPanel.Controls.Add(AddressControl);
             SelectedOrderInfoPanel.Controls.Add(PriorityOptionsPanel);
             SelectedOrderInfoPanel.Controls.Add(OrderItemsLabel);
             SelectedOrderInfoPanel.Controls.Add(StatusComboBox);
@@ -148,7 +149,6 @@
             SelectedOrderInfoPanel.Controls.Add(StatusLabel);
             SelectedOrderInfoPanel.Controls.Add(CreatedLabel);
             SelectedOrderInfoPanel.Controls.Add(IdLabel);
-            SelectedOrderInfoPanel.Controls.Add(AddressControl);
             SelectedOrderInfoPanel.Dock = DockStyle.Fill;
             SelectedOrderInfoPanel.Location = new Point(3, 2);
             SelectedOrderInfoPanel.Margin = new Padding(3, 2, 3, 2);

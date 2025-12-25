@@ -54,7 +54,8 @@ public partial class OrdersTab : UserControl
                 Amount = x.Item1.Amount,
                 Address = x.Item1.DeliveryAddress,
                 Status = x.Item1.Status,
-                Customer = x.Item2
+                Customer = x.Item2,
+                Total = x.Item1.Total
             })
             .ToList();
 
