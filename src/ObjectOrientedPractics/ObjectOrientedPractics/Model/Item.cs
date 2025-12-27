@@ -7,11 +7,33 @@ namespace ObjectOrientedPractices.Model;
 /// </summary>
 public class Item : ICloneable, IEquatable<Item>, IComparable<Item>
 {
+    /// <summary>
+    /// Происходит при изменении названия товара.
+    /// </summary>
+    public event EventHandler<EventArgs>? NameChanged;
+
+    /// <summary>
+    /// Происходит при изменении стоимости товара.
+    /// </summary>
+    public event EventHandler<EventArgs>? CostChanged;
+
+    /// <summary>
+    /// Происходит при изменении информации о товаре.
+    /// </summary>
+    public event EventHandler<EventArgs>? InfoChanged;
+
+    /// <summary>
+    /// Происходит при изменении категории товара.
+    /// </summary>
+    public event EventHandler<EventArgs>? CategoryChanged;
+
     private string _name = "";
 
     private string _info = ""; 
     
     private double _cost;
+
+    private Category _category;
 
     /// <summary>
     /// Возвращает и задает универсальный идентефикатор товара.
@@ -30,6 +52,7 @@ public class Item : ICloneable, IEquatable<Item>, IComparable<Item>
             {
                 ValueValidator.AssertStringOnLength(value, 200, nameof(Name)); 
                 _name = value;
+                NameChanged?.Invoke(this, EventArgs.Empty);
             }
         }
     }
@@ -46,6 +69,7 @@ public class Item : ICloneable, IEquatable<Item>, IComparable<Item>
             {
                 ValueValidator.AssertStringOnLength(value, 1000, nameof(Info));
                 _info = value;
+                InfoChanged?.Invoke(this, EventArgs.Empty);
             }
         }
     }
@@ -62,6 +86,7 @@ public class Item : ICloneable, IEquatable<Item>, IComparable<Item>
             {
                 ValueValidator.AssertInRange(nameof(Cost), value, 0, 100000);
                 _cost = value;
+                CostChanged?.Invoke(this, EventArgs.Empty);
             }
         }
     }
@@ -69,7 +94,18 @@ public class Item : ICloneable, IEquatable<Item>, IComparable<Item>
     /// <summary>
     /// Возвращает и задает категорию товара.
     /// </summary>
-    public Category Category { get; set; }
+    public Category Category
+    {
+        get => _category;
+        set
+        {
+            if (value != _category)
+            {
+                _category = value;
+                CategoryChanged?.Invoke(this, EventArgs.Empty);
+            }
+        }
+    }
 
     /// <summary>
     /// Создает экземпляр товара.

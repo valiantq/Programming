@@ -57,7 +57,6 @@
             MainTabControl.SelectedIndex = 0;
             MainTabControl.Size = new Size(1124, 571);
             MainTabControl.TabIndex = 0;
-            MainTabControl.SelectedIndexChanged += MainTabControl_SelectedIndexChanged;
             // 
             // ItemsTabPage
             // 

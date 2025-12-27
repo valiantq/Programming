@@ -8,6 +8,11 @@ namespace ObjectOrientedPractices.Model;
 public class Address : ICloneable, IEquatable<Address>
 {
     /// <summary>
+    /// Происходит при изменении адреса.
+    /// </summary>
+    public event EventHandler<EventArgs>? AddressChanged;
+
+    /// <summary>
     /// Возвращает и задает индекс.
     /// </summary>
     public int Index
@@ -20,6 +25,7 @@ public class Address : ICloneable, IEquatable<Address>
                 ValueValidator.AssertInRange(
                     nameof(Index), value, 100000, 1000000);
                 _index = value;
+                AddressChanged?.Invoke(this, EventArgs.Empty);
             }
         }
     }
@@ -37,6 +43,7 @@ public class Address : ICloneable, IEquatable<Address>
                 ValueValidator.AssertStringOnLength(
                     value, 50, nameof(Country));
                 _country = value;
+                AddressChanged?.Invoke(this, EventArgs.Empty);
             }
         }
     }
@@ -54,6 +61,7 @@ public class Address : ICloneable, IEquatable<Address>
                 ValueValidator.AssertStringOnLength(
                     value, 50, nameof(City));
                 _city = value;
+                AddressChanged?.Invoke(this, EventArgs.Empty);
             }
         }
     }
@@ -71,6 +79,7 @@ public class Address : ICloneable, IEquatable<Address>
                 ValueValidator.AssertStringOnLength(
                     value, 100, nameof(Street));
                 _street = value;
+                AddressChanged?.Invoke(this, EventArgs.Empty);
             }
         }
     }
@@ -88,6 +97,7 @@ public class Address : ICloneable, IEquatable<Address>
                 ValueValidator.AssertStringOnLength(
                     value, 10, nameof(Building));
                 _building = value;
+                AddressChanged?.Invoke(this, EventArgs.Empty);
             }
         }
     }
@@ -105,6 +115,7 @@ public class Address : ICloneable, IEquatable<Address>
                 ValueValidator.AssertStringOnLength(
                     value, 10, nameof(Apartment));
                 _apartment = value;
+                AddressChanged?.Invoke(this, EventArgs.Empty);
             }
         }
     }

@@ -8,6 +8,11 @@ namespace ObjectOrientedPractices.View.Tabs;
 /// </summary>
 public partial class ItemsTab : UserControl
 {
+    /// <summary>
+    /// Происходит при добавлении, удалении или изменении товаров.
+    /// </summary>
+    public event EventHandler<EventArgs>? ItemsChanged;
+
     private List<Item> _items = [];
 
     private Item? _selectedItem;
@@ -46,7 +51,7 @@ public partial class ItemsTab : UserControl
     /// Словарь, где ключи - названия методов сравнения объектов Item,
     /// а значения - делегаты для сравнения.
     /// </summary>
-    private Dictionary<string, Func<Item, Item, int>> _comparisons = new()
+    private readonly Dictionary<string, Func<Item, Item, int>> _comparisons = new()
     {
         ["Name"] = (item1, item2) => item1.Name.CompareTo(item2.Name),
         ["CostAscending"] = (item1, item2) => item1.Cost.CompareTo(item2.Cost),
@@ -164,6 +169,8 @@ public partial class ItemsTab : UserControl
         try
         {
             SelectedItem.Cost = double.Parse(CostTextBox.Text);
+
+            ItemsChanged?.Invoke(this, EventArgs.Empty);
             ValidationErrorProvider.SetError(CostTextBox, null);
         }
         catch
@@ -178,6 +185,8 @@ public partial class ItemsTab : UserControl
         try
         {
             SelectedItem.Name = NameTextBox.Text;
+
+            ItemsChanged?.Invoke(this, EventArgs.Empty);
             ValidationErrorProvider.SetError(NameTextBox, null);
         }
         catch
@@ -192,6 +201,8 @@ public partial class ItemsTab : UserControl
         try
         {
             SelectedItem.Info = DescriptionTextBox.Text;
+
+            ItemsChanged?.Invoke(this, EventArgs.Empty);
             ValidationErrorProvider.SetError(DescriptionTextBox, null);
         }
         catch
@@ -206,9 +217,9 @@ public partial class ItemsTab : UserControl
 
         SelectedItem.Category = (Category)(CategoryComboBox.SelectedItem ??
             throw new NullReferenceException("Выбранный элемент в CategoryComboBox.SelectedItem был null"));
+        ItemsChanged?.Invoke(this, EventArgs.Empty);
     }
 
     #endregion
 
-    
 }

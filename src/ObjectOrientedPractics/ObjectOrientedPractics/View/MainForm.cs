@@ -10,19 +10,14 @@ public partial class MainForm : Form
     public MainForm()
     {
         InitializeComponent();
+
+        itemsTab.ItemsChanged += ItemsTab_ItemsChanged;
     }
 
-    private void MainTabControl_SelectedIndexChanged(object sender, EventArgs e)
+    private void ItemsTab_ItemsChanged(object? sender, EventArgs e)
     {
-        switch (MainTabControl.SelectedIndex)
-        {
-            case 2:
-                cartsTab.RefreshTabData();
-                break;
-            case 3:
-                OrdersTab.UpdateOrders();
-                break;
-        }
+        cartsTab.RefreshTabData();
+        OrdersTab.UpdateOrders();
     }
 
     private void MainForm_Load(object sender, EventArgs e)
