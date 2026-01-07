@@ -173,6 +173,6 @@ public class Address : ICloneable, IEquatable<Address>
     {
         if (other is null) return false;
         if (ReferenceEquals(this, other)) return true;
-        return Equals((Address?)other);
+        return Equals((object?)other);
     }
 }

@@ -39,6 +39,19 @@ public partial class MainForm : Form
         OrdersTab.Customers = _store.Customers;
     }
 
+    private void MainTabControl_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        switch (MainTabControl.SelectedIndex)
+        {
+            case 2:
+                cartsTab.RefreshTabData();
+                break;
+            case 3:
+                OrdersTab.UpdateOrders();
+                break;
+        }
+    }
+
     private void SaveData(object sender, FormClosingEventArgs e)
     {
         StoreSerializer.SerializeStore(_store);

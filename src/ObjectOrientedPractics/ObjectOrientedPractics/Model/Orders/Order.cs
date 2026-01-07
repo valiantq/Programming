@@ -90,6 +90,6 @@ public class Order : IEquatable<Order>
     {
         if (other is null) return false;
         if (ReferenceEquals(this, other)) return true;
-        return Equals((Order?)other);
+        return Equals((object?)other);
     }
 }

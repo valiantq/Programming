@@ -148,7 +148,7 @@ public class Item : ICloneable, IEquatable<Item>, IComparable<Item>
     {
         if (other is null) return false;
         if (ReferenceEquals(this, other)) return true;
-        return Equals((Item?)other);
+        return Equals((object?)other);
     }
 
     public int CompareTo(Item? other)
