@@ -1,0 +1,46 @@
+﻿<Window x:Class="View.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Contacts" Height="400" Width="550">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <GroupBox Grid.Row="0" Grid.Column="0" Header="Edit Contact" Margin="0,0,5,10">
+            <StackPanel Margin="10">
+                <Label Content="Name:" />
+                <TextBox x:Name="FullNameTextBox" Text="Смирнов Юрий" Margin="0,0,0,3" DataContext="Name"/>
+
+                <Label Content="Phone Number:" />
+                <TextBox x:Name="PhoneNumberTextBox" Text="+7-913-111-22-33" Margin="0,0,0,3" />
+
+                <Label Content="Email:"/>
+                <TextBox x:Name="EmailTextBox" Text="yuri.smirnov@no.mail" Margin="0,0,0,3"/>
+            </StackPanel>
+        </GroupBox>
+
+        <GroupBox Grid.Row="0" Grid.Column="1" Header="Read Contact" Margin="5,0,0,10">
+            <StackPanel Margin="10">
+                <Label Content="Name:" />
+                <TextBlock Name="ReadNameTextBlock" Text="Смирнов Юрий" FontWeight="Bold" Margin="3" DataContext="Name"/>
+
+                <Label Content="Phone Number:" />
+                <TextBlock Name="ReadPhoneTextBlock" Text="+7-913-111-22-33" FontWeight="Bold" Margin="3" />
+
+                <Label Content="Email:" />
+                <TextBlock Name="ReadEmailTextBlock" Text="yuri.smirnov@no.mail" FontWeight="Bold" Margin="3" />
+            </StackPanel>
+        </GroupBox>
+
+        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Name="SaveContactButton" Content="Save" Width="80" Height="25" Margin="3" />
+            <Button Name="LoadContactButton" Content="Load" Width="80" Height="25" Margin="3" />
+        </StackPanel>
+    </Grid>
+</Window>
