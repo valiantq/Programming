@@ -1,10 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Text;
+﻿using System.ComponentModel;
+using System.Windows.Input;
 using View.Model;
 
-namespace View.VIewModel;
+namespace View.ViewModel;
 
 /// <summary>
 /// Представляет модель представления (ViewModel) для контактной информации, поддерживающую уведомление об изменениях
@@ -63,9 +61,19 @@ class MainVM : INotifyPropertyChanged
     }
 
     /// <summary>
+    /// Возвращает и задает команду на сохранение данных контакта в файл.
+    /// </summary>
+    public ICommand SaveCommand { get; set; } = new SaveCommand();
+
+    /// <summary>
+    /// Возвращает и задает команду на загрузку данных контакта из файла.
+    /// </summary>
+    public ICommand LoadCommand { get; set; } = new LoadCommand();
+
+    /// <summary>
     /// Хранит данные контакта для редактирования и отображения.
     /// </summary>
-    private readonly Contact _contact = new()
+    private Contact _contact = new()
     {
         Name = "Смирнов Юрий",
         PhoneNumber = "+7-913-111-22-33",
