@@ -9,6 +9,48 @@ namespace ContactsEditor.ViewModel;
 /// </summary>
 class ContactVM : INotifyPropertyChanged
 {
+    /// <summary>
+    /// Хранимый контакт.
+    /// </summary>
+    private readonly Contact _contact;
+
+    /// <summary>
+    /// Создает объект класса ContactVM, который хранит указанный контакт.
+    /// Если передан был null - будет создан новый контакт с полями по умолчанию.
+    /// </summary>
+    public ContactVM(Contact? contact)
+    {
+        if (contact is null)
+        {
+            _contact = new();
+            return;
+        }
+        _contact = contact;
+    }
+
+    /// <summary>
+    /// Создает объект класса ContactVM, который будет хранить
+    /// новый контакт с указанными свойствами.
+    /// </summary>
+    public ContactVM(string name, string phoneNumber, string email)
+    {
+        _contact = new Contact
+        {
+            Name = name,
+            PhoneNumber = phoneNumber,
+            Email = email
+        };
+    }
+
+    /// <summary>
+    /// Создает объект класса ContactVM, который будет хранить
+    /// новый контакт с свойствами по умолчанию.
+    /// </summary>
+    public ContactVM()
+    {
+        _contact = new Contact();
+    }
+
     public event PropertyChangedEventHandler? PropertyChanged;
 
     /// <summary>
@@ -57,48 +99,6 @@ class ContactVM : INotifyPropertyChanged
                 OnPropertyChanged();
             }
         }
-    }
-
-    /// <summary>
-    /// Хранимый контакт.
-    /// </summary>
-    private readonly Contact _contact;
-
-    /// <summary>
-    /// Создает объект класса ContactVM, который хранит указанный контакт.
-    /// Если передан был null - будет создан новый контакт с полями по умолчанию.
-    /// </summary>
-    public ContactVM(Contact? contact)
-    {
-        if (contact is null)
-        {
-            _contact = new();
-            return;
-        }
-        _contact = contact;
-    }
-
-    /// <summary>
-    /// Создает объект класса ContactVM, который будет хранить
-    /// новый контакт с указанными свойствами.
-    /// </summary>
-    public ContactVM(string name, string phoneNumber, string email)
-    {
-        _contact = new Contact
-        {
-            Name = name,
-            PhoneNumber = phoneNumber,
-            Email = email
-        };
-    }
-
-    /// <summary>
-    /// Создает объект класса ContactVM, который будет хранить
-    /// новый контакт с свойствами по умолчанию.
-    /// </summary>
-    public ContactVM()
-    {
-        _contact = new Contact();
     }
 
     /// <summary>

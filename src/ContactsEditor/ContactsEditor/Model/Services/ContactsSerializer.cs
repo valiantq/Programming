@@ -9,6 +9,12 @@ namespace ContactsEditor.Model.Services;
 static class ContactsSerializer
 {
     /// <summary>
+    /// Путь к файлу с данными магазина.
+    /// </summary>
+    private static readonly string _filePath =
+        Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments) + "\\Contacts\\contact.json";
+
+    /// <summary>
     /// Сохраняет указанную коллекции контактов в JSON файл.
     /// </summary>
     public static void SerializeContacts(IEnumerable<Contact> contacts)
@@ -34,10 +40,4 @@ static class ContactsSerializer
         string jsonString = File.ReadAllText(_filePath);
         return JsonConvert.DeserializeObject<List<Contact>>(jsonString);
     }
-
-    /// <summary>
-    /// Путь к файлу с данными магазина.
-    /// </summary>
-    private static readonly string _filePath =
-        Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments) + "\\Contacts\\contact.json";
 }
