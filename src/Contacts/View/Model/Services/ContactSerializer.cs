@@ -38,5 +38,6 @@ internal static class ContactSerializer
     /// <summary>
     /// Путь к файлу с данными магазина относительно корневой папки приложения.
     /// </summary>
-    private const string _filePath = "data\\contact.json";
+    private static readonly string _filePath =
+        Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments) + "\\Contacts\\contact.json";
 }
