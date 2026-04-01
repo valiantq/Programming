@@ -12,7 +12,7 @@ static class ContactsSerializer
     /// Путь к файлу с данными магазина.
     /// </summary>
     private static readonly string _filePath =
-        Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments) + "\\Contacts\\contact.json";
+        Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments) + "\\Contacts\\contacts.json";
 
     /// <summary>
     /// Сохраняет указанную коллекции контактов в JSON файл.
@@ -35,9 +35,16 @@ static class ContactsSerializer
     /// </summary>
     public static IList<Contact>? DeserializeContacts()
     {
-        if (!File.Exists(_filePath)) return null;
+        try
+        {
+            if (!File.Exists(_filePath)) return null;
 
-        string jsonString = File.ReadAllText(_filePath);
-        return JsonConvert.DeserializeObject<List<Contact>>(jsonString);
+            string jsonString = File.ReadAllText(_filePath);
+            return JsonConvert.DeserializeObject<List<Contact>>(jsonString);
+        }
+        catch
+        {
+            return null;
+        }
     }
 }

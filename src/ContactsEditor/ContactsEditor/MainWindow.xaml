@@ -4,6 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ContactsEditor"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         mc:Ignorable="d"
         xmlns:vm="clr-namespace:ContactsEditor.ViewModel"
         Title="Contacts" Width="800" Height="450" MinWidth="500" MinHeight="300">
@@ -15,6 +16,12 @@
         <vm:ModeToVisibilityConverter x:Key="modeToVisibilityConverter"/>
         <vm:ModeToIsReadOnlyConverter x:Key="modeToIsReadOnlyConverter"/>
     </Window.Resources>
+
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Closing">
+            <i:InvokeCommandAction Command="{Binding SaveContactsCommand}"/>
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
     
     <Grid>
         <Grid.ColumnDefinitions>

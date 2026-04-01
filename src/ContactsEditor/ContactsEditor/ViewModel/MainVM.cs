@@ -1,4 +1,5 @@
-﻿using System.Collections.ObjectModel;
+﻿using ContactsEditor.Model.Services;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
@@ -34,6 +35,9 @@ class MainVM : INotifyPropertyChanged
         RemoveCommand = new RelayCommand(ExecuteRemoveCommand, CanExecuteRemoveCommand);
         EditCommand = new RelayCommand(ExecuteEditCommand, CanExecuteEditCommand);
         ApplyCommand = new RelayCommand(ExecuteApplyCommand, CanExecuteApplyCommand);
+        SaveContactsCommand = new RelayCommand(ExecuteSaveContactsCommand);
+
+        LoadContacts();
     }
 
     /// <summary>
@@ -44,12 +48,7 @@ class MainVM : INotifyPropertyChanged
     /// <summary>
     /// Возвращает коллекцию контактов для отображения.
     /// </summary>
-    public ObservableCollection<ContactVM> Contacts { get; set; } =
-        [
-        new("Иван", "+7952812", "asd@a.z"),
-        new("Алексей", "123134", "as3423d@a.z"),
-        new("Мария", "200020", "asasdd@a.z")
-        ];
+    public ObservableCollection<ContactVM> Contacts { get; set; } = [];
 
     /// <summary>
     /// Возвращает и задает выбранный в списке контакт.
@@ -117,6 +116,11 @@ class MainVM : INotifyPropertyChanged
     /// Возвращает команду на применение изменений к выбранному контакту.
     /// </summary>
     public ICommand ApplyCommand { get; }
+
+    /// <summary>
+    /// Возвращает команду на сохранение списка контактов в файл.
+    /// </summary>
+    public ICommand SaveContactsCommand { get; }
 
     #region Методы для команд
 
@@ -207,6 +211,35 @@ class MainVM : INotifyPropertyChanged
         }
         Mode = Mode.Display;
         DisplayedContact = _editingContact!;
+    }
+
+    /// <summary>
+    /// Загружает список контактов из файла.
+    /// </summary>
+    private void ExecuteSaveContactsCommand(object? parameter)
+    {
+        ContactsSerializer.SerializeContacts(
+            Contacts
+            .Select(x => new Model.Contact
+            (
+                x.Name,
+                x.PhoneNumber,
+                x.Email
+            )));
+    }
+
+    /// <summary>
+    /// Сохраняет список контактов в файл.
+    /// </summary>
+    private void LoadContacts()
+    {
+        Contacts = new((ContactsSerializer.DeserializeContacts() ?? [])
+            .Select(x => new ContactVM
+            (
+                x.Name,
+                x.PhoneNumber,
+                x.Email
+            )));
     }
 
     #endregion
