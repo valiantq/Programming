@@ -7,7 +7,7 @@ namespace ContactsEditor.ViewModel;
 /// <summary>
 /// Хранит данные контакта и уведомляет об его изменениях.
 /// </summary>
-class ContactVM : INotifyPropertyChanged
+class ContactVM : INotifyPropertyChanged, ICloneable
 {
     /// <summary>
     /// Хранимый контакт.
@@ -99,6 +99,11 @@ class ContactVM : INotifyPropertyChanged
                 OnPropertyChanged();
             }
         }
+    }
+
+    public object Clone()
+    {
+        return new ContactVM(Name, PhoneNumber, Email);
     }
 
     /// <summary>

@@ -3,7 +3,7 @@
 /// <summary>
 /// Хранит данные контакта.
 /// </summary>
-class Contact
+class Contact : ICloneable
 {
     /// <summary>
     /// Инициализирует новый экземпляр класса Contact с указанными именем, номером телефона и адресом электронной почты.
@@ -34,4 +34,9 @@ class Contact
     /// Возвращает или задает адрес электронной почты контакта.
     /// </summary>
     public string Email { get; set; } = "";
+
+    public object Clone()
+    {
+        return new Contact(Name, PhoneNumber, Email);
+    }
 }

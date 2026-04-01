@@ -72,6 +72,7 @@ class MainVM : INotifyPropertyChanged
             {
                 if (_editingContact == value) return;
                 Mode = Mode.Display;
+                _selectedContact = value;
             }
             OnPropertyChanged();
         }
@@ -179,12 +180,7 @@ class MainVM : INotifyPropertyChanged
     /// </summary>
     private void ExecuteEditCommand(object? parameter)
     {
-        _editingContact = new()
-        {
-            Name = _selectedContact!.Name,
-            PhoneNumber = _selectedContact!.PhoneNumber,
-            Email = _selectedContact!.Email
-        };
+        _editingContact = (ContactVM)_selectedContact!.Clone();
         Mode = Mode.Edit;
     }
 
@@ -208,9 +204,9 @@ class MainVM : INotifyPropertyChanged
         else if (Mode == Mode.Add)
         {
             Contacts.Add(_editingContact!);
-            DisplayedContact = _editingContact;
         }
         Mode = Mode.Display;
+        DisplayedContact = _editingContact!;
     }
 
     #endregion
