@@ -15,6 +15,17 @@
     <Window.Resources>
         <vm:ModeToVisibilityConverter x:Key="modeToVisibilityConverter"/>
         <vm:ModeToIsReadOnlyConverter x:Key="modeToIsReadOnlyConverter"/>
+        <DataTemplate x:Key="contactTemplate">
+            <StackPanel Orientation="Horizontal">
+                <Image 
+                    Source="/Resources/photo_placeholder_100x100.png"
+                    Width="40" Height="40" VerticalAlignment="Top" Margin="3"/>
+                <StackPanel>
+                    <TextBlock Text="{Binding Name}" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding PhoneNumber}"/>
+                </StackPanel>
+            </StackPanel>
+        </DataTemplate>
     </Window.Resources>
 
     <i:Interaction.Triggers>
@@ -22,7 +33,7 @@
             <i:InvokeCommandAction Command="{Binding SaveContactsCommand}"/>
         </i:EventTrigger>
     </i:Interaction.Triggers>
-    
+
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="3*" MinWidth="180"/>
@@ -53,10 +64,10 @@
                     <Button Name="RemoveButton" Grid.Column="2" Content="Remove" Command="{Binding RemoveCommand}" Height="25" Margin="3"/>
                 </Grid>
                 <ListBox Name="ContactsListBox"
-                         ItemsSource="{ Binding Contacts }"
-                         DisplayMemberPath="Name"
-                         SelectedItem="{ Binding DisplayedContact }"
-                         Margin="3"/>
+                         ItemsSource="{Binding Contacts}"
+                         SelectedItem="{Binding DisplayedContact}"
+                         Margin="3"
+                         ItemTemplate="{StaticResource contactTemplate}"/>
             </DockPanel>
         </Border>
 
@@ -72,7 +83,7 @@
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                
+
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
@@ -82,22 +93,22 @@
                        Grid.Column="0"
                        Grid.Row="1"
                        Width="100" Height="100" VerticalAlignment="Top" Margin="3"/>
-                
+
                 <Label Content="Name:" Grid.Column="1" Grid.Row="0"/>
 
                 <StackPanel Grid.Column="1" Grid.Row="1" Orientation="Vertical">
-                    <TextBox Name="NameTextBox" Text="{ Binding Path=DisplayedContact.Name}" IsReadOnly="{ Binding Mode, Converter={StaticResource modeToIsReadOnlyConverter} }" Margin="3"/>
-    
+                    <TextBox Name="NameTextBox" Text="{Binding Path=DisplayedContact.Name}" IsReadOnly="{Binding Mode, Converter={StaticResource modeToIsReadOnlyConverter}}" Margin="3"/>
+
                     <Label Content="Phone Number:"/>
-                    <TextBox Name="PhoneNumberBox" Text="{ Binding Path=DisplayedContact.PhoneNumber }" IsReadOnly="{ Binding Mode, Converter={StaticResource modeToIsReadOnlyConverter} }" Margin="3"/>
+                    <TextBox Name="PhoneNumberBox" Text="{Binding Path=DisplayedContact.PhoneNumber}" IsReadOnly="{Binding Mode, Converter={StaticResource modeToIsReadOnlyConverter}}" Margin="3"/>
 
                     <Label Content="Email:"/>
-                    <TextBox Name="EmailTextBox" Text="{ Binding Path=DisplayedContact.Email }" IsReadOnly="{ Binding Mode, Converter={StaticResource modeToIsReadOnlyConverter} }" Margin="3"/>
+                    <TextBox Name="EmailTextBox" Text="{Binding Path=DisplayedContact.Email}" IsReadOnly="{Binding Mode, Converter={StaticResource modeToIsReadOnlyConverter}}" Margin="3"/>
 
                     <Button Name="ApplyButton"
                             Content="Apply"
                             Command="{Binding ApplyCommand}"
-                            Visibility="{ Binding Mode, Converter={ StaticResource modeToVisibilityConverter } }"
+                            Visibility="{Binding Mode, Converter={StaticResource modeToVisibilityConverter}}"
                             Width="75"
                             Height="25"
                             HorizontalAlignment="Left"
