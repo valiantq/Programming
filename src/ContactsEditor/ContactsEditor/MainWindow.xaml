@@ -3,12 +3,12 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:ContactsEditor"
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
-        mc:Ignorable="d"
+        xmlns:local="clr-namespace:ContactsEditor"
         xmlns:vm="clr-namespace:ContactsEditor.ViewModel"
         xmlns:controls="clr-namespace:ContactsEditor.Controls"
         xmlns:converters="clr-namespace:ContactsEditor.Converters"
+        mc:Ignorable="d"
         x:Name="RootWindow" Title="Contacts" Width="800" Height="450" MinWidth="500" MinHeight="300">
     <Window.DataContext>
         <vm:MainVM/>
@@ -89,7 +89,7 @@
             Name="ApplyButton"
             Content="Apply"
             Command="{Binding ApplyCommand}"
-            Visibility="{ Binding Mode, Converter={ StaticResource modeToVisibilityConverter } }"
+            Visibility="{Binding Mode, Converter={StaticResource modeToVisibilityConverter}}"
             Width="75"
             Height="25"
             HorizontalAlignment="Left"
