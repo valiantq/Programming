@@ -1,8 +1,9 @@
-﻿using System.Globalization;
+﻿using ContactsEditor.ViewModel;
+using System.Globalization;
 using System.Windows;
 using System.Windows.Data;
 
-namespace ContactsEditor.ViewModel;
+namespace ContactsEditor.Converters;
 
 /// <summary>
 /// Преобразует режим работы с контактами в значения типа bool обозначающие,

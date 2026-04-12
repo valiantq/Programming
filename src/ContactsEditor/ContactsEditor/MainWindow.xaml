@@ -7,14 +7,16 @@
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         mc:Ignorable="d"
         xmlns:vm="clr-namespace:ContactsEditor.ViewModel"
-        Title="Contacts" Width="800" Height="450" MinWidth="500" MinHeight="300">
+        xmlns:controls="clr-namespace:ContactsEditor.Controls"
+        xmlns:converters="clr-namespace:ContactsEditor.Converters"
+        x:Name="RootWindow" Title="Contacts" Width="800" Height="450" MinWidth="500" MinHeight="300">
     <Window.DataContext>
         <vm:MainVM/>
     </Window.DataContext>
 
     <Window.Resources>
-        <vm:ModeToVisibilityConverter x:Key="modeToVisibilityConverter"/>
-        <vm:ModeToIsReadOnlyConverter x:Key="modeToIsReadOnlyConverter"/>
+        <converters:ModeToVisibilityConverter x:Key="modeToVisibilityConverter"/>
+        <converters:ModeToIsReadOnlyConverter x:Key="modeToIsReadOnlyConverter"/>
         <DataTemplate x:Key="contactTemplate">
             <StackPanel Orientation="Horizontal">
                 <Image 
@@ -77,44 +79,20 @@
                       HorizontalAlignment="Center"
                       Background="White"/>
 
-        <Border Grid.Column="2" Background="White" Padding="8">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
+        <controls:ContactControl
+            Grid.Column="2"
+            IsReadOnly="{Binding ElementName=RootWindow, Path=DataContext.Mode,  Converter={StaticResource modeToIsReadOnlyConverter}}"
+            DataContext="{Binding DisplayedContact}"/>
 
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
-
-                <Image Source="/Resources/photo_placeholder_100x100.png"
-                       Grid.Column="0"
-                       Grid.Row="1"
-                       Width="100" Height="100" VerticalAlignment="Top" Margin="3"/>
-
-                <Label Content="Name:" Grid.Column="1" Grid.Row="0"/>
-
-                <StackPanel Grid.Column="1" Grid.Row="1" Orientation="Vertical">
-                    <TextBox Name="NameTextBox" Text="{Binding Path=DisplayedContact.Name}" IsReadOnly="{Binding Mode, Converter={StaticResource modeToIsReadOnlyConverter}}" Margin="3"/>
-
-                    <Label Content="Phone Number:"/>
-                    <TextBox Name="PhoneNumberBox" Text="{Binding Path=DisplayedContact.PhoneNumber}" IsReadOnly="{Binding Mode, Converter={StaticResource modeToIsReadOnlyConverter}}" Margin="3"/>
-
-                    <Label Content="Email:"/>
-                    <TextBox Name="EmailTextBox" Text="{Binding Path=DisplayedContact.Email}" IsReadOnly="{Binding Mode, Converter={StaticResource modeToIsReadOnlyConverter}}" Margin="3"/>
-
-                    <Button Name="ApplyButton"
-                            Content="Apply"
-                            Command="{Binding ApplyCommand}"
-                            Visibility="{Binding Mode, Converter={StaticResource modeToVisibilityConverter}}"
-                            Width="75"
-                            Height="25"
-                            HorizontalAlignment="Left"
-                            Margin="3 50 0 0"/>
-                </StackPanel>
-            </Grid>
-        </Border>
+        <Button 
+            Grid.Column="2"
+            Name="ApplyButton"
+            Content="Apply"
+            Command="{Binding ApplyCommand}"
+            Visibility="{ Binding Mode, Converter={ StaticResource modeToVisibilityConverter } }"
+            Width="75"
+            Height="25"
+            HorizontalAlignment="Left"
+            Margin="117, 3, 3, 3"/>
     </Grid>
 </Window>
