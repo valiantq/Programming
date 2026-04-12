@@ -93,6 +93,7 @@
             Width="75"
             Height="25"
             HorizontalAlignment="Left"
-            Margin="117, 3, 3, 3"/>
+            VerticalAlignment="Top"
+            Margin="117, 225, 3, 3"/>
     </Grid>
 </Window>
