@@ -7,6 +7,20 @@
              xmlns:vm="clr-namespace:ContactsEditor.ViewModel"
              mc:Ignorable="d" 
              d:DataContext="{d:DesignInstance Type=vm:ContactVM}" d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <Style TargetType="TextBox">
+            <Setter Property="Validation.ErrorTemplate" Value="{x:Null}" />
+            
+            <Style.Triggers>
+                <Trigger Property="Validation.HasError" Value="True">
+                    <Setter Property="ToolTip" 
+                        Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)[0].ErrorContent}" />
+                    <Setter Property="Background"
+                        Value="LightPink"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
     <Border Grid.Column="2" Background="White" Padding="8">
         <Grid>
             <Grid.ColumnDefinitions>
@@ -27,13 +41,19 @@
             <Label Content="Name:" Grid.Column="1" Grid.Row="0"/>
 
             <StackPanel Grid.Column="1" Grid.Row="1" Orientation="Vertical">
-                <TextBox Text="{Binding Path=Name}" IsReadOnly="{Binding Path=IsReadOnly, RelativeSource={RelativeSource AncestorType=UserControl}}" Margin="3"/>
+                <TextBox Text="{Binding Name, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"
+                         IsReadOnly="{Binding Path=IsReadOnly, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                         Margin="3"/>
 
                 <Label Content="Phone Number:"/>
-                <TextBox Text="{Binding Path=PhoneNumber}" IsReadOnly="{Binding Path=IsReadOnly, RelativeSource={RelativeSource AncestorType=UserControl}}" Margin="3"/>
+                <TextBox Text="{Binding PhoneNumber, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"
+                         IsReadOnly="{Binding Path=IsReadOnly, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                         Margin="3"/>
 
                 <Label Content="Email:"/>
-                <TextBox Text="{Binding Path=Email}" IsReadOnly="{Binding Path=IsReadOnly, RelativeSource={RelativeSource AncestorType=UserControl}}" Margin="3"/>
+                <TextBox Text="{Binding Email, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"
+                         IsReadOnly="{Binding Path=IsReadOnly, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                         Margin="3"/>
             </StackPanel>
         </Grid>
     </Border>

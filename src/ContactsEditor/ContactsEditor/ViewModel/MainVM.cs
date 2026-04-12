@@ -193,7 +193,7 @@ class MainVM : INotifyPropertyChanged
     /// </summary>
     private bool CanExecuteApplyCommand(object? parameter)
     {
-        return Mode == Mode.Add || Mode == Mode.Edit;
+        return (Mode == Mode.Add || Mode == Mode.Edit) && _editingContact!.Error == "";
     }
 
     /// <summary>

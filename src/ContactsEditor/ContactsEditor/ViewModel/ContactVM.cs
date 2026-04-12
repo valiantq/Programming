@@ -1,13 +1,15 @@
 ﻿using ContactsEditor.Model;
 using System.ComponentModel;
+using System.Printing;
 using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
 
 namespace ContactsEditor.ViewModel;
 
 /// <summary>
 /// Хранит данные контакта и уведомляет об его изменениях.
 /// </summary>
-class ContactVM : INotifyPropertyChanged, ICloneable
+class ContactVM : INotifyPropertyChanged, ICloneable, IDataErrorInfo
 {
     /// <summary>
     /// Хранимый контакт.
@@ -98,6 +100,54 @@ class ContactVM : INotifyPropertyChanged, ICloneable
                 _contact.Email = value;
                 OnPropertyChanged();
             }
+        }
+    }
+
+    /// <summary>
+    /// Имена свойств хранящих данные контакта, которые проходят валидацию.
+    /// </summary>
+    private static readonly string[] _validatedProperties = ["Name", "PhoneNumber", "Email"];
+
+    public string Error => string.Join('\n',
+        _validatedProperties
+        .Select(x => this[x])
+        .Where(x => !string.IsNullOrEmpty(x)));
+        
+    public string this[string columnName]
+    {
+        get
+        {
+            string error = "";
+            switch (columnName)
+            {
+                case "Name":
+                    if (Name.Length > 100)
+                    {
+                        error = "Имя должно быть короче 100 символов.";
+                    }
+                    break;
+                case "PhoneNumber":
+                    if (PhoneNumber.Length > 100)
+                    {
+                        error = "Номер телефона должен быть короче 100 символов.";
+                    }
+                    if (!Regex.IsMatch(PhoneNumber, @"^[\d\(\)\+\- ]*$"))
+                    {
+                        error += " Номер телефона должен состоять только из цифр и символов ()+- ";
+                    }
+                    break;
+                case "Email":
+                    if (Email.Length > 100)
+                    {
+                        error = "Email должен быть короче 100 символов.";
+                    }
+                    else if (!Email.Contains('@'))
+                    {
+                        error += " Email должен содержать символ \"@\".";
+                    }
+                    break;
+            }
+            return error;
         }
     }
 
