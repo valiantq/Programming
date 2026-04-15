@@ -63,14 +63,7 @@ class ContactVM : ObservableObject, ICloneable, IDataErrorInfo
     public string Name
     {
         get => _contact.Name;
-        set
-        {
-            if (_contact.Name != value)
-            {
-                _contact.Name = value;
-                OnPropertyChanged();
-            }
-        }
+        set => SetProperty(_contact.Name, value, (value) => _contact.Name = value);
     }
 
     /// <summary>
@@ -79,14 +72,7 @@ class ContactVM : ObservableObject, ICloneable, IDataErrorInfo
     public string PhoneNumber
     {
         get => _contact.PhoneNumber;
-        set
-        {
-            if (_contact.PhoneNumber != value)
-            {
-                _contact.PhoneNumber = value;
-                OnPropertyChanged();
-            }
-        }
+        set => SetProperty(_contact.PhoneNumber, value, (value) => _contact.PhoneNumber = value);
     }
 
     /// <summary>
@@ -95,14 +81,7 @@ class ContactVM : ObservableObject, ICloneable, IDataErrorInfo
     public string Email
     {
         get => _contact.Email;
-        set
-        {
-            if (_contact.Email != value)
-            {
-                _contact.Email = value;
-                OnPropertyChanged();
-            }
-        }
+        set => SetProperty(_contact.Email, value, (value) => _contact.Email = value);
     }
 
     /// <summary>
