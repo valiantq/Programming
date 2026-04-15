@@ -1,15 +1,14 @@
 ﻿using ContactsEditor.Model.Services;
 using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
 using System.Windows.Input;
+using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace ContactsEditor.ViewModel;
 
 /// <summary>
 /// Представляет модель представления для интерфейса со списоком контактов.
 /// </summary>
-class MainVM : INotifyPropertyChanged
+class MainVM : ObservableObject
 {
     /// <summary>
     /// Показывает, происходит ли редактирование или добавление контакта.
@@ -39,11 +38,6 @@ class MainVM : INotifyPropertyChanged
 
         LoadContacts();
     }
-
-    /// <summary>
-    /// Уведомляет об измененях значений всех свойств.
-    /// </summary>
-    public event PropertyChangedEventHandler? PropertyChanged;
 
     /// <summary>
     /// Возвращает коллекцию контактов для отображения.
@@ -244,12 +238,4 @@ class MainVM : INotifyPropertyChanged
     }
 
     #endregion
-
-    /// <summary>
-    /// Оповещает об изменения указанного свойства.
-    /// </summary>
-    protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null)
-    {
-        PropertyChanged?.Invoke(this, new(propertyName));
-    }
 }

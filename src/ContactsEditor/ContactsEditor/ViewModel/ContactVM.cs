@@ -1,14 +1,14 @@
 ﻿using ContactsEditor.Model;
 using System.ComponentModel;
-using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
+using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace ContactsEditor.ViewModel;
 
 /// <summary>
 /// Хранит данные контакта и уведомляет об его изменениях.
 /// </summary>
-class ContactVM : INotifyPropertyChanged, ICloneable, IDataErrorInfo
+class ContactVM : ObservableObject, ICloneable, IDataErrorInfo
 {
     /// <summary>
     /// Максимальная длина строкового свойства.
@@ -56,8 +56,6 @@ class ContactVM : INotifyPropertyChanged, ICloneable, IDataErrorInfo
     {
         _contact = new Contact();
     }
-
-    public event PropertyChangedEventHandler? PropertyChanged;
 
     /// <summary>
     /// Возвращает или задает имя контакта.
@@ -158,13 +156,5 @@ class ContactVM : INotifyPropertyChanged, ICloneable, IDataErrorInfo
     public object Clone()
     {
         return new ContactVM(Name, PhoneNumber, Email);
-    }
-
-    /// <summary>
-    /// Оповещает об изменения указанного свойства.
-    /// </summary>
-    protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null)
-    {
-        PropertyChanged?.Invoke(this, new(propertyName));
     }
 }
