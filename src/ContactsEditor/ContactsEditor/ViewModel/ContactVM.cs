@@ -1,6 +1,5 @@
 ﻿using ContactsEditor.Model;
 using System.ComponentModel;
-using System.Printing;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 
@@ -11,6 +10,11 @@ namespace ContactsEditor.ViewModel;
 /// </summary>
 class ContactVM : INotifyPropertyChanged, ICloneable, IDataErrorInfo
 {
+    /// <summary>
+    /// Максимальная длина строкового свойства.
+    /// </summary>
+    private const int _maxPropertyLength = 100;
+
     /// <summary>
     /// Хранимый контакт.
     /// </summary>
@@ -121,13 +125,13 @@ class ContactVM : INotifyPropertyChanged, ICloneable, IDataErrorInfo
             switch (columnName)
             {
                 case "Name":
-                    if (Name.Length > 100)
+                    if (Name.Length > _maxPropertyLength)
                     {
                         error = "Имя должно быть короче 100 символов.";
                     }
                     break;
                 case "PhoneNumber":
-                    if (PhoneNumber.Length > 100)
+                    if (PhoneNumber.Length > _maxPropertyLength)
                     {
                         error = "Номер телефона должен быть короче 100 символов.";
                     }
@@ -137,7 +141,7 @@ class ContactVM : INotifyPropertyChanged, ICloneable, IDataErrorInfo
                     }
                     break;
                 case "Email":
-                    if (Email.Length > 100)
+                    if (Email.Length > _maxPropertyLength)
                     {
                         error = "Email должен быть короче 100 символов.";
                     }
