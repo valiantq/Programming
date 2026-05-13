@@ -1,14 +1,14 @@
 ﻿using ContactsEditor.Model;
 using System.ComponentModel;
-using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
+using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace ContactsEditor.ViewModel;
 
 /// <summary>
 /// Хранит данные контакта и уведомляет об его изменениях.
 /// </summary>
-class ContactVM : INotifyPropertyChanged, ICloneable, IDataErrorInfo
+public class ContactVM : ObservableObject, ICloneable, IDataErrorInfo
 {
     /// <summary>
     /// Максимальная длина строкового свойства.
@@ -57,22 +57,13 @@ class ContactVM : INotifyPropertyChanged, ICloneable, IDataErrorInfo
         _contact = new Contact();
     }
 
-    public event PropertyChangedEventHandler? PropertyChanged;
-
     /// <summary>
     /// Возвращает или задает имя контакта.
     /// </summary>
     public string Name
     {
         get => _contact.Name;
-        set
-        {
-            if (_contact.Name != value)
-            {
-                _contact.Name = value;
-                OnPropertyChanged();
-            }
-        }
+        set => SetProperty(_contact.Name, value, (value) => _contact.Name = value);
     }
 
     /// <summary>
@@ -81,14 +72,7 @@ class ContactVM : INotifyPropertyChanged, ICloneable, IDataErrorInfo
     public string PhoneNumber
     {
         get => _contact.PhoneNumber;
-        set
-        {
-            if (_contact.PhoneNumber != value)
-            {
-                _contact.PhoneNumber = value;
-                OnPropertyChanged();
-            }
-        }
+        set => SetProperty(_contact.PhoneNumber, value, (value) => _contact.PhoneNumber = value);
     }
 
     /// <summary>
@@ -97,14 +81,7 @@ class ContactVM : INotifyPropertyChanged, ICloneable, IDataErrorInfo
     public string Email
     {
         get => _contact.Email;
-        set
-        {
-            if (_contact.Email != value)
-            {
-                _contact.Email = value;
-                OnPropertyChanged();
-            }
-        }
+        set => SetProperty(_contact.Email, value, (value) => _contact.Email = value);
     }
 
     /// <summary>
@@ -158,13 +135,5 @@ class ContactVM : INotifyPropertyChanged, ICloneable, IDataErrorInfo
     public object Clone()
     {
         return new ContactVM(Name, PhoneNumber, Email);
-    }
-
-    /// <summary>
-    /// Оповещает об изменения указанного свойства.
-    /// </summary>
-    protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null)
-    {
-        PropertyChanged?.Invoke(this, new(propertyName));
     }
 }
