@@ -1,12 +1,11 @@
 ﻿using Newtonsoft.Json;
-using System.IO;
 
 namespace ContactsEditor.Model.Services;
 
 /// <summary>
 /// Предоставляет статические методы для сериализации и десериализации набора объектов класса Contact.
 /// </summary>
-static class ContactsSerializer
+public static class ContactsSerializer
 {
     /// <summary>
     /// Путь к файлу с данными магазина.

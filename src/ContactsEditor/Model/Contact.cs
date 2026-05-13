@@ -3,7 +3,7 @@
 /// <summary>
 /// Хранит данные контакта.
 /// </summary>
-class Contact : ICloneable
+public class Contact : ICloneable
 {
     /// <summary>
     /// Инициализирует новый экземпляр класса Contact с указанными именем, номером телефона и адресом электронной почты.
