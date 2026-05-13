@@ -61,9 +61,9 @@
                         <ColumnDefinition/>
                     </Grid.ColumnDefinitions>
 
-                    <Button Name="AddButton" Grid.Column="0" Content="Add" Command="{Binding AddCommand}" Height="25" Margin="3"/>
-                    <Button Name="EditButton" Grid.Column="1" Content="Edit" Command="{Binding EditCommand}" Height="25" Margin="3"/>
-                    <Button Name="RemoveButton" Grid.Column="2" Content="Remove" Command="{Binding RemoveCommand}" Height="25" Margin="3"/>
+                    <Button Name="AddButton" Grid.Column="0" Content="Add" Command="{Binding StartAddingContactCommand}" Height="25" Margin="3"/>
+                    <Button Name="EditButton" Grid.Column="1" Content="Edit" Command="{Binding StartEditingContactCommand}" Height="25" Margin="3"/>
+                    <Button Name="RemoveButton" Grid.Column="2" Content="Remove" Command="{Binding RemoveContactCommand}" Height="25" Margin="3"/>
                 </Grid>
                 <ListBox Name="ContactsListBox"
                          ItemsSource="{Binding Contacts}"
@@ -88,7 +88,7 @@
             Grid.Column="2"
             Name="ApplyButton"
             Content="Apply"
-            Command="{Binding ApplyCommand}"
+            Command="{Binding ApplyChangesCommand}"
             Visibility="{Binding Mode, Converter={StaticResource modeToVisibilityConverter}}"
             Width="75"
             Height="25"

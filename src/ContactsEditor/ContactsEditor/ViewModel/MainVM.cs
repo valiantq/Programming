@@ -1,5 +1,6 @@
 ﻿using ContactsEditor.Model.Services;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -8,7 +9,7 @@ namespace ContactsEditor.ViewModel;
 /// <summary>
 /// Представляет модель представления для интерфейса со списоком контактов.
 /// </summary>
-class MainVM : ObservableObject
+partial class MainVM : ObservableObject
 {
     /// <summary>
     /// Показывает, происходит ли редактирование или добавление контакта.
@@ -30,14 +31,9 @@ class MainVM : ObservableObject
     /// </summary>
     public MainVM()
     {
-        AddCommand = new RelayCommand(ExecuteAddCommand, CanExecuteAddCommand);
-        RemoveCommand = new RelayCommand(ExecuteRemoveCommand, CanExecuteRemoveCommand);
-        EditCommand = new RelayCommand(ExecuteEditCommand, CanExecuteEditCommand);
-        ApplyCommand = new RelayCommand(ExecuteApplyCommand, CanExecuteApplyCommand);
-        SaveContactsCommand = new RelayCommand(ExecuteSaveContactsCommand);
-
-        Contacts.CollectionChanged += (s, e) => NotifyButtonsCanExecuteChanged();
-
+        ((INotifyPropertyChanged)Contacts).PropertyChanged += (s, e) => OnExecutionPossibilityConditionsChanged();
+        Contacts.CollectionChanged += (s, e) => OnExecutionPossibilityConditionsChanged();
+        
         LoadContacts();
     }
 
@@ -57,6 +53,8 @@ class MainVM : ObservableObject
         }
         set
         {
+            DisplayedContact?.PropertyChanged -= ExecutionPossibilityConditionsChanged;
+
             if (Mode == Mode.Display)
             {
                 SetProperty(ref _selectedContact, value);
@@ -71,7 +69,8 @@ class MainVM : ObservableObject
                         _selectedContact = value;
                     });
             }
-            NotifyButtonsCanExecuteChanged();
+
+            OnExecutionPossibilityConditionsChanged();
         }
     }
 
@@ -89,41 +88,16 @@ class MainVM : ObservableObject
             // может возвращать значения разных полей.
             OnPropertyChanged(nameof(DisplayedContact));
 
-            NotifyButtonsCanExecuteChanged();
+            OnExecutionPossibilityConditionsChanged();
         }
     }
-
-    /// <summary>
-    /// Возвращает команду на добавление нового контакта.
-    /// </summary>
-    public RelayCommand AddCommand { get; }
-
-    /// <summary>
-    /// Возвращает команду на удаление выбранного контакта.
-    /// </summary>
-    public RelayCommand RemoveCommand { get; }
-
-    /// <summary>
-    /// Вовзвращает команду на начало редактирования выбранного контакта.
-    /// </summary>
-    public RelayCommand EditCommand { get; }
-
-    /// <summary>
-    /// Возвращает команду на применение изменений к выбранному контакту.
-    /// </summary>
-    public RelayCommand ApplyCommand { get; }
-
-    /// <summary>
-    /// Возвращает команду на сохранение списка контактов в файл.
-    /// </summary>
-    public RelayCommand SaveContactsCommand { get; }
 
     #region Методы для команд
 
     /// <summary>
     /// Проверяет можно ли добавить новый контакт.
     /// </summary>
-    private bool CanExecuteAddCommand()
+    private bool CanStartAddingContact()
     {
         return Mode == Mode.Display;
     }
@@ -131,16 +105,18 @@ class MainVM : ObservableObject
     /// <summary>
     /// Создает новый контакт и начинает его редактирование.
     /// </summary>
-    private void ExecuteAddCommand()
+    [RelayCommand(CanExecute = nameof(CanStartAddingContact))]
+    private void StartAddingContact()
     {
-        _editingContact = new();
+        _editingContact = new ContactVM();
         Mode = Mode.Add;
+        OnPropertyChanged(nameof(DisplayedContact));
     }
 
     /// <summary>
     /// Проверяет можно ли добавить новый контакт.
     /// </summary>
-    private bool CanExecuteRemoveCommand()
+    private bool CanRemoveContact()
     {
         return Mode == Mode.Display && Contacts.Count > 0 && _selectedContact is not null;
     }
@@ -148,7 +124,8 @@ class MainVM : ObservableObject
     /// <summary>
     /// Удаляет выбранный контакт.
     /// </summary>
-    private void ExecuteRemoveCommand()
+    [RelayCommand(CanExecute = nameof(CanRemoveContact))]
+    private void RemoveContact()
     {
         int i = Contacts.IndexOf(DisplayedContact!);
         if (Contacts.Count == 1)
@@ -170,7 +147,7 @@ class MainVM : ObservableObject
     /// <summary>
     /// Проверяет, можно ли начать редактирование выбранного контакта.
     /// </summary>
-    private bool CanExecuteEditCommand()
+    private bool CanStartEditingContact()
     {
         return Mode == Mode.Display && DisplayedContact != null;
     }
@@ -178,25 +155,28 @@ class MainVM : ObservableObject
     /// <summary>
     /// Начинает редактирование выбранного контакта.
     /// </summary>
-    private void ExecuteEditCommand()
+    [RelayCommand(CanExecute = nameof(CanStartEditingContact))]
+    private void StartEditingContact()
     {
         _editingContact = (ContactVM)_selectedContact!.Clone();
         Mode = Mode.Edit;
+        OnPropertyChanged(nameof(DisplayedContact));
     }
 
     /// <summary>
     /// Проверяет, можно ли принять изменения контакта.
     /// </summary>
-    private bool CanExecuteApplyCommand()
+    private bool CanApplyChanges()
     {
         return (Mode == Mode.Add || Mode == Mode.Edit) &&
-            string.IsNullOrEmpty(_editingContact!.Error);
+            string.IsNullOrEmpty(_editingContact?.Error);
     }
 
     /// <summary>
     /// Применяет изменения контакта.
     /// </summary>
-    private void ExecuteApplyCommand()
+    [RelayCommand(CanExecute = nameof(CanApplyChanges))]
+    private void ApplyChanges()
     {
         if (Mode == Mode.Edit)
         {
@@ -206,14 +186,15 @@ class MainVM : ObservableObject
         {
             Contacts.Add(_editingContact!);
         }
-        Mode = Mode.Display;
         DisplayedContact = _editingContact!;
+        Mode = Mode.Display;
     }
 
     /// <summary>
-    /// Загружает список контактов из файла.
+    /// Сохраняет список контактов в файл.
     /// </summary>
-    private void ExecuteSaveContactsCommand()
+    [RelayCommand]
+    private void SaveContacts()
     {
         ContactsSerializer.SerializeContacts(
             Contacts
@@ -228,24 +209,32 @@ class MainVM : ObservableObject
     #endregion
 
     /// <summary>
-    /// Сохраняет список контактов в файл.
+    /// Загружает список контактов из файла.
     /// </summary>
     private void LoadContacts()
     {
-        Contacts = new((ContactsSerializer.DeserializeContacts() ?? [])
-            .Select(x => new ContactVM
-            (
-                x.Name,
-                x.PhoneNumber,
-                x.Email
-            )));
+        var deserializedContacts = ContactsSerializer.DeserializeContacts() ?? [];
+        Contacts.Clear();
+
+        foreach (var contact in deserializedContacts)
+        {
+            Contacts.Add(new ContactVM(contact.Name, contact.PhoneNumber, contact.Email));
+        }
     }
 
-    private void NotifyButtonsCanExecuteChanged()
+    /// <summary>
+    /// Уведомляет об изменении условий возможности выполнения комманд.
+    /// </summary>
+    private void OnExecutionPossibilityConditionsChanged()
     {
-        AddCommand.NotifyCanExecuteChanged();
-        RemoveCommand.NotifyCanExecuteChanged();
-        EditCommand.NotifyCanExecuteChanged();
-        ApplyCommand.NotifyCanExecuteChanged();
+        StartAddingContactCommand.NotifyCanExecuteChanged();
+        RemoveContactCommand.NotifyCanExecuteChanged();
+        StartEditingContactCommand.NotifyCanExecuteChanged();
+        ApplyChangesCommand.NotifyCanExecuteChanged();
+    }
+
+    private void ExecutionPossibilityConditionsChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        OnExecutionPossibilityConditionsChanged();
     }
 }
