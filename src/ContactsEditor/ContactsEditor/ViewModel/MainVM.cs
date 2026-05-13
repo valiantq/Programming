@@ -31,16 +31,15 @@ partial class MainVM : ObservableObject
     /// </summary>
     public MainVM()
     {
-        ((INotifyPropertyChanged)Contacts).PropertyChanged += (s, e) => OnExecutionPossibilityConditionsChanged();
-        Contacts.CollectionChanged += (s, e) => OnExecutionPossibilityConditionsChanged();
-        
+        Contacts.CollectionChanged += (s, e) => RemoveContactCommand.NotifyCanExecuteChanged();
+
         LoadContacts();
     }
 
     /// <summary>
     /// Возвращает коллекцию контактов для отображения.
     /// </summary>
-    public ObservableCollection<ContactVM> Contacts { get; set; } = [];
+    public ObservableCollection<ContactVM> Contacts { get; } = [];
 
     /// <summary>
     /// Возвращает и задает выбранный в списке контакт.
@@ -53,7 +52,7 @@ partial class MainVM : ObservableObject
         }
         set
         {
-            DisplayedContact?.PropertyChanged -= ExecutionPossibilityConditionsChanged;
+            DisplayedContact?.PropertyChanged -= OnDisplayedContactPropertyChanged;
 
             if (Mode == Mode.Display)
             {
@@ -70,6 +69,7 @@ partial class MainVM : ObservableObject
                     });
             }
 
+            DisplayedContact?.PropertyChanged += OnDisplayedContactPropertyChanged;
             OnExecutionPossibilityConditionsChanged();
         }
     }
@@ -109,6 +109,9 @@ partial class MainVM : ObservableObject
     private void StartAddingContact()
     {
         _editingContact = new ContactVM();
+        _selectedContact?.PropertyChanged -= OnDisplayedContactPropertyChanged;
+        _editingContact.PropertyChanged += OnDisplayedContactPropertyChanged;
+
         Mode = Mode.Add;
         OnPropertyChanged(nameof(DisplayedContact));
     }
@@ -141,6 +144,7 @@ partial class MainVM : ObservableObject
             DisplayedContact = Contacts[i + 1];
         }
 
+        Contacts[i].PropertyChanged -= OnDisplayedContactPropertyChanged;
         Contacts.RemoveAt(i);
     }
 
@@ -159,6 +163,10 @@ partial class MainVM : ObservableObject
     private void StartEditingContact()
     {
         _editingContact = (ContactVM)_selectedContact!.Clone();
+
+        _selectedContact.PropertyChanged -= OnDisplayedContactPropertyChanged;
+        _editingContact.PropertyChanged += OnDisplayedContactPropertyChanged;
+
         Mode = Mode.Edit;
         OnPropertyChanged(nameof(DisplayedContact));
     }
@@ -169,7 +177,7 @@ partial class MainVM : ObservableObject
     private bool CanApplyChanges()
     {
         return (Mode == Mode.Add || Mode == Mode.Edit) &&
-            string.IsNullOrEmpty(_editingContact?.Error);
+            string.IsNullOrEmpty(DisplayedContact?.Error);
     }
 
     /// <summary>
@@ -223,7 +231,7 @@ partial class MainVM : ObservableObject
     }
 
     /// <summary>
-    /// Уведомляет об изменении условий возможности выполнения комманд.
+    /// Уведомляет об изменении условий возможности выполнения операций.
     /// </summary>
     private void OnExecutionPossibilityConditionsChanged()
     {
@@ -233,8 +241,11 @@ partial class MainVM : ObservableObject
         ApplyChangesCommand.NotifyCanExecuteChanged();
     }
 
-    private void ExecutionPossibilityConditionsChanged(object? sender, PropertyChangedEventArgs e)
+    /// <summary>
+    /// Реагирует на изменение свойств отображаемого контакта.
+    /// </summary>
+    private void OnDisplayedContactPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
-        OnExecutionPossibilityConditionsChanged();
+        ApplyChangesCommand.NotifyCanExecuteChanged();
     }
 }
