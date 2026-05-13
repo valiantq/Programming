@@ -8,7 +8,7 @@ namespace ContactsEditor.ViewModel;
 /// <summary>
 /// Хранит данные контакта и уведомляет об его изменениях.
 /// </summary>
-class ContactVM : ObservableObject, ICloneable, IDataErrorInfo
+public class ContactVM : ObservableObject, ICloneable, IDataErrorInfo
 {
     /// <summary>
     /// Максимальная длина строкового свойства.

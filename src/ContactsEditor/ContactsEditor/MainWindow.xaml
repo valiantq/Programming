@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:local="clr-namespace:ContactsEditor"
-        xmlns:vm="clr-namespace:ContactsEditor.ViewModel"
+        xmlns:vm="clr-namespace:ContactsEditor.ViewModel;assembly=ViewModel"
         xmlns:controls="clr-namespace:ContactsEditor.Controls"
         xmlns:converters="clr-namespace:ContactsEditor.Converters"
         mc:Ignorable="d"

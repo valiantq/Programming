@@ -9,7 +9,7 @@ namespace ContactsEditor.ViewModel;
 /// <summary>
 /// Представляет модель представления для интерфейса со списоком контактов.
 /// </summary>
-partial class MainVM : ObservableObject
+public partial class MainVM : ObservableObject
 {
     /// <summary>
     /// Показывает, происходит ли редактирование или добавление контакта.
